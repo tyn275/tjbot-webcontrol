@@ -2,30 +2,8 @@
 
 // Phong cách trực quan của thẻ điều khiển cánh tay robot
 .arm-card {
-  background-color: $white;
-
-  &__icon-box {
-    background-color: $arm-icon-bg;
-    color: $arm-accent;
-    width: 48px;
-    height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 8px;
-    flex-shrink: 0;
-  }
-
   &__muscle-group {
     background-color: $light-bg;
-  }
-
-  &__guide {
-    font-size: 0.7rem;
-  }
-
-  &__log {
-    font-size: 0.72rem;
   }
 }
 
@@ -66,17 +44,6 @@
     background-color: $white;
   }
 
-  &__disk {
-    width: 120px;
-    height: 120px;
-    background-color: $arm-dial-bg;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.02);
-  }
-
   &__icon {
     font-size: 3rem;
     color: $arm-accent;
@@ -87,6 +54,10 @@
 
 // Bố cục phân bổ cân đối cho cụm điều khiển vẫy tay
 .arm-wave {
+  &__col {
+    min-width: 0;
+  }
+
   &__times {
     width: 52px;
     flex-shrink: 0;

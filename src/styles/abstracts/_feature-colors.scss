@@ -1,0 +1,78 @@
+// Bảng màu phân hệ đèn LED
+$led-accent: #5f27cd;
+$led-icon-bg: #f0f3ff;
+$led-badge-r: #dc3545;
+$led-badge-g: #198754;
+$led-badge-b: #0d6efd;
+$led-wand-default: #6c757d;
+$led-tag-red: #d63031;
+$led-tag-green: #00b894;
+$led-tag-pearl: #596275;
+$led-ombre-rg-from: #e74c3c;
+$led-ombre-rg-to: #2ecc71;
+$led-ombre-rw-to: #bdc3c7;
+$led-btn-7color-to: #0984e3;
+
+// Bảng màu dải cầu vồng và phát sáng
+$rainbow-1: #ef5350;
+$rainbow-2: #f48fb1;
+$rainbow-3: #7e57c2;
+$rainbow-4: #2196f3;
+$rainbow-5: #26c6da;
+$rainbow-6: #43a047;
+$rainbow-7: #eeff41;
+$rainbow-8: #f9a825;
+$rainbow-9: #ff5722;
+
+$glow-red: #ff0000;
+$glow-yellow: #ffff00;
+$glow-green: #00ff00;
+$glow-cyan: #00ffff;
+$glow-blue: #0000ff;
+$glow-magenta: #ff00ff;
+
+// Bảng màu phân hệ cánh tay robot
+$arm-accent: #f59f00;
+$arm-accent-dark: #d97706;
+$arm-icon-bg: #fff9db;
+$arm-dial-bg: #fafafa;
+$arm-grid-line: #e0e0e0;
+$arm-axis-line: #f0f0f0;
+$arm-pivot: #333333;
+
+// Bảng màu phân hệ âm thanh
+$audio-accent: #e64980;
+$audio-accent-dark: #d6336c;
+$audio-icon-bg: #fff0f6;
+$audio-book: #1c7ed6;
+$audio-disk-bg: #fafafa;
+
+// Bảng màu phân hệ micro (thu âm)
+$mic-accent: #fd7e14;
+$mic-accent-dark: #e8590c;
+$mic-icon-bg: #fff4e6;
+$mic-pulse-blue: #0dcaf0;
+$mic-card-bg: #fafafa;
+$mic-focus-border: #a5d8ff;
+$mic-btn-action: #17a2b8;
+
+:root {
+  --led-accent: #{$led-accent};
+  --led-icon-bg: #{$led-icon-bg};
+  --arm-accent: #{$arm-accent};
+  --arm-accent-dark: #{$arm-accent-dark};
+  --arm-icon-bg: #{$arm-icon-bg};
+  --arm-dial-bg: #{$arm-dial-bg};
+  --arm-grid-line: #{$arm-grid-line};
+  --arm-axis-line: #{$arm-axis-line};
+  --arm-pivot: #{$arm-pivot};
+  --audio-accent: #{$audio-accent};
+  --audio-accent-dark: #{$audio-accent-dark};
+  --audio-icon-bg: #{$audio-icon-bg};
+  --audio-book: #{$audio-book};
+  --audio-disk-bg: #{$audio-disk-bg};
+  --mic-accent: #{$mic-accent};
+  --mic-accent-dark: #{$mic-accent-dark};
+  --mic-icon-bg: #{$mic-icon-bg};
+  --mic-pulse-blue: #{$mic-pulse-blue};
+}

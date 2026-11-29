@@ -1,4 +1,5 @@
 import type { FC } from 'react'
+import { FeatureCard } from '../../components/FeatureCard'
 import { ArmHeader } from './components/ArmHeader'
 import { ArmAngleSection } from './components/ArmAngleSection'
 import { ArmWaveSection } from './components/ArmWaveSection'
@@ -18,7 +19,7 @@ export const ArmPanel: FC<Props> = ({ botId = 'tjbot1', isConnected = false }) =
   const waveCtrl = useArmWave({ botId, isConnected, onEnsureMuscle: ensureMuscleOn })
 
   return (
-    <div className="card p-4 shadow-sm border-0 arm-card h-100">
+    <FeatureCard className="arm-card">
       <ArmHeader muscle={muscle} onToggle={sendMuscle} />
       <ArmAngleSection
         angle={angleCtrl.angle}
@@ -37,6 +38,6 @@ export const ArmPanel: FC<Props> = ({ botId = 'tjbot1', isConnected = false }) =
         onWave={waveCtrl.wave}
         onStop={waveCtrl.stop}
       />
-    </div>
+    </FeatureCard>
   )
 }

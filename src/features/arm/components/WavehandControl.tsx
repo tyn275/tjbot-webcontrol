@@ -1,5 +1,6 @@
 import type { FC } from 'react'
 import { useTranslation } from 'react-i18next'
+import { CommandLogBar } from '../../../components/CommandLogBar'
 import { WaveInputs } from './WaveInputs'
 import { WaveButtons } from './WaveButtons'
 import type { WaveSpeed } from '../arm.commands'
@@ -37,10 +38,7 @@ export const WavehandControl: FC<Props> = (props) => {
           <WaveButtons onWave={onWave} onStop={onStop} />
         </div>
       </div>
-      <div className="text-muted mt-2 arm-card__log">
-        <span>{t('arm.commandLog')} </span>
-        <span className="text-primary fw-bold">{commandLog}</span>
-      </div>
+      <CommandLogBar label={t('arm.commandLog')} command={commandLog} />
     </div>
   )
 }

@@ -1,30 +1,8 @@
 import { useState, useCallback, useEffect, useRef } from 'react'
-import { dispatchRobotCommand, subscribeMqttMessage } from '../../../services/mqtt/mqtt-client'
+import { dispatchRobotCommand } from '../../../services/mqtt/mqtt-client'
+import type { CleanupFn } from '../../../services/mqtt/status-watcher'
 import { buildPlayAudioCommand, buildSilentCommand } from '../audio.commands'
-import { getAudioFileDurationMs, isPlaybackFinishedMessage } from '../audio.utils'
-
-type CleanupFn = () => void
-
-// Khởi chạy bộ lắng nghe sự kiện MQTT và đồng hồ dự phòng cho tác vụ phát file
-const startFileWatcher = (botId: string, durationMs: number, onStop: () => void): CleanupFn => {
-  const timer = setTimeout(() => {
-    cleanup()
-    onStop()
-  }, durationMs)
-
-  const unsubscribe = subscribeMqttMessage((topic, payload) => {
-    if (topic === `${botId}/status` && isPlaybackFinishedMessage(payload)) {
-      cleanup()
-      onStop()
-    }
-  })
-
-  const cleanup = () => {
-    clearTimeout(timer)
-    unsubscribe()
-  }
-  return cleanup
-}
+import { getAudioFileDurationMs, watchAudioPlayback } from '../audio.utils'
 
 // Hook con theo dõi trạng thái phát và điều phối tự ngắt hoạt ảnh
 const useAudioWatcher = (botId: string, file: string, isConnected: boolean) => {
@@ -45,7 +23,7 @@ const useAudioWatcher = (botId: string, file: string, isConnected: boolean) => {
     stopActive()
     if (!dispatchRobotCommand(botId, cmd)) return
     setIsPlaying(true)
-    cleanupRef.current = startFileWatcher(botId, getAudioFileDurationMs(file), stopActive)
+    cleanupRef.current = watchAudioPlayback(botId, getAudioFileDurationMs(file), stopActive)
   }, [botId, isConnected, file, stopActive])
 
   return { isPlaying, playFile, stopActive }

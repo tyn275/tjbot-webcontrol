@@ -1,6 +1,7 @@
 @use 'bootstrap/scss/bootstrap' as *;
 @use 'abstracts/variables';
 @use 'base/reset';
+@use 'components/feature-card';
 @use '../app';
 @use '../layout/navbar/navbar';
 @use '../layout/sidebar/sidebar';

@@ -1,5 +1,7 @@
 import type { FC } from 'react'
-import { AudioHeader } from './components/AudioHeader'
+import { useTranslation } from 'react-i18next'
+import { FeatureCard } from '../../components/FeatureCard'
+import { FeatureCardHeader } from '../../components/FeatureCardHeader'
 import { SoundPickerSection } from './components/SoundPickerSection'
 import { TtsSection } from './components/TtsSection'
 import { useAudioFile } from './hooks/useAudioFile'
@@ -12,12 +14,18 @@ interface Props {
 
 // Bảng điều khiển trung tâm hệ thống âm thanh robot (Audio Controller)
 export const AudioPanel: FC<Props> = ({ botId = 'tjbot1', isConnected = false }) => {
+  const { t } = useTranslation()
   const file = useAudioFile(botId, isConnected)
   const tts = useAudioTts(botId, isConnected)
 
   return (
-    <div className="card p-4 shadow-sm border-0 bg-white h-100">
-      <AudioHeader />
+    <FeatureCard>
+      <FeatureCardHeader
+        variant="audio"
+        icon={<i className="fa-solid fa-volume-high fa-2x" />}
+        title={t('audio.title')}
+        subtitle={t('audio.subtitle')}
+      />
       <SoundPickerSection
         selectedFile={file.selectedFile}
         isPlaying={file.isPlaying}
@@ -27,6 +35,6 @@ export const AudioPanel: FC<Props> = ({ botId = 'tjbot1', isConnected = false })
       />
       <div className="border-top my-3" />
       <TtsSection tts={tts} />
-    </div>
+    </FeatureCard>
   )
 }

@@ -1,6 +1,6 @@
 import type { FC } from 'react'
 import { useTranslation } from 'react-i18next'
-import { MicDiskSim } from './MicDiskSim'
+import { FeatureDiskSim } from '../../../components/FeatureDiskSim'
 import { MicRecordButtons } from './MicRecordButtons'
 import type { useMicRecord } from '../hooks/useMicRecord'
 
@@ -11,11 +11,18 @@ interface Props {
 // Khối điều khiển chức năng nghe và nói nhại lại qua loa robot (Record)
 export const MicRecordSection: FC<Props> = ({ record }) => {
   const { t } = useTranslation()
+  const iconClass = `fa-solid fa-microphone-lines mic__icon-record ${record.isRecording ? 'mic__pulse-orange' : ''}`
 
   return (
     <div className="row g-3 align-items-center mb-3">
       <div className="col-auto">
-        <MicDiskSim variant="record" active={record.isRecording} labelKey="mic.labelRecord" />
+        <FeatureDiskSim
+          outerClassName="pe-3 mic__disk-container"
+          boxClassName="mic__disk-container--record"
+          labelClassName="mic__disk-label mic__disk-label--record"
+          icon={<i className={iconClass} />}
+          label={t('mic.labelRecord')}
+        />
       </div>
       <div className="col mic__sub-col">
         <label className="form-label fw-semibold text-secondary small mb-1">
@@ -35,7 +42,9 @@ export const MicRecordSection: FC<Props> = ({ record }) => {
           </div>
           <MicRecordButtons onStart={record.startRecord} onStop={record.stopRecord} />
         </div>
-        <div className="text-danger small mt-2 mic__guide fw-semibold">{t('mic.recordNotice')}</div>
+        <div className="text-danger small mt-2 feature-card__guide fw-semibold">
+          {t('mic.recordNotice')}
+        </div>
       </div>
     </div>
   )
