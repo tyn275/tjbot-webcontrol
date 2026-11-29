@@ -2,18 +2,6 @@
 
 // Phong cách giao diện phân hệ âm thanh
 .audio {
-  &__header-icon {
-    background-color: $audio-icon-bg;
-    color: $audio-accent;
-    width: 48px;
-    height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 8px;
-    flex-shrink: 0;
-  }
-
   &__disk-container {
     width: 150px;
     flex-shrink: 0;
@@ -25,17 +13,6 @@
     &--reading {
       height: 220px;
     }
-  }
-
-  &__disk {
-    width: 120px;
-    height: 120px;
-    background-color: $audio-disk-bg;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.02);
   }
 
   &__icon-lips {
@@ -62,12 +39,6 @@
     }
   }
 
-  &__section-title {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: $secondary-color;
-  }
-
   &__btn-play {
     background-color: $audio-accent;
     border-color: $audio-accent;
@@ -79,10 +50,6 @@
       border-color: $audio-accent-dark;
       color: $white;
     }
-  }
-
-  &__guide {
-    font-size: 0.7rem;
   }
 
   &__alert {
@@ -104,15 +71,6 @@
 
   &__tts-col {
     min-width: 0;
-  }
-
-  &__log {
-    font-size: 0.72rem;
-    line-height: 1.25rem;
-    height: 1.25rem;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   &__talking-animation {

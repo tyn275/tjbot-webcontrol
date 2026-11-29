@@ -19,7 +19,9 @@ export const MicS2tTextarea: FC<Props> = ({ value }) => {
         placeholder={t('mic.s2tPlaceholder')}
       />
       <div className="mt-1 px-1">
-        <span className="text-danger small mic__guide fw-semibold">{t('mic.recordNotice')}</span>
+        <span className="text-danger small feature-card__guide fw-semibold">
+          {t('mic.recordNotice')}
+        </span>
       </div>
     </div>
   )

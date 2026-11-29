@@ -19,7 +19,7 @@ export const ArmWaveSection: FC<Props> = (props) => (
     <div className="col-auto">
       <WaveSim />
     </div>
-    <div className="col">
+    <div className="col arm-wave__col">
       <WavehandControl {...props} />
     </div>
   </div>

@@ -1,5 +1,6 @@
 import type { TtsLanguage } from './audio.types'
 import { isCjkText } from '../../core/hardware-limits'
+import { startMqttStatusWatcher, type CleanupFn } from '../../services/mqtt/status-watcher'
 
 export { isCjkText }
 
@@ -57,3 +58,17 @@ export const isPlaybackFinishedMessage = (payload: string): boolean => {
   const normalized = payload.toLowerCase()
   return normalized.includes('đã đọc xong') || normalized.includes('đã tắt âm thanh')
 }
+
+// Khởi chạy bộ theo dõi kết thúc phát âm thanh qua MQTT và bộ đếm dự phòng
+export const watchAudioPlayback = (
+  botId: string,
+  durationMs: number,
+  onStop: () => void
+): CleanupFn =>
+  startMqttStatusWatcher({
+    botId,
+    timeoutMs: durationMs,
+    matcher: isPlaybackFinishedMessage,
+    onMatch: onStop,
+    onTimeout: onStop,
+  })

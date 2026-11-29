@@ -1,41 +1,9 @@
 import { useState, useCallback, useEffect, useRef, type MutableRefObject } from 'react'
-import { dispatchRobotCommand, subscribeMqttMessage } from '../../../services/mqtt/mqtt-client'
+import { dispatchRobotCommand } from '../../../services/mqtt/mqtt-client'
+import { startMqttStatusWatcher, type CleanupFn } from '../../../services/mqtt/status-watcher'
 import { buildListenCommand } from '../mic.commands'
 import { clampMicTimeout, parseSpeechResult } from '../mic.utils'
 import type { MicLanguage } from '../mic.types'
-
-type CleanupFn = () => void
-
-interface WatcherConfig {
-  readonly botId: string
-  readonly timeoutMs: number
-  readonly onResult: (text: string) => void
-  readonly onTimeout: () => void
-}
-
-// Lắng nghe kết quả Speech-to-Text từ robot qua MQTT kèm đồng hồ dự phòng
-const startListenWatcher = (config: WatcherConfig): CleanupFn => {
-  const timer = setTimeout(() => {
-    cleanup()
-    config.onTimeout()
-  }, config.timeoutMs)
-
-  const unsubscribe = subscribeMqttMessage((topic, payload) => {
-    if (topic === `${config.botId}/status`) {
-      const res = parseSpeechResult(payload)
-      if (res !== null) {
-        cleanup()
-        config.onResult(res)
-      }
-    }
-  })
-
-  const cleanup = () => {
-    clearTimeout(timer)
-    unsubscribe()
-  }
-  return cleanup
-}
 
 // Hook con quản lý các trạng thái nhập liệu và kết quả nhận diện
 const useListenState = () => {
@@ -80,15 +48,14 @@ const useListenStop = (deps: ActionDeps) => {
 }
 
 const triggerListenWatcher = (deps: ActionDeps, sec: number) => {
-  const timeoutMs = sec * 1000 + 4000
-  const onResult = (t: string) => {
-    deps.state.setS2tOutput(t)
-    deps.state.setIsListening(false)
-  }
-  deps.cleanupRef.current = startListenWatcher({
+  deps.cleanupRef.current = startMqttStatusWatcher({
     botId: deps.botId,
-    timeoutMs,
-    onResult,
+    timeoutMs: sec * 1000 + 4000,
+    matcher: (payload) => parseSpeechResult(payload) !== null,
+    onMatch: (payload) => {
+      deps.state.setS2tOutput(parseSpeechResult(payload) ?? '')
+      deps.state.setIsListening(false)
+    },
     onTimeout: () => deps.state.setIsListening(false),
   })
 }

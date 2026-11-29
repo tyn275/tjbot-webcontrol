@@ -2,18 +2,6 @@
 
 // Phong cách giao diện phân hệ Microphone (Thu âm)
 .mic {
-  &__header-icon {
-    background-color: $mic-icon-bg;
-    color: $mic-accent;
-    width: 48px;
-    height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 8px;
-    flex-shrink: 0;
-  }
-
   &__disk-container {
     width: 150px;
     flex-shrink: 0;
@@ -25,17 +13,6 @@
     &--listen {
       height: 220px;
     }
-  }
-
-  &__disk {
-    width: 120px;
-    height: 120px;
-    background-color: $mic-card-bg;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.02);
   }
 
   &__icon-record {
@@ -110,21 +87,8 @@
     border-color: $mic-focus-border;
   }
 
-  &__guide {
-    font-size: 0.7rem;
-  }
-
   &__sub-col {
     min-width: 0;
-  }
-
-  &__log {
-    font-size: 0.72rem;
-    line-height: 1.25rem;
-    height: 1.25rem;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   &__pulse-orange {

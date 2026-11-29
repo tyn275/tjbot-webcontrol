@@ -42,7 +42,7 @@ export const AngleControlSection: FC<Props> = ({ followMe, onToggleFollowMe, onE
           {t('arm.execute')}
         </button>
       </div>
-      <div className="text-muted small mt-2 arm-card__guide">{t('arm.angleGuide')}</div>
+      <div className="text-muted small mt-2 feature-card__guide">{t('arm.angleGuide')}</div>
     </div>
   )
 }
