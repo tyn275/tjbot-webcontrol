@@ -10,12 +10,17 @@ import { useCamera } from './hooks/useCamera'
 interface Props {
   readonly botId?: string
   readonly isConnected?: boolean
+  readonly isActive?: boolean
 }
 
 // Bảng điều khiển trung tâm phân hệ thị giác Camera
-export const CameraPanel: FC<Props> = ({ botId = env.defaultBotId, isConnected = false }) => {
+export const CameraPanel: FC<Props> = ({
+  botId = env.defaultBotId,
+  isConnected = false,
+  isActive = true,
+}) => {
   const { t } = useTranslation()
-  const ui = useCamera(botId, isConnected)
+  const ui = useCamera(botId, isConnected, isActive)
 
   return (
     <FeatureCard>

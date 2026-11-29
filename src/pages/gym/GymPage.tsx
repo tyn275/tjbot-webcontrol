@@ -8,10 +8,11 @@ import { CameraPanel } from '../../features/camera/CameraPanel'
 interface Props {
   readonly botId: string
   readonly isConnected: boolean
+  readonly isActive?: boolean
 }
 
 // Trang hiển thị toàn bộ các bảng điều khiển phân hệ của TJBot
-export const GymPage: FC<Props> = ({ botId, isConnected }) => {
+export const GymPage: FC<Props> = ({ botId, isConnected, isActive = true }) => {
   return (
     <div className="container-fluid p-2 p-sm-3 gym-layout">
       <div className="row g-2 g-sm-3">
@@ -28,7 +29,7 @@ export const GymPage: FC<Props> = ({ botId, isConnected }) => {
           <MicPanel botId={botId} isConnected={isConnected} />
         </div>
         <div className="col-12 col-md-6">
-          <CameraPanel botId={botId} isConnected={isConnected} />
+          <CameraPanel botId={botId} isConnected={isConnected} isActive={isActive} />
         </div>
       </div>
     </div>

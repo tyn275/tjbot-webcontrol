@@ -21,12 +21,12 @@ export const WandSim: FC<Props> = ({ active, labelKey = 'led.led3Label' }) => {
       >
         <rect x="14" y="42" width="76" height="18" rx="9" transform="rotate(-45 52 51)" />
         <rect
+          className="led__wand-shine"
           x="66"
           y="42"
           width="24"
           height="18"
           rx="4"
-          fill="rgba(255, 255, 255, 0.6)"
           transform="rotate(-45 52 51)"
         />
         <path d="M 25 8 Q 25 22 11 22 Q 25 22 25 36 Q 25 22 39 22 Q 25 22 25 8 Z" />

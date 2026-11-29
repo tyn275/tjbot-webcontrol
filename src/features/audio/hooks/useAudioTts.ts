@@ -23,25 +23,37 @@ const truncateInputText = (val: string, lang: TtsLanguage): string => {
     : val
 }
 
+const useTruncatedAlert = () => {
+  const [isTruncated, setIsTruncated] = useState(false)
+  const applyLimit = useCallback((raw: string, nextLang: TtsLanguage): string => {
+    const trimmed = truncateInputText(raw, nextLang)
+    setIsTruncated(trimmed !== raw)
+    return trimmed
+  }, [])
+  return { isTruncated, applyLimit }
+}
+
 // Hook con quản lý chuỗi văn bản nhập vào, cờ cảnh báo rỗng và giới hạn số từ tối đa
 const useTtsTextState = (lang: TtsLanguage) => {
   const [text, setText] = useState('')
   const [isEmptyAlert, setIsEmptyAlert] = useState(false)
+  const { isTruncated, applyLimit } = useTruncatedAlert()
 
   const handleText = useCallback(
     (val: string) => {
       if (val.trim()) setIsEmptyAlert(false)
-      setText(truncateInputText(val, lang))
+      setText(applyLimit(val, lang))
     },
-    [lang]
+    [lang, applyLimit]
   )
+
   return {
     text,
     setText: handleText,
     isEmptyAlert,
     setIsEmptyAlert,
+    isTruncated,
     wordCount: countWords(text, lang),
-    isOverLimit: countWords(text, lang) > HARDWARE_LIMITS.TTS_MAX_WORDS,
   }
 }
 
@@ -62,7 +74,6 @@ const useTtsVoiceConfig = () => {
 interface ActionParams {
   readonly botId: string
   readonly isConnected: boolean
-  readonly isOverLimit: boolean
   readonly player: ReturnType<typeof useTtsPlayer>
   readonly setLastCmd: (cmd: string) => void
   readonly onEmptySubmit: () => void
@@ -79,7 +90,6 @@ const useSpeakHandler = (
       params.onEmptySubmit()
       return
     }
-    if (params.isOverLimit) return
     const cmd = buildTtsCommand({ text: trimmed, ...config })
     params.setLastCmd(cmd)
     if (!dispatchTts(params.botId, cmd, params.isConnected)) return
@@ -113,7 +123,6 @@ export const useAudioTts = (botId: string, isConnected = false) => {
     {
       botId,
       isConnected,
-      isOverLimit: textState.isOverLimit,
       player,
       setLastCmd: setLastCommand,
       onEmptySubmit: () => textState.setIsEmptyAlert(true),

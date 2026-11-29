@@ -19,9 +19,9 @@ export const LedBulbSim: FC<Props> = ({ labelKey = 'led.led1Label' }) => {
       >
         <path d="M 50 12 C 33 12 22 24 22 39 C 22 49 27 55 33 61 C 36 64 36 67 36 69 L 64 69 C 64 67 64 64 67 61 C 73 55 78 49 78 39 C 78 24 67 12 50 12 Z" />
         <path
+          className="led__bulb-shine"
           d="M 33 42 C 28 35 28 26 36 19"
           fill="none"
-          stroke="rgba(255, 255, 255, 0.55)"
           strokeWidth="5"
           strokeLinecap="round"
         />

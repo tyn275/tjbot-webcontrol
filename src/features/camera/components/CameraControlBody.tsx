@@ -31,7 +31,9 @@ export const CameraControlBody: FC<Props> = ({ ui }) => {
           onStop={ui.stopCamera}
         />
         {ui.isStreaming && (
-          <div className="col-12 text-muted feature-card__guide">{t('camera.lockHint')}</div>
+          <div className="col-12 text-danger feature-card__guide fw-semibold">
+            {t('camera.lockHint')}
+          </div>
         )}
         <StreamConfigSection ui={ui} />
       </div>

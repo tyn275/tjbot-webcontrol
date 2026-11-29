@@ -83,6 +83,18 @@
   &__color-name {
     color: var(--led-sim-color, currentColor);
   }
+
+  &__bulb-shine {
+    stroke: rgba($white, 0.55);
+  }
+
+  &__icon-shine {
+    stroke: rgba($white, 0.65);
+  }
+
+  &__wand-shine {
+    fill: rgba($white, 0.6);
+  }
 }
 
 @keyframes rainbowGlow {
