@@ -28,6 +28,7 @@ export const cameraTranslations = {
     btnPreviewHls: 'Xem ngay',
     rtspLabel: '2. RTSP đẩy lên (Pi):',
     btnResetDefault: 'Mặc định',
+    resetDefaultHint: 'Khôi phục cả đường dẫn HLS và RTSP về mặc định',
     lockHint:
       'Đang phát trực tiếp: Hãy tắt Camera trước khi sửa cấu hình stream hoặc độ phân giải.',
     alertEmptyHls: 'Vui lòng nhập URL luồng kéo HLS (.m3u8)!',
@@ -65,6 +66,7 @@ export const cameraTranslations = {
     btnPreviewHls: 'Preview',
     rtspLabel: '2. Push RTSP URL (Pi):',
     btnResetDefault: 'Default',
+    resetDefaultHint: 'Reset both HLS and RTSP URLs to default',
     lockHint: 'Streaming active: Stop Camera before editing stream config or resolution.',
     alertEmptyHls: 'Please enter the HLS pull stream URL (.m3u8)!',
     alertEmptyRtsp: 'Please enter the RTSP push stream URL!',
