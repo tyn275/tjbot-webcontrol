@@ -3,12 +3,12 @@ import { dispatchRobotCommand } from '../../../services/mqtt/mqtt-client'
 import { startMqttStatusWatcher, type CleanupFn } from '../../../services/mqtt/status-watcher'
 import { buildListenCommand } from '../mic.commands'
 import { clampMicTimeout, parseSpeechResult } from '../mic.utils'
-import type { MicLanguage } from '../mic.types'
+import { DEFAULT_MIC_LANGUAGE, MIC_POWER_STATE, type MicLanguage } from '../mic.types'
 
 // Hook con quản lý các trạng thái nhập liệu và kết quả nhận diện
 const useListenState = () => {
   const [timeout, setTimeoutVal] = useState(5)
-  const [lang, setLang] = useState<MicLanguage>('vi-VN')
+  const [lang, setLang] = useState<MicLanguage>(DEFAULT_MIC_LANGUAGE)
   const [s2tOutput, setS2tOutput] = useState('')
   const [lastCommand, setLastCommand] = useState('')
   const [isListening, setIsListening] = useState(false)
@@ -38,7 +38,7 @@ const useListenStop = (deps: ActionDeps) => {
   return useCallback(() => {
     deps.cleanupRef.current?.()
     deps.cleanupRef.current = null
-    const cmd = buildListenCommand('off')
+    const cmd = buildListenCommand(MIC_POWER_STATE.OFF)
     deps.state.setLastCommand(cmd)
     const ok = dispatchRobotCommand(deps.botId, cmd, deps.isConnected)
     if (ok) {
@@ -64,7 +64,7 @@ const useListenStart = (deps: ActionDeps) => {
   return useCallback(() => {
     deps.cleanupRef.current?.()
     const sec = clampMicTimeout(deps.state.timeout)
-    const cmd = buildListenCommand('on', sec, deps.state.lang)
+    const cmd = buildListenCommand(MIC_POWER_STATE.ON, sec, deps.state.lang)
     deps.state.setLastCommand(cmd)
     deps.state.setS2tOutput('')
     if (!dispatchRobotCommand(deps.botId, cmd, deps.isConnected)) return

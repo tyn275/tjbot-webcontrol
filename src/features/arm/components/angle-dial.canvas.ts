@@ -1,17 +1,23 @@
-const DIAL_COLORS = {
-  ARC_STROKE: '#e0e0e0',
-  AXIS_STROKE: '#f0f0f0',
-  ARM_FILL: '#f59f00',
-  ARM_STROKE: '#d97706',
-  PIVOT_FILL: '#333333',
+const DIAL_CSS_VARS = {
+  ARC_STROKE: '--arm-grid-line',
+  AXIS_STROKE: '--arm-axis-line',
+  ARM_FILL: '--arm-accent',
+  ARM_STROKE: '--arm-accent-dark',
+  PIVOT_FILL: '--arm-pivot',
 } as const
+
+// Đọc mã màu đã khai báo trong :root từ bảng biến SCSS tập trung
+const readCssColor = (cssVar: string): string => {
+  if (typeof document === 'undefined') return ''
+  return getComputedStyle(document.documentElement).getPropertyValue(cssVar).trim()
+}
 
 // Vẽ trục giữa và vòng bán nguyệt nét đứt mô phỏng cung quay
 export const drawDialBackground = (ctx: CanvasRenderingContext2D, size: number): void => {
   const c = size / 2
   ctx.beginPath()
   ctx.arc(c, c, 45, Math.PI * 1.5, Math.PI * 0.5, false)
-  ctx.strokeStyle = DIAL_COLORS.ARC_STROKE
+  ctx.strokeStyle = readCssColor(DIAL_CSS_VARS.ARC_STROKE)
   ctx.lineWidth = 2
   ctx.setLineDash([4, 4])
   ctx.stroke()
@@ -19,7 +25,7 @@ export const drawDialBackground = (ctx: CanvasRenderingContext2D, size: number):
   ctx.beginPath()
   ctx.moveTo(c, c - 45)
   ctx.lineTo(c, c + 45)
-  ctx.strokeStyle = DIAL_COLORS.AXIS_STROKE
+  ctx.strokeStyle = readCssColor(DIAL_CSS_VARS.AXIS_STROKE)
   ctx.stroke()
 }
 
@@ -37,8 +43,8 @@ const drawArmBar = (ctx: CanvasRenderingContext2D): void => {
   ctx.lineTo(x, y + r)
   ctx.quadraticCurveTo(x, y, x + r, y)
   ctx.closePath()
-  ctx.fillStyle = DIAL_COLORS.ARM_FILL
-  ctx.strokeStyle = DIAL_COLORS.ARM_STROKE
+  ctx.fillStyle = readCssColor(DIAL_CSS_VARS.ARM_FILL)
+  ctx.strokeStyle = readCssColor(DIAL_CSS_VARS.ARM_STROKE)
   ctx.lineWidth = 2
   ctx.fill()
   ctx.stroke()
@@ -56,7 +62,7 @@ export const drawArmPointer = (
   ctx.rotate((angleDegrees * Math.PI) / 180)
   ctx.beginPath()
   ctx.arc(0, 0, 6, 0, 2 * Math.PI)
-  ctx.fillStyle = DIAL_COLORS.PIVOT_FILL
+  ctx.fillStyle = readCssColor(DIAL_CSS_VARS.PIVOT_FILL)
   ctx.fill()
   drawArmBar(ctx)
   ctx.restore()

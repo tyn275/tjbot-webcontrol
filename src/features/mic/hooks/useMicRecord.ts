@@ -1,6 +1,7 @@
 import { useState, useCallback, useEffect, useRef, type MutableRefObject } from 'react'
 import { dispatchRobotCommand } from '../../../services/mqtt/mqtt-client'
 import { buildRecordCommand } from '../mic.commands'
+import { MIC_POWER_STATE } from '../mic.types'
 import { clampMicTimeout } from '../mic.utils'
 
 type CleanupFn = () => void
@@ -27,7 +28,7 @@ const useRecordStop = (deps: RecordDeps) => {
   return useCallback(() => {
     deps.cleanupRef.current?.()
     deps.cleanupRef.current = null
-    const ok = dispatchRecord(deps.botId, buildRecordCommand('off'), deps.isConnected)
+    const ok = dispatchRecord(deps.botId, buildRecordCommand(MIC_POWER_STATE.OFF), deps.isConnected)
     if (ok) {
       deps.setRecording(false)
     }
@@ -38,7 +39,7 @@ const useRecordStart = (deps: RecordDeps, timeout: number) => {
   return useCallback(() => {
     deps.cleanupRef.current?.()
     const sec = clampMicTimeout(timeout)
-    const cmd = buildRecordCommand('on', sec)
+    const cmd = buildRecordCommand(MIC_POWER_STATE.ON, sec)
     if (!dispatchRecord(deps.botId, cmd, deps.isConnected)) return
     deps.setRecording(true)
     deps.cleanupRef.current = startRecordTimer(sec * 1000 + 1000, () => deps.setRecording(false))

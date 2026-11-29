@@ -3,6 +3,7 @@ import { LedHexCard } from '../../features/led/LedHexCard'
 import { ArmPanel } from '../../features/arm/ArmPanel'
 import { AudioPanel } from '../../features/audio/AudioPanel'
 import { MicPanel } from '../../features/mic/MicPanel'
+import { CameraPanel } from '../../features/camera/CameraPanel'
 
 interface Props {
   readonly botId: string
@@ -25,6 +26,9 @@ export const GymPage: FC<Props> = ({ botId, isConnected }) => {
         </div>
         <div className="col-12 col-md-6">
           <MicPanel botId={botId} isConnected={isConnected} />
+        </div>
+        <div className="col-12 col-md-6">
+          <CameraPanel botId={botId} isConnected={isConnected} />
         </div>
       </div>
     </div>

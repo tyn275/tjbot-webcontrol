@@ -23,7 +23,7 @@ export const TtsVoiceSelect: FC<Props> = ({ lang, voice, onVoiceChange }) => {
       >
         {voices.map((v) => (
           <option key={v.value} value={v.value}>
-            {v.text}
+            {t(v.labelKey)}
           </option>
         ))}
       </select>

@@ -1,7 +1,7 @@
 import { buildCommand } from '../../services/mqtt/command'
+import { ARM_WAVE_OFF, type MuscleState, type WaveSpeed } from './arm.types'
 
-export type MuscleState = 'on' | 'off'
-export type WaveSpeed = 'fast' | 'slow'
+export type { MuscleState, WaveSpeed }
 
 // Tạo lệnh điều khiển góc quay servo cánh tay robot qua cổng phát lệnh tập trung
 export const buildArmCommand = (angle: number): string => {
@@ -20,5 +20,5 @@ export const buildWavehandCommand = (speed: WaveSpeed, times: number): string =>
 
 // Tạo lệnh dừng kịch bản vẫy tay khẩn cấp qua cổng phát lệnh tập trung
 export const buildStopWaveCommand = (): string => {
-  return buildCommand('Wavehand', 'off')
+  return buildCommand('Wavehand', ARM_WAVE_OFF)
 }

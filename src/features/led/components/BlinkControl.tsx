@@ -1,14 +1,15 @@
 import type { FC, ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { clampTimes } from '../../../core/hardware-limits'
+import type { LedBlinkSpeed } from '../led.types'
 import { BlinkSpeedSelect } from './BlinkSpeedSelect'
 
 interface Props {
   readonly blinkTimes: number
-  readonly blinkSpeed: 'fast' | 'slow'
+  readonly blinkSpeed: LedBlinkSpeed
   readonly colorName: string
   readonly onTimesChange: (times: number) => void
-  readonly onSpeedChange: (speed: 'fast' | 'slow') => void
+  readonly onSpeedChange: (speed: LedBlinkSpeed) => void
   readonly onBlink: () => void
 }
 

@@ -1,6 +1,6 @@
 import type { FC } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { MuscleState } from '../arm.commands'
+import { ARM_MUSCLE_STATE, type MuscleState } from '../arm.types'
 
 interface Props {
   readonly muscle: MuscleState
@@ -21,18 +21,18 @@ export const MuscleToggle: FC<Props> = ({ muscle, onToggle }) => {
         <button
           type="button"
           className={`btn btn-sm fw-bold px-3 border-0 rounded ${
-            muscle === 'on' ? 'btn-success text-white' : 'btn-outline-success'
+            muscle === ARM_MUSCLE_STATE.ON ? 'btn-success text-white' : 'btn-outline-success'
           }`}
-          onClick={() => onToggle('on')}
+          onClick={() => onToggle(ARM_MUSCLE_STATE.ON)}
         >
           {t('arm.muscleOn')}
         </button>
         <button
           type="button"
           className={`btn btn-sm fw-bold px-3 border-0 rounded ${
-            muscle === 'off' ? 'btn-danger text-white' : 'btn-outline-danger'
+            muscle === ARM_MUSCLE_STATE.OFF ? 'btn-danger text-white' : 'btn-outline-danger'
           }`}
-          onClick={() => onToggle('off')}
+          onClick={() => onToggle(ARM_MUSCLE_STATE.OFF)}
         >
           {t('arm.muscleOff')}
         </button>

@@ -26,6 +26,9 @@ export const ledTranslations = {
     effectGreenWhite: 'Xanh - Trắng',
     effectSevenColor: '7 Sắc',
     effectBreath: 'Nhịp thở',
+    channelR: 'R',
+    channelG: 'G',
+    channelB: 'B',
   },
   en: {
     title: 'INTELLIGENT LED',
@@ -54,5 +57,8 @@ export const ledTranslations = {
     effectGreenWhite: 'Green - White',
     effectSevenColor: '7 Colors',
     effectBreath: 'Breathing',
+    channelR: 'R',
+    channelG: 'G',
+    channelB: 'B',
   },
 } as const

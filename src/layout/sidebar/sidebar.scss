@@ -10,8 +10,8 @@
       to bottom,
       $sidebar-bg 0%,
       $sidebar-bg 50%,
-      rgba(44, 62, 80, 0.9) 75%,
-      rgba(44, 62, 80, 0.3) 100%
+      rgba($sidebar-bg, 0.9) 75%,
+      rgba($sidebar-bg, 0.3) 100%
     ),
     url('https://toolhub.app/tjbot/assets/images/lasertj2-594x595.png');
   background-size: 100% auto;
@@ -68,7 +68,7 @@
     &:hover,
     &--active {
       color: $white;
-      background-color: rgba(52, 73, 94, 0.85);
+      background-color: rgba($sidebar-hover-bg, 0.85);
       border-left-color: $warning-color;
     }
   }

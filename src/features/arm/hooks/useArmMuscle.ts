@@ -1,6 +1,7 @@
 import { useState, useCallback } from 'react'
 import { dispatchRobotCommand } from '../../../services/mqtt/mqtt-client'
-import { buildMuscleCommand, type MuscleState } from '../arm.commands'
+import { buildMuscleCommand } from '../arm.commands'
+import { ARM_MUSCLE_STATE, type MuscleState } from '../arm.types'
 
 interface MuscleParams {
   readonly botId: string
@@ -15,7 +16,7 @@ const emitMuscle = (state: MuscleState, botId: string, isConnected: boolean): vo
 
 // Hook quản lý trạng thái kích hoạt cơ bắp servo cánh tay
 export const useArmMuscle = ({ botId, isConnected }: MuscleParams) => {
-  const [muscle, setMuscle] = useState<MuscleState>('on')
+  const [muscle, setMuscle] = useState<MuscleState>(ARM_MUSCLE_STATE.ON)
 
   const sendMuscle = useCallback(
     (next: MuscleState) => {
@@ -26,7 +27,7 @@ export const useArmMuscle = ({ botId, isConnected }: MuscleParams) => {
   )
 
   const ensureMuscleOn = useCallback(() => {
-    if (muscle !== 'on') sendMuscle('on')
+    if (muscle !== ARM_MUSCLE_STATE.ON) sendMuscle(ARM_MUSCLE_STATE.ON)
   }, [muscle, sendMuscle])
 
   return { muscle, sendMuscle, ensureMuscleOn }

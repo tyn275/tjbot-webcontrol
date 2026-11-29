@@ -1,0 +1,115 @@
+@use '../../styles/abstracts/variables' as *;
+@use './camera-lens';
+
+// Phong cách giao diện phân hệ thị giác (Camera)
+.camera {
+  &__field-label {
+    font-size: 0.65rem;
+  }
+
+  &__input-prefix {
+    font-size: 0.7rem;
+  }
+
+  &__url-input {
+    font-size: 0.75rem;
+    font-family: monospace;
+
+    &--invalid {
+      border-color: $danger-color;
+
+      &:focus {
+        border-color: $danger-color;
+        box-shadow: 0 0 0 0.25rem rgba($danger-color, 0.25);
+      }
+    }
+  }
+
+  &__url-btn {
+    font-size: 0.7rem;
+    min-width: 96px;
+    white-space: nowrap;
+  }
+
+  &__alert {
+    font-size: 0.65rem;
+  }
+
+  &__screen {
+    min-height: 220px;
+    background-color: $camera-screen-bg;
+  }
+
+  &__video {
+    max-height: 240px;
+    object-fit: contain;
+    background-color: $camera-screen-video;
+  }
+
+  &__badge {
+    font-size: 0.65rem;
+    z-index: 5;
+  }
+
+  &__badge-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: $white;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+
+  &__resolution-select {
+    font-size: 0.78rem;
+  }
+
+  &__status-box {
+    min-height: 31px;
+  }
+
+  &__status-btn {
+    font-size: 0.7rem;
+    padding: 0.15rem 0.5rem;
+    white-space: nowrap;
+  }
+
+  &__status-text {
+    font-size: 0.72rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__config-toggle {
+    font-size: 0.72rem;
+  }
+
+  &__config-btn {
+    font-size: 0.68rem;
+    padding: 0.15rem 0.55rem;
+    white-space: nowrap;
+  }
+
+  &__btn-start {
+    font-size: 0.8rem;
+    --bs-btn-color: #{$white};
+    --bs-btn-bg: #{$camera-btn-start};
+    --bs-btn-border-color: #{$camera-btn-start};
+    --bs-btn-hover-color: #{$white};
+    --bs-btn-hover-bg: #{$camera-btn-start-dark};
+    --bs-btn-hover-border-color: #{$camera-btn-start-dark};
+    --bs-btn-active-color: #{$white};
+    --bs-btn-active-bg: #{$camera-btn-start-dark};
+    --bs-btn-active-border-color: #{$camera-btn-start-dark};
+    --bs-btn-disabled-color: #{$white};
+    --bs-btn-disabled-bg: #{$camera-btn-start};
+    --bs-btn-disabled-border-color: #{$camera-btn-start};
+    --bs-btn-disabled-opacity: 0.55;
+  }
+
+  &__btn-stop {
+    font-size: 0.8rem;
+  }
+}

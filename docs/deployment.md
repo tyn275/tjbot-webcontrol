@@ -9,7 +9,7 @@
 Dự án được thiết kế theo kiến trúc Client tĩnh hoàn toàn (Static SPA), không cần máy chủ Backend trung gian:
 
 - **Frontend tĩnh**: Ứng dụng React 19 + Vite đóng gói thành các file tĩnh (`dist/`) được deploy trực tiếp lên **GitHub Pages** hoặc bất kỳ máy chủ tĩnh / CDN nào (Nginx, Cloudflare Pages, Vercel).
-- **Giao tiếp phần cứng**: Trình duyệt kết nối WSS (`wss://mqtt.toolhub.app:8084/mqtt`) trực tiếp tới Mosquitto Broker và sử dụng Web Serial API cho chế độ ngoại tuyến.
+- **Giao tiếp phần cứng**: Trình duyệt kết nối WSS (`wss://mqtt.toolhub.app:8084/mqtt`) trực tiếp tới Mosquitto Broker và phát trực tiếp luồng camera qua HTTPS HLS.
 - **Trí tuệ nhân tạo (AI)**: Gọi trực tiếp API Gemini từ trình duyệt với API Key được quản lý an toàn trong `sessionStorage`.
 
 ---
@@ -20,7 +20,8 @@ Dự án đã tích hợp workflow tự động tại `.github/workflows/deploy.
 
 1. Khi code được merge vào nhánh `main`, GitHub Actions sẽ tự động:
    - Cài đặt môi trường Node.js.
-   - Nạp các biến môi trường từ GitHub Secrets / Variables (`MQTT_HOST`, `MQTT_PORT`, `MQTT_PATH`, `HLS_BASE_URL`, `DEFAULT_BOT_ID`).
+   - Nạp các biến môi trường từ GitHub Secrets / Variables (`MQTT_HOST`, `MQTT_PORT`, `MQTT_PATH`, `MQTT_PASSWORD`, `HLS_BASE_URL`, `RTSP_BASE_URL`, `DEFAULT_BOT_ID`).
+   - Lưu ý: Đối với `RTSP_BASE_URL` có thông tin xác thực publish MediaMTX, cấu hình qua **GitHub Secrets** (`secrets.RTSP_BASE_URL`) để ưu tiên trước `vars.RTSP_BASE_URL`.
    - Chạy kiểm tra Quality Gate toàn diện: `npm run check`.
    - Đóng gói ứng dụng vào thư mục `./dist`.
    - Deploy trực tiếp lên GitHub Pages.

@@ -3,7 +3,13 @@ import { dispatchRobotCommand } from '../../../services/mqtt/mqtt-client'
 import { HARDWARE_LIMITS, truncateTtsText, isCjkText } from '../../../core/hardware-limits'
 import { buildTtsCommand, buildSilentCommand } from '../audio.commands'
 import { estimateTtsDurationMs, countWords } from '../audio.utils'
-import { VOICE_DATA, type TtsLanguage, type TtsService } from '../audio.types'
+import {
+  TTS_LANGUAGE,
+  TTS_SERVICE,
+  VOICE_DATA,
+  type TtsLanguage,
+  type TtsService,
+} from '../audio.types'
 import { useTtsPlayer } from './useTtsPlayer'
 
 const dispatchTts = (botId: string, cmd: string, isConnected: boolean): boolean => {
@@ -11,7 +17,7 @@ const dispatchTts = (botId: string, cmd: string, isConnected: boolean): boolean 
 }
 
 const truncateInputText = (val: string, lang: TtsLanguage): string => {
-  const isCjk = lang === 'ja' || isCjkText(val)
+  const isCjk = lang === TTS_LANGUAGE.JA || isCjkText(val)
   return countWords(val, lang) > HARDWARE_LIMITS.TTS_MAX_WORDS
     ? truncateTtsText(val, HARDWARE_LIMITS.TTS_MAX_WORDS, isCjk)
     : val
@@ -41,9 +47,9 @@ const useTtsTextState = (lang: TtsLanguage) => {
 
 // Hook con quản lý cấu hình quốc gia, giọng đọc và dịch vụ tổng hợp
 const useTtsVoiceConfig = () => {
-  const [lang, setLang] = useState<TtsLanguage>('vi')
-  const [voice, setVoice] = useState('vi-VN-Standard-A')
-  const [service, setService] = useState<TtsService>('Google')
+  const [lang, setLang] = useState<TtsLanguage>(TTS_LANGUAGE.VI)
+  const [voice, setVoice] = useState(VOICE_DATA[TTS_LANGUAGE.VI][0]?.value ?? '')
+  const [service, setService] = useState<TtsService>(TTS_SERVICE.GOOGLE)
 
   const handleLang = useCallback((newLang: TtsLanguage) => {
     setLang(newLang)

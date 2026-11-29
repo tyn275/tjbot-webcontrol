@@ -56,6 +56,18 @@ $mic-card-bg: #fafafa;
 $mic-focus-border: #a5d8ff;
 $mic-btn-action: #17a2b8;
 
+// Bảng màu phân hệ thị giác (Camera)
+$camera-accent: #748ffc;
+$camera-icon-bg: #f3f0ff;
+$camera-btn-start: #5c7cfa;
+$camera-btn-start-dark: #4263eb;
+$camera-screen-bg: #0f1418;
+$camera-screen-video: #000000;
+$camera-lens-bg: #2f3640;
+$camera-lens-border: #487eb0;
+$camera-lens-core: #111111;
+$camera-lens-icon: #718093;
+
 :root {
   --led-accent: #{$led-accent};
   --led-icon-bg: #{$led-icon-bg};
@@ -75,4 +87,7 @@ $mic-btn-action: #17a2b8;
   --mic-accent-dark: #{$mic-accent-dark};
   --mic-icon-bg: #{$mic-icon-bg};
   --mic-pulse-blue: #{$mic-pulse-blue};
+  --camera-accent: #{$camera-accent};
+  --camera-icon-bg: #{$camera-icon-bg};
+  --camera-btn-start: #{$camera-btn-start};
 }

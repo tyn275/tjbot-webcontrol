@@ -1,7 +1,7 @@
 import type { FC, ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { clampTimes } from '../../../core/hardware-limits'
-import type { WaveSpeed } from '../arm.commands'
+import { ARM_WAVE_SPEED, type WaveSpeed } from '../arm.types'
 
 interface Props {
   readonly times: number
@@ -38,8 +38,8 @@ export const WaveInputs: FC<Props> = ({ times, speed, onTimesChange, onSpeedChan
             onSpeedChange(e.target.value as WaveSpeed)
           }
         >
-          <option value="fast">{t('arm.speedFast')}</option>
-          <option value="slow">{t('arm.speedSlow')}</option>
+          <option value={ARM_WAVE_SPEED.FAST}>{t('arm.speedFast')}</option>
+          <option value={ARM_WAVE_SPEED.SLOW}>{t('arm.speedSlow')}</option>
         </select>
       </div>
     </>

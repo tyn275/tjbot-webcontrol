@@ -1,4 +1,11 @@
-import { useRef, useEffect, useCallback, type PointerEvent, type RefObject } from 'react'
+import {
+  useRef,
+  useEffect,
+  useCallback,
+  type MutableRefObject,
+  type PointerEvent,
+  type RefObject,
+} from 'react'
 import { computeAngleFromMouse } from '../components/angle-dial.canvas'
 
 interface DragOptions {
@@ -19,12 +26,12 @@ const handlePointerMove = (e: globalThis.PointerEvent, state: DragState, opts: D
   opts.onChange(next)
 }
 
-const useDragEvents = (state: DragState, opts: DragOptions) => {
+const useDragEvents = (stateRef: MutableRefObject<DragState>, opts: DragOptions) => {
   useEffect(() => {
-    const onMove = (e: globalThis.PointerEvent) => handlePointerMove(e, state, opts)
+    const onMove = (e: globalThis.PointerEvent) => handlePointerMove(e, stateRef.current, opts)
     const onUp = () => {
-      if (!state.isDragging) return
-      state.isDragging = false
+      if (!stateRef.current.isDragging) return
+      stateRef.current.isDragging = false
       opts.onCommit()
     }
     window.addEventListener('pointermove', onMove)
@@ -33,13 +40,13 @@ const useDragEvents = (state: DragState, opts: DragOptions) => {
       window.removeEventListener('pointermove', onMove)
       window.removeEventListener('pointerup', onUp)
     }
-  }, [state, opts])
+  }, [stateRef, opts])
 }
 
 // Hook hỗ trợ tương tác kéo rê con trỏ trên Canvas để tính góc quay đĩa
 export const useDialDrag = (opts: DragOptions) => {
   const stateRef = useRef<DragState>({ isDragging: false, lastAngle: 0 })
-  useDragEvents(stateRef.current, opts)
+  useDragEvents(stateRef, opts)
 
   const onPointerDown = useCallback(
     (e: PointerEvent<HTMLCanvasElement>) => {

@@ -6,6 +6,7 @@ interface AppEnv {
   readonly MQTT_PATH: string
   readonly MQTT_PASSWORD: string
   readonly HLS_BASE_URL: string
+  readonly RTSP_BASE_URL: string
   readonly DEFAULT_BOT_ID: string
   readonly BASE_PATH: string
 }

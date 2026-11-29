@@ -3,12 +3,12 @@ import { dispatchRobotCommand } from '../../../services/mqtt/mqtt-client'
 import { logCommandError } from '../../../services/logger/log.service'
 import { buildRainbowCommand, buildLedOffCommand } from '../led.commands'
 
-const sendRainbowEffect = (botId: string, effect: string): boolean => {
-  return dispatchRobotCommand(botId, buildRainbowCommand(effect))
+const sendRainbowEffect = (botId: string, effect: string, isConnected: boolean): boolean => {
+  return dispatchRobotCommand(botId, buildRainbowCommand(effect), isConnected)
 }
 
-const sendStopEffect = (botId: string): void => {
-  dispatchRobotCommand(botId, buildLedOffCommand())
+const sendStopEffect = (botId: string, isConnected: boolean): void => {
+  dispatchRobotCommand(botId, buildLedOffCommand(), isConnected)
 }
 
 const useSyncDisconnected = (isConnected: boolean, onReset: () => void): void => {
@@ -25,14 +25,14 @@ export const useLedRainbow = (botId: string, isConnected = false) => {
   const triggerEffect = useCallback(
     (eff: string) => {
       if (!isConnected) return logCommandError(buildRainbowCommand(eff))
-      if (sendRainbowEffect(botId, eff)) setActiveEffect(eff)
+      if (sendRainbowEffect(botId, eff, isConnected)) setActiveEffect(eff)
     },
     [botId, isConnected]
   )
 
   const turnOff = useCallback(() => {
     if (!isConnected) return logCommandError(buildLedOffCommand())
-    sendStopEffect(botId)
+    sendStopEffect(botId, isConnected)
     setActiveEffect(null)
   }, [botId, isConnected])
 

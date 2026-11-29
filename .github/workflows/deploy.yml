@@ -38,7 +38,8 @@ jobs:
           MQTT_PORT: ${{ vars.MQTT_PORT || '8084' }}
           MQTT_PATH: ${{ vars.MQTT_PATH || '/mqtt' }}
           MQTT_PASSWORD: ${{ secrets.MQTT_PASSWORD }}
-          HLS_BASE_URL: ${{ vars.HLS_BASE_URL || 'https://media.toolhub.app' }}
+          HLS_BASE_URL: ${{ vars.HLS_BASE_URL || 'https://mediamtx.toolhub.app' }}
+          RTSP_BASE_URL: ${{ secrets.RTSP_BASE_URL || vars.RTSP_BASE_URL || 'rtsp://mediamtx.toolhub.app:8554' }}
           DEFAULT_BOT_ID: ${{ vars.DEFAULT_BOT_ID || 'tjbot1' }}
           BASE_PATH: /${{ github.event.repository.name }}/
         run: npm run check
