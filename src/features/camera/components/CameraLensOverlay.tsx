@@ -12,8 +12,5 @@ export const CameraLensOverlay: FC<Props> = ({ isStreaming }) => (
         <i className="fa-solid fa-eye-slash camera__lens-icon" />
       </div>
     </div>
-    <div className="mt-2 text-muted camera__eye-hint">
-      <i className="fa-solid fa-eye text-secondary" />
-    </div>
   </div>
 )

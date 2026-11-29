@@ -1,4 +1,5 @@
 import { i18n } from '../../i18n/i18n'
+import { maskSecrets } from '../../core/secret-mask'
 
 export interface LogEntry {
   readonly id: number
@@ -48,15 +49,15 @@ export const logDisconnectedManual = (): void => {
 }
 
 export const logCommandSent = (botId: string, command: string): void => {
-  appendLog(i18n.t('logCommandSent', { topic: `${botId}/commands`, command }))
+  appendLog(i18n.t('logCommandSent', { topic: `${botId}/commands`, command: maskSecrets(command) }))
 }
 
 export const logCommandError = (command: string): void => {
-  appendLog(i18n.t('logCommandError', { command }))
+  appendLog(i18n.t('logCommandError', { command: maskSecrets(command) }))
 }
 
 export const logStatusReceive = (topic: string, message: string): void => {
-  appendLog(i18n.t('logStatusReceive', { topic, message }))
+  appendLog(i18n.t('logStatusReceive', { topic, message: maskSecrets(message) }))
 }
 
 export const logDirectMessage = (message: string): void => {

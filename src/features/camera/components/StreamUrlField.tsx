@@ -5,18 +5,18 @@ interface Props {
   readonly value: string
   readonly placeholder: string
   readonly prefixIconClass: string
-  readonly actionIconClass: string
-  readonly actionLabel: string
-  readonly buttonClassName: string
+  readonly actionIconClass?: string
+  readonly actionLabel?: string
+  readonly buttonClassName?: string
   readonly hasError: boolean
   readonly errorText: string
   readonly disabled?: boolean
   readonly actionDisabled?: boolean
   readonly onChange: (value: string) => void
-  readonly onAction: () => void
+  readonly onAction?: () => void
 }
 
-// Ô nhập địa chỉ luồng video kèm nút thao tác và cảnh báo lỗi nội dòng
+// Ô nhập địa chỉ luồng video kèm nút thao tác tùy chọn và cảnh báo lỗi nội dòng
 export const StreamUrlField: FC<Props> = (p) => (
   <div className="col-12">
     <label className="text-muted small fw-bold d-block mb-1 camera__field-label">{p.label}</label>
@@ -33,15 +33,17 @@ export const StreamUrlField: FC<Props> = (p) => (
         disabled={p.disabled}
         onChange={(e) => p.onChange(e.target.value)}
       />
-      <button
-        type="button"
-        className={p.buttonClassName}
-        disabled={p.actionDisabled ?? p.disabled}
-        onClick={p.onAction}
-      >
-        <i className={`${p.actionIconClass} me-1`} />
-        {p.actionLabel}
-      </button>
+      {p.onAction && p.actionLabel && (
+        <button
+          type="button"
+          className={p.buttonClassName ?? 'btn btn-outline-secondary'}
+          disabled={p.actionDisabled ?? p.disabled}
+          onClick={p.onAction}
+        >
+          {p.actionIconClass && <i className={`${p.actionIconClass} me-1`} />}
+          {p.actionLabel}
+        </button>
+      )}
     </div>
     {p.hasError && <div className="text-danger fw-bold mt-1 camera__alert">{p.errorText}</div>}
   </div>

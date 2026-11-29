@@ -6,6 +6,7 @@ import {
   isMqttConnected,
 } from '../services/mqtt/mqtt-client'
 import { logStartingNetwork, logDisconnectedManual } from '../services/logger/log.service'
+import { isValidBotId } from '../core/bot-id'
 import { env } from '../core/env'
 
 const handleConnect = async (botId: string): Promise<boolean> => {
@@ -58,10 +59,11 @@ export const useMqttConnection = (botId: string) => {
   useUnloadDisconnect(isConnected)
 
   const toggleConnect = async () => {
-    if (isConnecting) return
+    const trimmed = botId.trim()
+    if (isConnecting || (!isConnected && !isValidBotId(trimmed))) return
     setIsConnecting(true)
     try {
-      await executeToggle(botId, isConnected, setIsConnected)
+      await executeToggle(trimmed, isConnected, setIsConnected)
     } finally {
       setIsConnecting(false)
     }

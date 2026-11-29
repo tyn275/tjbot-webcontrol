@@ -20,7 +20,7 @@ export const AppViewport: FC<Props> = ({ activeTab, hasVisitedIntro, botId, isCo
       </div>
     )}
     <div className={`h-100 ${activeTab !== 'gym' ? 'd-none' : ''}`}>
-      <GymPage botId={botId} isConnected={isConnected} />
+      <GymPage botId={botId} isConnected={isConnected} isActive={activeTab === 'gym'} />
     </div>
     {activeTab === 'actions' && <GymPlaceholderCard titleKey="navActions" />}
     {activeTab === 'wifi' && <GymPlaceholderCard titleKey="navWifi" />}

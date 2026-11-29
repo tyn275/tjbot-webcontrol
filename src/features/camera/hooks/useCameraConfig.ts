@@ -31,16 +31,20 @@ const useCameraUrlField = (defaultUrl: string) => {
   return { value, isCustom: state.custom !== null, hasError: state.err, onChange, reset, validate }
 }
 
+const useResetBothFields = (resetHls: () => void, resetRtsp: () => void) => {
+  return useCallback(() => {
+    resetHls()
+    resetRtsp()
+  }, [resetHls, resetRtsp])
+}
+
 // Hook quản lý trạng thái cấu hình hai đường dẫn HLS và RTSP của phân hệ Camera
 export const useCameraConfig = (botId: string) => {
   const hls = useCameraUrlField(buildDefaultHlsUrl(botId))
   const rtsp = useCameraUrlField(buildDefaultRtspUrl(botId))
   const [isConfigOpen, setIsConfigOpen] = useState(false)
   const toggleConfig = useCallback(() => setIsConfigOpen((prev) => !prev), [])
-  const resetDefaults = useCallback(() => {
-    hls.reset()
-    rtsp.reset()
-  }, [hls, rtsp])
+  const resetDefaults = useResetBothFields(hls.reset, rtsp.reset)
 
   return {
     hls,

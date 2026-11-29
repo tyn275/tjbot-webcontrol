@@ -50,8 +50,25 @@ export default tseslint.config(
     },
   },
   {
+    // Cấm export default và inline style trong mã nguồn ứng dụng
+    files: ['**/src/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: "JSXAttribute[name.name='style']",
+          message: 'CẤM inline style style={{...}}. Bắt buộc dùng class SCSS theo chuẩn BEM.',
+        },
+        {
+          selector: 'ExportDefaultDeclaration',
+          message: 'CẤM export default trong mã nguồn nội bộ. Bắt buộc dùng named export.',
+        },
+      ],
+    },
+  },
+  {
     // Cô lập các module tính năng, không cho phép import chéo giữa các tính năng độc lập
-    files: ['**/src/features/{arm,led,audio,mic,camera,wifi,askme,intro}/**/*.{ts,tsx}'],
+    files: ['**/src/features/{arm,led,audio,mic,camera,wifi,askme,gesture,intro}/**/*.{ts,tsx}'],
     rules: {
       'no-restricted-imports': [
         'error',
@@ -59,6 +76,7 @@ export default tseslint.config(
           patterns: [
             {
               group: [
+                '**/features/**',
                 '../arm/**',
                 '../led/**',
                 '../audio/**',
@@ -66,6 +84,7 @@ export default tseslint.config(
                 '../camera/**',
                 '../wifi/**',
                 '../askme/**',
+                '../gesture/**',
                 '../intro/**',
                 '../../arm/**',
                 '../../led/**',
@@ -74,6 +93,7 @@ export default tseslint.config(
                 '../../camera/**',
                 '../../wifi/**',
                 '../../askme/**',
+                '../../gesture/**',
                 '../../intro/**',
               ],
               message:

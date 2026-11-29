@@ -1,5 +1,6 @@
 import type { FC, RefObject } from 'react'
-import { CAMERA_BADGES, CAMERA_BADGE_MODE, type CameraBadgeMode } from '../camera.types'
+import { useTranslation } from 'react-i18next'
+import { CAMERA_BADGE_KEYS, CAMERA_BADGE_MODE, type CameraBadgeMode } from '../camera.types'
 import { CameraLensOverlay } from './CameraLensOverlay'
 
 interface Props {
@@ -15,6 +16,7 @@ const BADGE_BG: Record<CameraBadgeMode, string> = {
 
 // Khung trình phát video camera kèm ống kính chờ và huy hiệu trạng thái
 export const VideoPlayerBox: FC<Props> = ({ badgeMode, videoRef }) => {
+  const { t } = useTranslation()
   const isLive = badgeMode !== CAMERA_BADGE_MODE.OFFLINE
 
   return (
@@ -33,7 +35,7 @@ export const VideoPlayerBox: FC<Props> = ({ badgeMode, videoRef }) => {
           className={`position-absolute top-0 end-0 m-3 badge px-2 py-1 small camera__badge ${BADGE_BG[badgeMode]}`}
         >
           {isLive && <span className="camera__badge-dot" />}
-          {CAMERA_BADGES[badgeMode]}
+          {t(CAMERA_BADGE_KEYS[badgeMode])}
         </div>
       </div>
     </div>

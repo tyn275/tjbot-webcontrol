@@ -26,19 +26,26 @@ const handlePointerMove = (e: globalThis.PointerEvent, state: DragState, opts: D
   opts.onChange(next)
 }
 
+const commitDrag = (state: DragState, onCommit: () => void): void => {
+  if (!state.isDragging) return
+  state.isDragging = false
+  onCommit()
+}
+
 const useDragEvents = (stateRef: MutableRefObject<DragState>, opts: DragOptions) => {
   useEffect(() => {
     const onMove = (e: globalThis.PointerEvent) => handlePointerMove(e, stateRef.current, opts)
-    const onUp = () => {
-      if (!stateRef.current.isDragging) return
+    const onUp = () => commitDrag(stateRef.current, opts.onCommit)
+    const onCancel = () => {
       stateRef.current.isDragging = false
-      opts.onCommit()
     }
     window.addEventListener('pointermove', onMove)
     window.addEventListener('pointerup', onUp)
+    window.addEventListener('pointercancel', onCancel)
     return () => {
       window.removeEventListener('pointermove', onMove)
       window.removeEventListener('pointerup', onUp)
+      window.removeEventListener('pointercancel', onCancel)
     }
   }, [stateRef, opts])
 }

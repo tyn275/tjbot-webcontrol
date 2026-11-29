@@ -10,6 +10,7 @@ import {
 } from '../camera.types'
 import { useCameraConfig, type CameraConfigState } from './useCameraConfig'
 import { useHlsPlayer } from './useHlsPlayer'
+import { useTabStreamVisibility } from './useTabStreamVisibility'
 import {
   runCheckStatus,
   runPreviewHls,
@@ -33,22 +34,27 @@ const clearWatchersOnly = (bagRef: MutableRefObject<CameraTimerBag>): void => {
   bag.watcher = null
 }
 
+const clearPlayerTimerOnly = (bagRef: MutableRefObject<CameraTimerBag>): void => {
+  const bag = bagRef.current
+  if (!bag.playerTimer) return
+  clearTimeout(bag.playerTimer)
+  bag.playerTimer = null
+}
+
 const clearAllBagTimers = (bagRef: MutableRefObject<CameraTimerBag>): void => {
   const bag = bagRef.current
   if (bag.startTimer) {
     clearTimeout(bag.startTimer)
     bag.startTimer = null
   }
-  if (bag.playerTimer) {
-    clearTimeout(bag.playerTimer)
-    bag.playerTimer = null
-  }
+  clearPlayerTimerOnly(bagRef)
   clearWatchersOnly(bagRef)
 }
 
 const useCameraTimers = (botId: string, stopPlayer: () => void): CameraTimersApi => {
   const bagRef = useRef<CameraTimerBag>(createTimerBag())
   const clearCheckWatchers = useCallback(() => clearWatchersOnly(bagRef), [])
+  const clearPlayerTimer = useCallback(() => clearPlayerTimerOnly(bagRef), [])
   const clearAllTimers = useCallback(() => clearAllBagTimers(bagRef), [])
 
   useEffect(() => {
@@ -58,7 +64,7 @@ const useCameraTimers = (botId: string, stopPlayer: () => void): CameraTimersApi
     }
   }, [botId, clearAllTimers, stopPlayer])
 
-  return { bagRef, clearAllTimers, clearCheckWatchers }
+  return { bagRef, clearAllTimers, clearCheckWatchers, clearPlayerTimer }
 }
 
 const useCameraDisplayState = () => {
@@ -99,23 +105,32 @@ const buildActionBindings = (ctx: ActionContext) => ({
 const useCameraContext = (botId: string, isConnected: boolean, config: CameraConfigState) => {
   const display = useCameraDisplayState()
   const { setBadgeMode, setStatusState, setCommandLog } = display
+  const { resetDefaults } = config
   const { videoRef, startPlayer, stopPlayer, isPlayerActive } = useHlsPlayer()
   const timers = useCameraTimers(botId, stopPlayer)
   const resetDisplay = useCallback(() => {
+    resetDefaults()
     setBadgeMode(CAMERA_BADGE_MODE.OFFLINE)
     setStatusState(CAMERA_STATUS.IDLE)
     setCommandLog('')
-  }, [setBadgeMode, setStatusState, setCommandLog])
+  }, [resetDefaults, setBadgeMode, setStatusState, setCommandLog])
   useResetOnBotChange(botId, resetDisplay)
   const player: CameraPlayerApi = { startPlayer, stopPlayer, isPlayerActive }
   const ctx: ActionContext = { botId, isConnected, config, display, timers, player }
-  return { display, videoRef, ctx }
+  return { display, videoRef, ctx, timers, player }
 }
 
 // Hook điều phối toàn bộ lệnh MQTT, luồng HLS và cấu hình phần cứng Camera
-export const useCamera = (botId = env.defaultBotId, isConnected = false) => {
+export const useCamera = (botId = env.defaultBotId, isConnected = false, isActive = true) => {
   const config = useCameraConfig(botId)
-  const { display, videoRef, ctx } = useCameraContext(botId, isConnected, config)
+  const { display, videoRef, ctx, timers, player } = useCameraContext(botId, isConnected, config)
+  useTabStreamVisibility({
+    isActive,
+    badgeMode: display.badgeMode,
+    hlsUrl: config.hls.value.trim(),
+    timers,
+    player,
+  })
 
   return {
     botId,

@@ -51,10 +51,11 @@ const useNavigation = () => {
 
 export const App: FC = () => {
   const [botId, setBotId] = useState(() => getSavedBotId(env.defaultBotId))
+  const normalizedBotId = botId.trim()
   const nav = useNavigation()
   const logStream = useLogStream()
-  const { isConnected, isConnecting, toggleConnect } = useMqttConnection(botId)
-  const recentBotIds = useRecentBotHistory(botId, isConnected)
+  const { isConnected, isConnecting, toggleConnect } = useMqttConnection(normalizedBotId)
+  const recentBotIds = useRecentBotHistory(normalizedBotId, isConnected)
 
   return (
     <div className="app-root">
@@ -77,7 +78,7 @@ export const App: FC = () => {
           <AppViewport
             activeTab={nav.activeTab}
             hasVisitedIntro={nav.hasVisitedIntro}
-            botId={botId}
+            botId={normalizedBotId}
             isConnected={isConnected}
           />
           <LogMonitor logs={logStream.logs} />

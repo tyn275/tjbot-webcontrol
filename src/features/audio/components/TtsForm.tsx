@@ -17,7 +17,7 @@ export const TtsForm: FC<Props> = ({ tts }) => {
       <TtsTextInput
         text={tts.text}
         wordCount={tts.wordCount}
-        isOverLimit={tts.isOverLimit}
+        isTruncated={tts.isTruncated}
         isEmptyAlert={tts.isEmptyAlert}
         onTextChange={tts.setText}
       />

@@ -46,18 +46,20 @@ const attachSafariStream = (video: HTMLVideoElement, streamUrl: string): Cleanup
 }
 
 const launchStream = async (params: StartStreamParams): Promise<void> => {
+  const owner = params.stateRef.current
+  const isStale = () => params.stateRef.current !== owner
   try {
     const { default: HlsLib } = await import('hls.js')
-    if (params.stateRef.current.activeUrl !== params.streamUrl) return
+    if (isStale()) return
     if (HlsLib.isSupported()) {
-      params.stateRef.current.hls = attachHlsStream(params, HlsLib)
+      owner.hls = attachHlsStream(params, HlsLib)
       return
     }
     if (params.video.canPlayType('application/vnd.apple.mpegurl')) {
-      params.stateRef.current.safariCleanup = attachSafariStream(params.video, params.streamUrl)
+      owner.safariCleanup = attachSafariStream(params.video, params.streamUrl)
     }
   } catch {
-    if (params.stateRef.current.activeUrl !== params.streamUrl) return
+    if (isStale()) return
     logDirectMessage(params.t('camera.logHlsNetworkError'))
     params.onAbort()
   }

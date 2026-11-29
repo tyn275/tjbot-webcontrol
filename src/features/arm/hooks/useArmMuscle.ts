@@ -9,9 +9,9 @@ interface MuscleParams {
 }
 
 // Gửi lệnh đóng/ngắt cơ bắp servo cánh tay qua kết nối MQTT
-const emitMuscle = (state: MuscleState, botId: string, isConnected: boolean): void => {
+const emitMuscle = (state: MuscleState, botId: string, isConnected: boolean): boolean => {
   const cmd = buildMuscleCommand(state)
-  dispatchRobotCommand(botId, cmd, isConnected)
+  return dispatchRobotCommand(botId, cmd, isConnected)
 }
 
 // Hook quản lý trạng thái kích hoạt cơ bắp servo cánh tay
@@ -20,8 +20,7 @@ export const useArmMuscle = ({ botId, isConnected }: MuscleParams) => {
 
   const sendMuscle = useCallback(
     (next: MuscleState) => {
-      setMuscle(next)
-      emitMuscle(next, botId, isConnected)
+      if (emitMuscle(next, botId, isConnected)) setMuscle(next)
     },
     [botId, isConnected]
   )

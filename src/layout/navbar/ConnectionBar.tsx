@@ -8,6 +8,7 @@ import {
   type RefObject,
 } from 'react'
 import { useTranslation } from 'react-i18next'
+import { isValidBotId } from '../../core/bot-id'
 import { BotIdMenu } from './BotIdMenu'
 
 export interface ConnectionBarProps {
@@ -29,6 +30,9 @@ interface BotIdSelectorProps {
 
 const isBotIdDisabled = (isConnected: boolean, isConnecting: boolean): boolean =>
   isConnected || isConnecting
+
+const isConnectDisabled = (isConnected: boolean, isConnecting: boolean, botId: string): boolean =>
+  isConnecting || (!isConnected && !isValidBotId(botId))
 
 const useClickOutside = (ref: RefObject<HTMLElement | null>, onClose: () => void) => {
   useEffect(() => {
@@ -129,7 +133,7 @@ export const ConnectionBar: FC<ConnectionBarProps> = ({
       />
       <button
         type="button"
-        disabled={isConnecting}
+        disabled={isConnectDisabled(isConnected, isConnecting, botId)}
         className={`btn btn-sm fw-bold px-3 connection-bar__btn ${
           isConnected ? 'btn-danger' : 'btn-success'
         } ${isConnecting ? 'connection-bar__btn--connecting' : ''}`}

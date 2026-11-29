@@ -1,4 +1,5 @@
 import type { MutableRefObject } from 'react'
+import { maskSecrets } from '../../../core/secret-mask'
 import { dispatchRobotCommand, isMqttConnected } from '../../../services/mqtt/mqtt-client'
 import { startMqttStatusWatcher, type CleanupFn } from '../../../services/mqtt/status-watcher'
 import {
@@ -39,6 +40,7 @@ export interface CameraTimersApi {
   readonly bagRef: MutableRefObject<CameraTimerBag>
   readonly clearAllTimers: () => void
   readonly clearCheckWatchers: () => void
+  readonly clearPlayerTimer: () => void
 }
 
 export interface CameraPlayerApi {
@@ -92,7 +94,7 @@ export const runPreviewHls = (ctx: ActionContext): void => {
   ctx.timers.clearAllTimers()
   const hlsUrl = ctx.config.hls.value.trim()
   const cmd = buildSetVideoStreamCommand(hlsUrl)
-  ctx.display.setCommandLog(cmd)
+  ctx.display.setCommandLog(maskSecrets(cmd))
   if (!dispatchRobotCommand(ctx.botId, cmd, ctx.isConnected)) return
   ctx.display.setBadgeMode(CAMERA_BADGE_MODE.VOD)
   ctx.player.startPlayer(hlsUrl)
@@ -129,7 +131,7 @@ export const runStartCamera = (ctx: ActionContext): void => {
   }
   ctx.timers.clearAllTimers()
   const srvCmd = buildSetStreamingServerCommand(ctx.config.rtsp.value.trim())
-  ctx.display.setCommandLog(srvCmd)
+  ctx.display.setCommandLog(maskSecrets(srvCmd))
   if (!dispatchRobotCommand(ctx.botId, srvCmd, ctx.isConnected)) return
   ctx.display.setBadgeMode(CAMERA_BADGE_MODE.LIVE)
   ctx.display.setStatusState(CAMERA_STATUS.IDLE)

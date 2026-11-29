@@ -48,8 +48,8 @@ export const CAMERA_URL_PLACEHOLDERS = {
   rtsp: 'rtsp://user:pass@...:8554/tjbot1',
 } as const
 
-export const CAMERA_BADGES: Record<CameraBadgeMode, string> = {
-  [CAMERA_BADGE_MODE.OFFLINE]: 'OFFLINE',
-  [CAMERA_BADGE_MODE.LIVE]: 'LIVE STREAM',
-  [CAMERA_BADGE_MODE.VOD]: 'PLAYING VOD/LIVE',
+export const CAMERA_BADGE_KEYS: Record<CameraBadgeMode, string> = {
+  [CAMERA_BADGE_MODE.OFFLINE]: 'camera.badgeOffline',
+  [CAMERA_BADGE_MODE.LIVE]: 'camera.badgeLive',
+  [CAMERA_BADGE_MODE.VOD]: 'camera.badgeVod',
 } as const
