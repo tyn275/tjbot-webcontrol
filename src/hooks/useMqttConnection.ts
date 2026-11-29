@@ -38,10 +38,17 @@ const executeToggle = async (
   isConnected: boolean,
   setConnected: (val: boolean) => void
 ) => {
-  const timeoutPromise = new Promise<boolean>((res) => setTimeout(() => res(false), 8000))
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const timeoutPromise = new Promise<boolean>((res) => {
+    timer = setTimeout(() => res(false), 8000)
+  })
   const actionPromise = isConnected ? handleDisconnect() : handleConnect(botId)
-  const next = await Promise.race([actionPromise, timeoutPromise])
-  setConnected(next)
+  try {
+    const next = await Promise.race([actionPromise, timeoutPromise])
+    setConnected(next)
+  } finally {
+    if (timer) clearTimeout(timer)
+  }
 }
 
 export const useMqttConnection = (botId: string) => {

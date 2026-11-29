@@ -1,7 +1,8 @@
 import { useState, useCallback } from 'react'
 import { clampTimes } from '../../../core/hardware-limits'
 import { dispatchRobotCommand } from '../../../services/mqtt/mqtt-client'
-import { buildWavehandCommand, buildStopWaveCommand, type WaveSpeed } from '../arm.commands'
+import { buildWavehandCommand, buildStopWaveCommand } from '../arm.commands'
+import { ARM_WAVE_SPEED, type WaveSpeed } from '../arm.types'
 
 interface WaveParams {
   readonly botId: string
@@ -17,8 +18,8 @@ const emit = (cmd: string, botId: string, isConnected: boolean): void => {
 // Hook quản lý trạng thái và thao tác phát lệnh kịch bản vẫy tay
 export const useArmWave = ({ botId, isConnected, onEnsureMuscle }: WaveParams) => {
   const [times, setTimes] = useState(1)
-  const [speed, setSpeed] = useState<WaveSpeed>('fast')
-  const [commandLog, setCommandLog] = useState(() => buildWavehandCommand('fast', 1))
+  const [speed, setSpeed] = useState<WaveSpeed>(ARM_WAVE_SPEED.FAST)
+  const [commandLog, setCommandLog] = useState(() => buildWavehandCommand(ARM_WAVE_SPEED.FAST, 1))
 
   const wave = useCallback(() => {
     onEnsureMuscle()

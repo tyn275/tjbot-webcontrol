@@ -19,9 +19,8 @@ const useAudioWatcher = (botId: string, file: string, isConnected: boolean) => {
 
   const playFile = useCallback(() => {
     const cmd = buildPlayAudioCommand(file)
-    if (!isConnected) return void dispatchRobotCommand(botId, cmd, false)
     stopActive()
-    if (!dispatchRobotCommand(botId, cmd)) return
+    if (!dispatchRobotCommand(botId, cmd, isConnected)) return
     setIsPlaying(true)
     cleanupRef.current = watchAudioPlayback(botId, getAudioFileDurationMs(file), stopActive)
   }, [botId, isConnected, file, stopActive])

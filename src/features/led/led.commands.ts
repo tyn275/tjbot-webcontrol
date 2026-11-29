@@ -1,4 +1,5 @@
 import { buildCommand } from '../../services/mqtt/command'
+import { LED_COLOR_OFF, LED_POWER_STATE, type LedBlinkSpeed, type LedPowerState } from './led.types'
 
 // Danh mục ánh xạ màu cơ bản đã đăng ký sẵn trong bảng màu phần cứng của robot
 export const HEX_COLOR_REGEX = /^#[0-9A-Fa-f]{6}$/
@@ -30,14 +31,14 @@ export const rgbToHex = (r: number, g: number, b: number): string => {
   return `#${toHex(r)}${toHex(g)}${toHex(b)}`
 }
 
-export const buildHeadHexCommand = (state: 'on' | 'off', hexColor: string): string => {
-  const color = state === 'off' ? 'black' : resolveColorName(hexColor)
+export const buildHeadHexCommand = (state: LedPowerState, hexColor: string): string => {
+  const color = state === LED_POWER_STATE.OFF ? LED_COLOR_OFF : resolveColorName(hexColor)
   return buildCommand('Head', state, color)
 }
 
 export const buildHeadBlinkHexCommand = (
   times: number,
-  speed: 'fast' | 'slow',
+  speed: LedBlinkSpeed,
   hexColor: string
 ): string => {
   const color = resolveColorName(hexColor)
@@ -45,7 +46,7 @@ export const buildHeadBlinkHexCommand = (
 }
 
 export const buildLedOffCommand = (): string => {
-  return buildCommand('Head', 'off', 'black')
+  return buildCommand('Head', LED_POWER_STATE.OFF, LED_COLOR_OFF)
 }
 
 export const buildRainbowCommand = (effect: string): string => {

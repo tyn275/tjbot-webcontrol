@@ -1,4 +1,4 @@
-import type { TtsLanguage } from './audio.types'
+import { TTS_LANGUAGE, type TtsLanguage } from './audio.types'
 import { isCjkText } from '../../core/hardware-limits'
 import { startMqttStatusWatcher, type CleanupFn } from '../../services/mqtt/status-watcher'
 
@@ -18,10 +18,10 @@ export const getAudioFileDurationMs = (filename: string): number => {
 }
 
 // Đếm số lượng từ hoặc ký tự âm vị dựa trên ngôn ngữ
-export const countWords = (text: string, lang: TtsLanguage = 'vi'): number => {
+export const countWords = (text: string, lang: TtsLanguage = TTS_LANGUAGE.VI): number => {
   const trimmed = text.trim()
   if (trimmed === '') return 0
-  if (lang === 'ja' || isCjkText(trimmed)) {
+  if (lang === TTS_LANGUAGE.JA || isCjkText(trimmed)) {
     return trimmed.replace(/\s+/g, '').length
   }
   return trimmed.split(/\s+/).length
@@ -38,13 +38,16 @@ const calcPunctuationPauseMs = (text: string): number => {
 
 // Lấy tốc độ đọc theo từng đơn vị của ngôn ngữ (đơn vị mili-giây)
 const getMsPerUnit = (lang: TtsLanguage): number => {
-  if (lang === 'ja') return 220
-  if (lang === 'en') return 400
+  if (lang === TTS_LANGUAGE.JA) return 220
+  if (lang === TTS_LANGUAGE.EN) return 400
   return 350
 }
 
 // Ước tính thời lượng phát Text-To-Speech dựa trên ngôn ngữ và dấu câu
-export const estimateTtsDurationMs = (text: string, lang: TtsLanguage = 'vi'): number => {
+export const estimateTtsDurationMs = (
+  text: string,
+  lang: TtsLanguage = TTS_LANGUAGE.VI
+): number => {
   const units = countWords(text, lang)
   const msPerUnit = getMsPerUnit(lang)
   const baseLatencyMs = 1500

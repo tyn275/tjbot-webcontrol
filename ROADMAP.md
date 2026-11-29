@@ -25,8 +25,8 @@
   - [x] Cấu hình `.github/workflows/ci.yml` quét quality gate và commitlint cho PR / push.
   - [x] Mẫu PR `.github/pull_request_template.md` hỗ trợ Copilot review.
   - [x] Giải quyết truyền biến môi trường an toàn qua `define: { __APP_ENV__ }` trong `vite.config.ts`.
-  - [x] Tạo `src/core/env.ts` làm cổng đọc duy nhất các biến môi trường có kiểu.
-  - [x] Tạo `public/vite.svg` tránh lỗi 404 favicon.
+  - [x] Tạo `src/core/env.ts` làm cổng đọc duy nhất các biến môi trường có kiểu (`RTSP_BASE_URL` hỗ trợ fallback từ `HLS_BASE_URL`).
+  - [x] Tạo `public/favicon.svg` tránh lỗi 404 favicon.
 
 ---
 
@@ -36,7 +36,7 @@ _Mục tiêu giai đoạn: Ngay sau khi xong giai đoạn này, chạy `npm run 
 
 - [x] **T1.1: Cấu hình i18n & Khung SCSS Layout**
   - [x] `src/i18n/i18n.ts` & `src/i18n/common.i18n.ts`: Cấu hình `i18next` và từ điển từ ngữ chung (Kết nối, Ngắt, Đang tải...).
-  - [x] `src/styles/layout/`: Các file SCSS BEM cho navbar, sidebar, connection bar, log monitor.
+  - [x] `src/styles/abstracts/` (`_variables.scss`, `_feature-colors.scss`) & SCSS co-located theo module (`src/layout/{navbar,sidebar,log-monitor}/*.scss`).
 - [x] **T1.2: Thanh điều hướng trên cùng & Thanh kết nối (Navbar & ConnectionBar)**
   - [x] `src/layout/navbar/ConnectionBar.tsx`: Giao diện chọn `botId`, chấm đèn trạng thái, nút Kết nối / Ngắt.
   - [x] `src/layout/navbar/Navbar.tsx`: Tiêu đề trung tâm điều khiển, nút thu gọn / mở rộng menu sườn.
@@ -44,7 +44,8 @@ _Mục tiêu giai đoạn: Ngay sau khi xong giai đoạn này, chạy `npm run 
   - [x] `src/layout/sidebar/Sidebar.tsx`: Menu sườn 4 tab (Giới thiệu, Phòng tập, Hành động, Cấu hình).
   - [x] `src/layout/log-monitor/LogMonitor.tsx`: Khung đen hiển thị log dưới đáy màn hình, tự động cuộn dòng mới.
 - [x] **T1.4: Lưới Phòng tập giữ chỗ (GymPage Skeleton)**
-  - [x] `src/features/gym/GymPage.tsx`: Lưới 2 cột Bootstrap chứa sẵn 5 thẻ giữ chỗ (Placeholder Cards) cho Đèn LED, Cánh tay, Âm thanh, Micro, và Camera y hệt giao diện cũ.
+  - [x] `src/pages/gym/GymPage.tsx` & `GymPlaceholderCard.tsx`: Lưới 2 cột Bootstrap chứa sẵn 5 thẻ giữ chỗ (Placeholder Cards) cho Đèn LED, Cánh tay, Âm thanh, Micro, và Camera y hệt giao diện cũ.
+  - [x] `src/components/`: Bộ khung dùng chung (`FeatureCard.tsx`, `FeatureCardHeader.tsx`, `CommandLogBar.tsx`, `FeatureDiskSim.tsx`).
 - [x] **T1.5: Trang giới thiệu & Điều hướng tab (IntroPage & Router)**
   - [x] `src/features/intro/IntroPage.tsx`: Nhúng iframe Toolhub.
   - [x] `src/App.tsx`: Lắp ráp layout và xử lý chuyển đổi giữa các tab.
@@ -64,6 +65,7 @@ _Mục tiêu giai đoạn: Xây dựng bộ não truyền nhận dữ liệu ng�
   - [x] `src/services/mqtt/mqtt-client.ts`: Quản lý kết nối WSS trực tiếp tới Mosquitto Broker và phát lệnh qua `publishRobotCommand`.
 - [x] **T2.3: Giải mã trạng thái & Nhật ký hệ thống**
   - [x] `src/services/logger/log.service.ts`: Quản lý danh sách log tối đa 100 dòng, render text thuần túy chống XSS.
+  - [x] `src/services/mqtt/status-watcher.ts` & `status-formatter.ts`: Bộ lắng nghe gói trạng thái có timeout và chuẩn hóa IP/âm thoại.
 - [x] **T2.4: Đấu nối Hook và Giao diện**
   - [x] `src/hooks/useMqttConnection.ts` & `src/hooks/useLogStream.ts`: Hooks quản lý trạng thái kết nối và dòng log realtime.
   - [x] Đấu nối `useMqttConnection` và `useLogStream` vào `ConnectionBar.tsx` và `LogMonitor.tsx` (bấm Kết nối / Ngắt chạy thật trên giao diện).
@@ -75,7 +77,7 @@ _Mục tiêu giai đoạn: Xây dựng bộ não truyền nhận dữ liệu ng�
 _Mục tiêu giai đoạn: Hoàn thiện và đắp trực tiếp vào ô Card LED của trang GymPage._
 
 - [x] **T3.1: Lệnh MQTT & Đa ngôn ngữ Đèn LED**
-  - [x] `src/features/led/led.commands.ts`: Các hàm xây dựng lệnh `Head`, `HeadBlink`, `Rainbow` qua `buildCommand`.
+  - [x] `src/features/led/led.types.ts` & `led.commands.ts`: Kiểu hằng số và hàm xây dựng lệnh `Head`, `HeadBlink`, `Rainbow` qua `buildCommand`.
   - [x] `src/features/led/led.i18n.ts`: Từ điển song ngữ (vi, en) cho toàn bộ phân hệ LED.
   - [x] `src/features/led/hooks/`: Bộ 4 custom hooks chuyên biệt (`useLedHex.ts`, `useLedRgb.ts`, `useLedRainbow.ts`, `useLedActions.ts`).
 - [x] **T3.2: Khối chọn màu HEX (LED 1) & RGB (LED 2)**
@@ -99,7 +101,7 @@ _Mục tiêu giai đoạn: Hoàn thiện và đắp trực tiếp vào ô Card L
 _Mục tiêu giai đoạn: Hoàn thiện và đắp trực tiếp vào ô Card Cánh tay của trang GymPage._
 
 - [x] **T4.1: Lệnh MQTT & Đa ngôn ngữ**
-  - [x] `src/features/arm/arm.commands.ts`: Các lệnh `Arm`, `Muscle`, `Wavehand`.
+  - [x] `src/features/arm/arm.types.ts` & `arm.commands.ts`: Kiểu hằng số và các lệnh `Arm`, `Muscle`, `Wavehand`.
   - [x] `src/features/arm/arm.i18n.ts`: Từ điển song ngữ cánh tay.
   - [x] `src/features/arm/hooks/`: Bộ hook `useArmMuscle.ts`, `useArmAngle.ts`, `useArmWave.ts`.
 - [x] **T4.2: Đĩa xoay góc Canvas**
@@ -138,22 +140,23 @@ _Mục tiêu giai đoạn: Hoàn thiện và đắp trực tiếp vào 2 ô Card
 
 ---
 
-## GIAI ĐOẠN 6: THỊ GIÁC & CAMERA LIVE STREAM (FEATURE: CAMERA)
+## GIAI ĐOẠN 6: THỊ GIÁC & CAMERA LIVE STREAM (FEATURE: CAMERA) (HOÀN THÀNH)
 
 _Mục tiêu giai đoạn: Hoàn thiện và đắp trực tiếp vào ô Card Camera của trang GymPage._
 
-- [ ] **T6.1: Vòng đời luồng HLS an toàn**
-  - [ ] `src/features/camera/camera.commands.ts`: Các lệnh `Camera`, `SetStreamingServer`, `SetVideoStream`, `CheckCamera`.
-  - [ ] `src/features/camera/camera.i18n.ts`: Từ điển song ngữ camera.
-  - [ ] `src/features/camera/hooks/useHls.ts`: Hook khởi tạo và giải phóng triệt để (`hls.destroy()`) khi rời tab.
-  - [ ] `src/features/camera/hooks/useCamera.ts`: Hook quản lý bật/tắt và độ phân giải camera.
-- [ ] **T6.2: Màn hình video & Cấu hình luồng**
-  - [ ] `src/features/camera/components/VideoPlayer.tsx`: Thẻ video HTML5 kèm lens mắt robot và badge trạng thái.
-  - [ ] `src/features/camera/components/ResolutionSelect.tsx`: Chọn độ phân giải (320x240, 640x480, 1280x720).
-  - [ ] `src/features/camera/components/StreamConfig.tsx`: Cấu hình địa chỉ RTSP đẩy đi và HLS kéo về.
-- [ ] **T6.3: Lắp ráp Panel Camera hoàn chỉnh**
-  - [ ] `src/features/camera/CameraPanel.tsx` & `src/features/camera/camera.scss`: Card giao diện hoàn chỉnh.
-  - [ ] Thay thế thẻ giữ chỗ Camera trong `GymPage.tsx` bằng `CameraPanel`.
+- [x] **T6.1: Vòng đời luồng HLS & Điều phối MQTT an toàn**
+  - [x] `src/features/camera/camera.types.ts`, `camera.utils.ts` & `camera.commands.ts`: Hằng số cấu hình, parser trạng thái `cam=...` và các lệnh `Camera`, `SetStreamingServer`, `SetVideoStream`, `CheckCamera`.
+  - [x] `src/features/camera/camera.i18n.ts`: Từ điển song ngữ camera.
+  - [x] `src/features/camera/hooks/hls-config.ts` & `useHlsPlayer.ts`: Cấu hình retry manifest HTTP 404 và giải phóng triệt để (`hls.destroy()`) khi dừng hoặc unmount.
+  - [x] `src/features/camera/hooks/useCameraConfig.ts`, `camera-actions.ts` & `useCamera.ts`: Quản lý URL HLS/RTSP đồng bộ `botId`, độ trễ warmup, kiểm tra trạng thái qua `CheckCamera()` và dọn dẹp timer.
+- [x] **T6.2: Màn hình video & Cấu hình luồng**
+  - [x] `src/features/camera/components/VideoPlayerBox.tsx` & `CameraLensOverlay.tsx`: Thẻ video HTML5 kèm lens mắt robot và badge trạng thái (`OFFLINE` / `LIVE STREAM` / `PLAYING VOD/LIVE`).
+  - [x] `src/features/camera/components/ResolutionSelect.tsx` & `CameraStatusBar.tsx`: Chọn độ phân giải (`320x240`, `640x480`, `1280x720`) và thanh kiểm tra trạng thái cân đối 50-50.
+  - [x] `src/features/camera/components/StreamConfigSection.tsx` & `StreamUrlField.tsx`: Cấu hình địa chỉ RTSP đẩy đi và HLS kéo về đồng bộ theo `botId`, khóa toàn bộ cấu hình khi đang phát trực tiếp.
+  - [x] `src/features/camera/components/CameraPowerButtons.tsx` & `CameraControlBody.tsx`: Cụm nút bật/tắt phần cứng và bố cục Video-First.
+- [x] **T6.3: Lắp ráp Panel Camera hoàn chỉnh**
+  - [x] `src/features/camera/CameraPanel.tsx`, `camera.scss` & `camera-lens.scss`: Card giao diện hoàn chỉnh dùng SCSS BEM.
+  - [x] Bổ sung `CameraPanel` vào lưới phòng tập trong `src/pages/gym/GymPage.tsx`.
 
 ---
 

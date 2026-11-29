@@ -5,7 +5,7 @@ Hệ thống Web điều khiển robot **TJBot (Raspberry Pi 4)** phục vụ gi
 Dự án được xây dựng theo kiến trúc **Static Single-Page Application (SPA)** thuần túy, deploy trực tiếp lên **GitHub Pages**:
 
 - **Frontend**: Xây dựng bằng **React 19**, **TypeScript Strict**, **Vite**, **Sass (BEM)**, và **i18n** (Đa ngôn ngữ Tiếng Việt / Tiếng Anh).
-- **Kết nối trực tiếp**: Trình duyệt kết nối WebSocket Secure (WSS) trực tiếp tới Mosquitto Broker (`wss://mqtt.toolhub.app:8084/mqtt`) và tương tác ngoại tuyến qua Web Serial API.
+- **Kết nối trực tiếp**: Trình duyệt kết nối WebSocket Secure (WSS) trực tiếp tới Mosquitto Broker (`wss://mqtt.toolhub.app:8084/mqtt`) và phát luồng camera trực tiếp qua MediaMTX HLS (`https://mediamtx.toolhub.app`).
 - **Trí tuệ nhân tạo**: Gọi API Google Gemini trực tiếp từ trình duyệt với API Key quản lý an toàn qua `sessionStorage`.
 
 ---
@@ -83,18 +83,21 @@ npm run dev
 tjbot-webcontrol/
 ├── AGENTS.md                # Bản hợp đồng phát triển tối cao
 ├── .github/workflows/       # Luồng CI (ci.yml) và Deploy GitHub Pages (deploy.yml)
-├── docs/                    # Tài liệu kỹ thuật chuyên sâu (mqtt, conventions, deployment...)
-├── public/                  # Tài nguyên tĩnh công khai (favicon, svg...)
+├── docs/                    # Tài liệu kỹ thuật chuyên sâu (mqtt, conventions, deployment, plans...)
+├── public/                  # Tài nguyên tĩnh công khai (favicon.svg...)
 ├── src/                     # Toàn bộ mã nguồn ứng dụng Frontend (React 19 + TypeScript + Vite + Sass)
 │   ├── main.tsx             # Điểm khởi đầu ứng dụng React
 │   ├── App.tsx              # Component gốc của ứng dụng (Root Shell)
 │   ├── app.scss             # Style bố cục tổng thể (.app-root)
 │   ├── vite-env.d.ts        # Khai báo kiểu môi trường __APP_ENV__
+│   ├── assets/              # Biểu trưng SVG/ảnh đóng gói qua Vite
+│   ├── components/          # Shared UI dùng chung (FeatureCard, CommandLogBar, FeatureDiskSim...)
 │   ├── layout/              # Khung giao diện: navbar/, sidebar/, log-monitor/, Icons.tsx
+│   ├── pages/               # Các trang điều hướng (gym/GymPage.tsx...)
 │   ├── hooks/               # Custom hooks toàn cục (useMqttConnection, useLogStream, useAiKey)
 │   ├── core/                # hardware-limits.ts, env.ts
-│   ├── services/            # logger, mqtt (command & client), storage
-│   ├── features/            # gym, led, arm, audio, mic, camera, wifi, askme, intro...
+│   ├── services/            # logger, mqtt (command, client, status-watcher), storage
+│   ├── features/            # led, arm, audio, mic, camera, intro (*.types.ts, *.commands.ts, *.i18n.ts)
 │   ├── i18n/                # Cấu hình và từ điển song ngữ (vi/en)
 │   └── styles/              # Sass BEM: biến toàn cục (abstracts), reset và main.scss
 ├── .env.example             # Mẫu biến môi trường công khai của trình duyệt

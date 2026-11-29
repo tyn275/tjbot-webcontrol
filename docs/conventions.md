@@ -17,11 +17,14 @@ tjbot-webcontrol/
 │   ├── App.tsx              # Component gốc của ứng dụng (Root Shell)
 │   ├── app.scss             # Style bố cục tổng thể (.app-root)
 │   ├── vite-env.d.ts        # Khai báo kiểu môi trường __APP_ENV__
+│   ├── assets/              # Tài nguyên SVG/ảnh nội bộ đóng gói qua Vite
+│   ├── components/          # Shared UI dùng chung (FeatureCard, CommandLogBar, FeatureDiskSim...)
 │   ├── layout/              # Khung giao diện: navbar/, sidebar/, log-monitor/, Icons.tsx
+│   ├── pages/               # Các trang ứng dụng (gym/GymPage.tsx...)
 │   ├── hooks/               # Custom hooks toàn cục (useMqttConnection, useLogStream, useAiKey)
 │   ├── core/                # hardware-limits.ts, env.ts
-│   ├── services/            # logger, mqtt (command & client), storage
-│   ├── features/            # gym, led, arm, audio, mic, camera, wifi, askme, intro...
+│   ├── services/            # logger, mqtt (command, client, status-watcher), storage
+│   ├── features/            # gym/intro/led/arm/audio/mic/camera... (*.types.ts, *.commands.ts, *.i18n.ts)
 │   ├── i18n/                # Cấu hình và từ điển song ngữ
 │   └── styles/              # Sass BEM: biến toàn cục (abstracts), reset và main.scss
 ├── .env.example             # Mẫu biến môi trường công khai của trình duyệt
@@ -55,11 +58,12 @@ features/led/
 │   ├── RainbowStopButton.tsx # Nút tắt hiệu ứng LED 3
 │   ├── WandSim.tsx          # Cây đũa phép mô phỏng hiệu ứng LED 3
 │   └── LedBulbSim.tsx       # Bóng đèn mô phỏng phát sáng LED 1 & 2
-├── hooks/                   # Custom hooks chuyên biệt (<= 40 dòng)
+├── hooks/                   # Custom hooks chuyên biệt (hàm .ts <= 20 dòng, file <= 150 dòng)
 │   ├── useLedHex.ts
 │   ├── useLedRgb.ts
 │   ├── useLedRainbow.ts
 │   └── useLedActions.ts
+├── led.types.ts             # Kiểu dữ liệu và hằng số chuẩn (Single Source of Truth)
 ├── led.commands.ts          # Định nghĩa các lệnh gửi MQTT qua buildCommand
 ├── led.i18n.ts              # Từ điển đa ngôn ngữ (vi, en) của tính năng
 └── led.scss                 # Style SCSS riêng của tính năng (chuẩn BEM)
@@ -84,7 +88,7 @@ features/led/
 1. **Phân tách module**: Các thư mục tính năng trong `src/features/` tuyệt đối **không** import lẫn nhau. Tài nguyên dùng chung phải đặt tại `src/core/` hoặc `src/services/`.
 2. **Component không gọi MQTT trực tiếp**: Component chỉ tương tác qua Hook chuyên biệt (`useLedHex`, `useArm`,...). Hook gọi file lệnh `*.commands.ts`, và file này sử dụng `buildCommand()`.
 3. **Quản lý kết nối**: Client kết nối WebSocket Secure (WSS) trực tiếp tới Mosquitto Broker qua `src/services/mqtt/mqtt-client.ts`. Trạng thái kết nối và log nhận được điều phối qua các hook `useMqttConnection()` và `useLogStream()`.
-4. **Giải phóng tài nguyên**: Mọi timer (`setInterval`), luồng camera (`hls.destroy()`), và đăng ký sự kiện MQTT phải được dọn dẹp trong hàm return của `useEffect`.
+4. **Giải phóng tài nguyên**: Mọi timer (`setTimeout`, `setInterval`, `requestAnimationFrame`), luồng camera (`hls.destroy()`), và đăng ký sự kiện MQTT (`status-watcher`, `subscribe*`) phải được dọn dẹp trong hàm return của `useEffect`.
 5. **Truy cập lưu trữ**: Đọc/ghi `localStorage` luôn đi qua `src/services/storage/storage.ts` có khối `try/catch` và giá trị mặc định. Khóa AI API Key được quản lý riêng qua `src/services/storage/ai-key.storage.ts` trong `sessionStorage`.
 
 ---
@@ -97,7 +101,7 @@ features/led/
   - Khối: `.led`
   - Phần tử con: `.led__swatch`
   - Trạng thái thay đổi: `.led__swatch--active`
-- Không viết cứng mã màu trong component hay scss con; sử dụng biến từ `src/styles/abstracts/_variables.scss`.
+- Không viết cứng mã màu trong component hay scss con; sử dụng biến từ `src/styles/abstracts/_variables.scss` (bao gồm `_feature-colors.scss`) hoặc biến CSS `:root` cho `<canvas>`.
 
 ---
 

@@ -33,7 +33,7 @@
     transition: all 0.15s ease;
 
     &:hover {
-      background-color: rgba(255, 255, 255, 0.15);
+      background-color: rgba($white, 0.15);
       color: $white;
       border-color: $white;
     }
@@ -54,7 +54,7 @@
     border-radius: 50%;
     display: inline-block;
     background-color: $status-dot-default;
-    box-shadow: 0 0 6px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 0 6px rgba($black, 0.2);
     transition: background-color 0.15s ease;
 
     &--connected {

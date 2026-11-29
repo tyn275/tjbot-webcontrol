@@ -1,5 +1,6 @@
 import { useState, useCallback } from 'react'
 import { resolveColorName } from '../led.commands'
+import { LED_BLINK_SPEED, type LedBlinkSpeed } from '../led.types'
 import { useLedActions } from './useLedActions'
 
 const formatHexInput = (raw: string): string => {
@@ -10,7 +11,7 @@ const formatHexInput = (raw: string): string => {
 const useLedState = () => {
   const [hexColor, setHexColor] = useState<string>('#A020F0')
   const [blinkTimes, setBlinkTimes] = useState<number>(5)
-  const [blinkSpeed, setBlinkSpeed] = useState<'fast' | 'slow'>('fast')
+  const [blinkSpeed, setBlinkSpeed] = useState<LedBlinkSpeed>(LED_BLINK_SPEED.FAST)
 
   const handleHexChange = useCallback((raw: string) => {
     setHexColor(formatHexInput(raw))

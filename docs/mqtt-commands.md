@@ -18,6 +18,9 @@ Hệ thống hoạt động theo mô hình Client tĩnh thuần túy (Static SPA
   - **Timeout kết nối**: 5 giây, tự động thử lại sau 3 giây (`reconnectPeriod: 3000`)
   - **Topic gửi lệnh**: `<botId>/commands`
   - **Topic nhận trạng thái**: `<botId>/status`
+  - **URL MediaMTX mặc định**:
+    - HLS kéo về (`HLS_BASE_URL`): `https://<host>/hls/<botId>/index.m3u8`
+    - RTSP đẩy lên (`RTSP_BASE_URL`): `rtsp://[<user>:<pass>@]<host>:8554/<botId>`
   - **Mã robot mặc định**: `tjbot1` (người dùng có thể nhập hoặc chuyển đổi trên thanh điều khiển)
 - **Tự động kích hoạt thông tin**: Ngay khi đăng ký (subscribe) thành công kênh `<botId>/status`, Web Client tự động phát lệnh `info` tới kênh `<botId>/commands` để robot phản hồi cấu hình mạng thực tế.
 - **Lọc gói tin lưu tạm**: Web Client chủ động bỏ qua các gói tin retain cũ (`packet.retain === true`) của Broker để đảm bảo chỉ hiển thị thông tin thời gian thực từ robot.
@@ -39,18 +42,18 @@ Hệ thống hoạt động theo mô hình Client tĩnh thuần túy (Static SPA
 | ----------------------------------------- | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
 | `Arm(angle)`                              | `angle` (số)                    | `-90` đến `90`                                                                                                         | Quay góc cánh tay servo                         |
 | `Muscle(state)`                           | `state` (chuỗi)                 | `"on"` / `"off"`                                                                                                       | Khóa / thả lỏng servo cánh tay                  |
-| `Wavehand(speed, times)`                  | `speed`, `times`                | `"fast"`, `"slow"`, `"off"`; số lần (mặc định `fast`, 3)                                                               | Vẫy tay. `Wavehand("off")` để dừng              |
+| `Wavehand(speed, times)`                  | `speed`, `times`                | `"fast"`, `"slow"`, `"off"`; số lần (mặc định `fast`, `1`)                                                             | Vẫy tay. `Wavehand("off")` để dừng              |
 | `Head(state, color)`                      | `state`, `color`                | `"on"` / `"off"`; tên màu hoặc mã hex `#rrggbb`                                                                        | Bật/tắt đèn LED đầu                             |
 | `HeadBlink(times, speed, color)`          | `times`, `speed`, `color`       | số lần, `"fast"` / `"slow"`, màu                                                                                       | Nhấp nháy đèn LED đầu                           |
 | `Rainbow(effect)`                         | `effect` (chuỗi)                | `"rg"`/`"RG"`, `"rw"`/`"RW"`, `"gw"`/`"GW"`, `"7color"`/`"7Color"`, `"breath"`/`"Breath"` (không phân biệt hoa thường) | Hiệu ứng LED (dừng bằng `Head("off", "black")`) |
 | `Play(filename)`                          | `filename` (chuỗi)              | tên file âm thanh có sẵn trên Pi (vd: `hello.mp3`)                                                                     | Phát file âm thanh                              |
-| `TextToSpeak(text, lang, voice, service)` | chuỗi, ngôn ngữ, giọng, dịch vụ | tối đa 200 từ; mặc định `vi`, rỗng, `Google`                                                                           | Phát giọng nói từ văn bản                       |
+| `TextToSpeak(text, lang, voice, service)` | chuỗi, ngôn ngữ, giọng, dịch vụ | tối đa 200 từ; mặc định `vi`, `vi-VN-Standard-A`, `Google`                                                             | Phát giọng nói từ văn bản                       |
 | `Silent()`                                | không có                        | không                                                                                                                  | Dừng phát toàn bộ âm thanh                      |
 | `Record(state, timeout)`                  | `state`, `timeout`              | `"on"` / `"off"`; số giây (mặc định 5)                                                                                 | Bật/tắt ghi âm                                  |
 | `Listen(state, timeout, lang)`            | `state`, `timeout`, `lang`      | `"on"` / `"off"`; số giây; ngôn ngữ (mặc định `vi-VN`)                                                                 | Lắng nghe và nhận diện giọng nói                |
-| `Camera(state, resolution)`               | `state`, `resolution`           | `"on"` / `"off"`; `"320x240"` hoặc `"640x480"`                                                                         | Bật/tắt camera                                  |
-| `SetStreamingServer(url)`                 | `url` (chuỗi)                   | URL RTSP đẩy luồng (vd: `rtsp://<host>:8554/live/<botId>/eye`)                                                         | Đặt server nhận luồng RTSP                      |
-| `SetVideoStream(url)`                     | `url` (chuỗi)                   | URL HLS xem luồng (vd: `https://<host>/<botId>/video.m3u8`)                                                            | Đặt server xem luồng camera HLS                 |
+| `Camera(state, resolution)`               | `state`, `resolution`           | `"on"` / `"off"`; `"320x240"`, `"640x480"` hoặc `"1280x720"`                                                           | Bật/tắt camera                                  |
+| `SetStreamingServer(url)`                 | `url` (chuỗi)                   | URL RTSP đẩy luồng (vd: `rtsp://[<user>:<pass>@]<host>:8554/<botId>`)                                                  | Đặt server nhận luồng RTSP                      |
+| `SetVideoStream(url)`                     | `url` (chuỗi)                   | URL HLS xem luồng (vd: `https://<host>/hls/<botId>/index.m3u8`)                                                        | Đặt server xem luồng camera HLS                 |
 | `CheckCamera()`                           | không có                        | không                                                                                                                  | Yêu cầu Pi báo trạng thái cam (`cam=on/off`)    |
 
 Hai lệnh đặc biệt không có dấu ngoặc:
@@ -64,10 +67,10 @@ Hai lệnh đặc biệt không có dấu ngoặc:
 
 Khi nhận gói tin trạng thái từ robot, hệ thống áp dụng hàm chuẩn hóa âm thoại `normalizeStatusMessage` (chuyển đổi `ai pi` / `ai-pi` thành `IP`, chuyển đổi `chấm` / `dot` giữa các số thành dấu `.`) và hiển thị trực tiếp toàn bộ nội dung nguyên bản (raw text) lên khung nhật ký `LogMonitor` qua hàm `logStatusReceive()`:
 
-| Dữ liệu nhận được                          | Ý nghĩa                                              | Web xử lý                                                  |
-| ------------------------------------------ | ---------------------------------------------------- | ---------------------------------------------------------- |
-| Phản hồi lệnh `info`                       | Báo cáo thông tin kết nối và địa chỉ IP mạng thực tế | Chuẩn hóa âm thoại và in toàn bộ chuỗi raw lên LogMonitor  |
-| Báo cáo khởi động `[TJBOT STARTUP REPORT]` | Thông tin card mạng lúc robot vừa khởi động          | Chuẩn hóa âm thoại và in toàn bộ chuỗi raw lên LogMonitor  |
-| `s2t=<văn bản>` hoặc âm thoại              | Kết quả nhận diện giọng nói Speech-to-Text           | Chuẩn hóa âm thoại và in toàn bộ chuỗi raw lên LogMonitor  |
-| `cam=on` / `cam=off`                       | Trạng thái camera                                    | Cập nhật trạng thái camera và trình phát HLS               |
-| Khác / tin nhắn log từ Pi                  | Nhật ký hoạt động của robot                          | Chuẩn hóa âm thoại và render text thuần túy lên LogMonitor |
+| Dữ liệu nhận được                                 | Ý nghĩa                                              | Web xử lý                                                                                                   |
+| ------------------------------------------------- | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Phản hồi lệnh `info`                              | Báo cáo thông tin kết nối và địa chỉ IP mạng thực tế | Chuẩn hóa âm thoại và in toàn bộ chuỗi raw lên LogMonitor                                                   |
+| Báo cáo khởi động `[TJBOT STARTUP REPORT]`        | Thông tin card mạng lúc robot vừa khởi động          | Chuẩn hóa âm thoại và in toàn bộ chuỗi raw lên LogMonitor                                                   |
+| `s2t=<văn bản>` hoặc âm thoại                     | Kết quả nhận diện giọng nói Speech-to-Text           | Chuẩn hóa âm thoại và in toàn bộ chuỗi raw lên LogMonitor                                                   |
+| `cam=on` / `cam=off` (hoặc `unknown` nếu timeout) | Trạng thái camera                                    | Cập nhật trạng thái UI; tự mở HLS khi `cam=on`, dừng khi `cam=off`, giữ nguyên luồng hiện tại nếu `unknown` |
+| Khác / tin nhắn log từ Pi                         | Nhật ký hoạt động của robot                          | Chuẩn hóa âm thoại và render text thuần túy lên LogMonitor                                                  |

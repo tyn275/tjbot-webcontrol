@@ -13,7 +13,7 @@
 2. **Cổng truy cập duy nhất**: Mọi component, service, hook ở phía Frontend chỉ được đọc biến môi trường qua đối tượng có kiểu tại `src/core/env.ts`. Khóa AI API Key được quản lý bảo mật qua `sessionStorage`.
 3. **Cơ chế nạp biến**:
    - `vite.config.ts` chạy trên môi trường Node.js, dùng `dotenv` nạp `.env` ở local hoặc nhận từ biến môi trường của CI.
-   - `vite.config.ts` bắt buộc kiểm tra các biến bắt buộc phía client (`MQTT_HOST`, `MQTT_PORT`, `MQTT_PATH`, `HLS_BASE_URL`, `DEFAULT_BOT_ID`). Nếu thiếu, phải dừng build ngay lập tức và in lỗi rõ ràng.
+   - `vite.config.ts` bắt buộc kiểm tra các biến bắt buộc phía client (`MQTT_HOST`, `MQTT_PORT`, `MQTT_PATH`, `HLS_BASE_URL`, `DEFAULT_BOT_ID`). Nếu thiếu, phải dừng build ngay lập tức và in lỗi rõ ràng. Biến `RTSP_BASE_URL` là tùy chọn (nếu không khai báo sẽ tự suy `rtsp://<hostname>:8554` từ `HLS_BASE_URL`).
    - Chỉ truyền các biến hợp lệ sang trình duyệt thông qua cơ chế `define: { __APP_ENV__: ... }`.
 
 ---
@@ -58,7 +58,7 @@
 1. **100% SCSS**: Toàn bộ style phải viết bằng `.scss`. Tuyệt đối cấm file `.css`, cấm thẻ `<style>`.
 2. **Cấm inline style**: Tuyệt đối cấm thuộc tính `style={{...}}` trong JSX.
 3. **Chuẩn BEM**: Mọi class phải đặt theo chuẩn BEM có tiền tố tính năng (ví dụ: `.led__swatch--active`).
-4. **Quản lý biến màu**: Cấm gõ cứng mã màu hex trong component hay scss con; bắt buộc dùng biến từ `src/styles/abstracts/_variables.scss`.
+4. **Quản lý biến màu**: Cấm gõ cứng mã màu hex hoặc thông số `rgba(...)` trực tiếp trong component hay scss con; bắt buộc dùng biến từ `src/styles/abstracts/_variables.scss` (bao gồm phần mở rộng tại `src/styles/abstracts/_feature-colors.scss`) hoặc đọc CSS custom properties `:root` đối với `<canvas>`.
 
 ---
 
@@ -111,11 +111,12 @@ Trước khi bàn giao bất kỳ task nào cho người dùng:
    - TUYỆT ĐỐI CẤM trích dẫn tên hợp đồng hoặc số thứ tự điều khoản vào comment trong mã nguồn (ví dụ: CẤM viết `// theo điều khoản 6`, `// per spec section 8`, `// tuân thủ PROJECT_RULES`). Mã nguồn là sản phẩm kỹ thuật độc lập, không được biến thành văn bản dẫn luật.
    - Không viết chú thích để lặp lại những điều hiển nhiên mà tên hàm, tên biến đã thể hiện rõ.
 
-3. **Tuyệt đối cấm icon / emoji**:
+3. **Tuyệt đối cấm icon / emoji ở tầng mã nguồn & commit**:
    - CẤM chèn icon, biểu tượng cảm xúc hoặc ký tự trang trí (ví dụ: `👉`, `🚀`, `⚡`, `❌`, `✅`, `🔥`...) vào:
      - Chú thích mã nguồn (code comments)
-     - Thông báo lỗi (error messages / exceptions)
+     - Ngoại lệ lỗi kỹ thuật (`throw new Error(...)` / exceptions)
      - Thông điệp commit (commit messages)
+   - _Ngoại lệ hiển thị UI_: Các chuỗi định dạng nhật ký giao diện người dùng (`LogMonitor`) khai báo trong `src/i18n/common.i18n.ts` được phép dùng ký hiệu trực quan (`✅`, `🛑`, `❌`, `📤`, `📥`) theo thiết kế UI thống nhất.
 
 4. **Chuẩn chú thích khi review / thảo luận**:
    - Khi viết nhận xét đánh giá code hoặc tạo ghi chú kỹ thuật trên pull request/issue, tuân thủ tiêu chuẩn [Conventional Comments](https://conventionalcomments.org/):
@@ -135,10 +136,11 @@ Trước khi bàn giao bất kỳ task nào cho người dùng:
    - Mọi import từ mã nội bộ BẮT BUỘC dùng ngoặc nhọn `{ TenComponent }` từ file nguồn.
    - Không được phép tự đặt tên khác tùy tiện lúc import.
 
-3. **Ngoại lệ duy nhất cho Side-effect Import**:
+3. **Ngoại lệ cho Side-effect Import & Asset tĩnh**:
    - Cú pháp `import './path/to/file'` chỉ được phép dùng cho:
      - Nạp file style: `import './styles/main.scss'`.
      - Nạp file cấu hình khởi tạo chạy ngầm một lần: `import './i18n/i18n'`.
+   - Import mặc định của Vite được phép dùng cho tài nguyên tĩnh như SVG/ảnh (ví dụ: `import tjbotLogo from '../../assets/tjbot-logo.svg'`).
    - Các gói thư viện bên ngoài (third-party packages) được phép tuân theo cách thức export mà thư viện đó quy định.
 
 ---
