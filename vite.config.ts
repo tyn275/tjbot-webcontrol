@@ -25,6 +25,15 @@ if (missingVars.length > 0) {
 
 const basePath = process.env.BASE_PATH || '/'
 
+const resolveRtspBaseUrl = (hlsUrl: string): string => {
+  if (process.env.RTSP_BASE_URL) return process.env.RTSP_BASE_URL
+  try {
+    return `rtsp://${new URL(hlsUrl).hostname}:8554`
+  } catch {
+    return `rtsp://${process.env.MQTT_HOST}:8554`
+  }
+}
+
 export default defineConfig({
   base: basePath,
   plugins: [react()],
@@ -35,6 +44,7 @@ export default defineConfig({
       MQTT_PATH: process.env.MQTT_PATH,
       MQTT_PASSWORD: process.env.MQTT_PASSWORD || '',
       HLS_BASE_URL: process.env.HLS_BASE_URL,
+      RTSP_BASE_URL: resolveRtspBaseUrl(process.env.HLS_BASE_URL || ''),
       DEFAULT_BOT_ID: process.env.DEFAULT_BOT_ID,
       BASE_PATH: basePath,
     }),
@@ -54,11 +64,13 @@ export default defineConfig({
     },
   },
   build: {
+    chunkSizeWarningLimit: 650,
     rollupOptions: {
       output: {
         manualChunks: {
           vendor: ['react', 'react-dom', 'react-i18next', 'i18next'],
           mqtt: ['mqtt'],
+          hls: ['hls.js'],
         },
       },
     },

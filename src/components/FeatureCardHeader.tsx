@@ -1,6 +1,6 @@
 import type { FC, ReactNode } from 'react'
 
-export type FeatureVariant = 'led' | 'arm' | 'audio' | 'mic'
+export type FeatureVariant = 'led' | 'arm' | 'audio' | 'mic' | 'camera'
 
 interface Props {
   readonly variant: FeatureVariant

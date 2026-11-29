@@ -5,6 +5,7 @@ import { ledTranslations } from '../features/led/led.i18n'
 import { armTranslations } from '../features/arm/arm.i18n'
 import { audioTranslations } from '../features/audio/audio.i18n'
 import { micTranslations } from '../features/mic/mic.i18n'
+import { cameraTranslations } from '../features/camera/camera.i18n'
 
 export const defaultNS = 'common'
 
@@ -16,6 +17,7 @@ export const resources = {
       arm: armTranslations.vi,
       audio: audioTranslations.vi,
       mic: micTranslations.vi.mic,
+      camera: cameraTranslations.vi,
     },
   },
   en: {
@@ -25,6 +27,7 @@ export const resources = {
       arm: armTranslations.en,
       audio: audioTranslations.en,
       mic: micTranslations.en.mic,
+      camera: cameraTranslations.en,
     },
   },
 } as const
