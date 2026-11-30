@@ -165,19 +165,19 @@ _Mục tiêu giai đoạn: Hoàn thiện và đắp trực tiếp vào ô Card C
 _Mục tiêu giai đoạn: Hoàn thiện toàn bộ Tab Hành động (kết hợp Chatbot AI AskMe dùng Gemini Flash, nhận diện 5 cử chỉ tay bằng MediaPipe trên trình duyệt và chụp ảnh đa phương thức). Riêng Tab "Cấu hình" (`wifi`) không triển khai phân hệ riêng trong lộ trình này và luôn giữ nguyên trạng thái giữ chỗ "Đang thực hiện" trên giao diện._
 
 - [ ] **T7.0: Hạ tầng dùng chung & Tài nguyên MediaPipe Offline**
-  - [ ] Tái cấu trúc chia sẻ logic không import chéo: trích xuất `useHlsPlayer`, `hls-config` (từ `features/camera/`) và `parseSpeechResult` (từ `features/mic/`) về `src/services/` & `src/hooks/`.
+  - [ ] Tái cấu trúc chia sẻ logic không import chéo: trích xuất `useHlsPlayer`, `hls-config` và `buildDefaultHlsUrl` (từ `features/camera/`) cùng `parseSpeechResult` (từ `features/mic/`) về `src/services/` & `src/hooks/`.
   - [ ] Cài đặt `@mediapipe/tasks-vision`, đặt tệp `.wasm` và `gesture_recognizer.task` vào `public/mediapipe/` (nạp qua `env.basePath`) và tách chunk `mediapipe` trong `vite.config.ts`.
-- [ ] **T7.1: Dịch vụ Tích hợp AI Đa phương thức (`src/services/ai/`)**
-  - [ ] `ai.types.ts`, `gemini-models.ts`, `gemini-provider.ts` & `tts-sanitizer.ts`: Gọi Google Gemini Flash hỗ trợ hội thoại text và ảnh tĩnh (`inlineData`), đọc API Key từ `sessionStorage` truyền qua header `x-goog-api-key`, tự khám phá model + fallback `thinkingBudget: 0`, làm sạch chuỗi TTS và hỗ trợ `AbortSignal`.
+- [ ] **T7.1: Dịch vụ Tích hợp AI Đa phương thức & Tri thức TJBot (`src/services/ai/`)**
+  - [ ] `ai.types.ts`, `tjbot-knowledge.ts`, `gemini-models.ts`, `gemini-provider.ts` & `tts-sanitizer.ts`: Khóa cứng họ model Gemini Flash (chặn `pro`/`embedding`), đọc API Key từ `sessionStorage` truyền qua header `x-goog-api-key`, nhúng `systemInstruction` định danh TJBot + hồ sơ tri thức dự án (`Context Injection`) + luật chống bịa, hỗ trợ hội thoại nhiều lượt & ảnh tĩnh (`inlineData`), fallback `thinkingBudget: 0`, lọc TTS và `AbortSignal`.
 - [ ] **T7.2: Phân hệ Trợ lý AI Chatbot (`src/features/askme/`)**
   - [ ] `askme.types.ts`, `askme.commands.ts` & `askme.i18n.ts`: Xây dựng lệnh `TextToSpeak`, `Listen`, `Silent` qua `buildCommand` và từ điển song ngữ `vi`/`en`.
-  - [ ] `hooks/useAskMeChat.ts` & `useAskMeVoice.ts`: Điều phối hội thoại AI, tự động đọc loa (TTS) và nghe giọng nói qua robot (S2T `s2t=...`), hủy request/watcher khi unmount.
+  - [ ] `hooks/useAskMeChat.ts` & `useAskMeVoice.ts`: Điều phối hội thoại AI (giữ ngữ cảnh 4–6 lượt gần nhất), tự động đọc loa (TTS) và nghe giọng nói qua robot (S2T `s2t=...`), hủy request/watcher khi unmount.
   - [ ] `components/` (`KeySettings.tsx`, `ChatList.tsx`, `ChatInput.tsx`), `AskMePanel.tsx` & `askme.scss`: Giao diện nhập Gemini API Key (`sessionStorage`), các công tắc điều khiển và bong bóng chat SCSS BEM.
 - [ ] **T7.3: Phân hệ Thị giác Cử chỉ Biên (`src/features/gesture/`)**
-  - [ ] `gesture.types.ts`, `gesture.commands.ts` & `gesture.i18n.ts`: Định nghĩa 5 cử chỉ cốt lõi (`Open_Palm`, `Victory`, `Pointing_Up`, `Thumb_Up`, `Closed_Fist`), từ điển `vi`/`en` và các lệnh MQTT qua `buildCommand`.
-  - [ ] `utils/hand-canvas.ts` & `frame-capture.ts`: Vẽ 21 khớp xương bàn tay bằng CSS variables và chụp khung hình JPEG gửi Gemini Vision (có bắt lỗi CORS khi dùng luồng HLS).
-  - [ ] `hooks/useWebcamStream.ts`, `useGestureRecognizer.ts` & `useGestureTrigger.ts`: Hỗ trợ chọn nguồn Webcam (0ms) hoặc Camera Robot (độ trễ HLS đo thực tế ~3s -> cấu hình `Hold-to-Trigger` ~1.2s và `Cooldown >= 4s` để chống khung hình trễ lặp lệnh), dọn dẹp triệt để tài nguyên phần cứng khi unmount.
-  - [ ] `components/` (`GestureViewport.tsx`, `GestureSourceSwitch.tsx`, `GestureRuleList.tsx`), `GesturePanel.tsx` & `gesture.scss`: Màn hình video + canvas overlay, bộ chọn nguồn camera và bảng bật/tắt 5 quy tắc cử chỉ.
+  - [ ] `gesture.types.ts`, `gesture.commands.ts` & `gesture.i18n.ts`: Định nghĩa 5 cử chỉ cốt lõi (`Open_Palm`, `Victory`, `Pointing_Up`, `Thumb_Up`, `Closed_Fist`), từ điển `vi`/`en` và các lệnh MQTT (`CheckCamera`, `Camera`, `SetStreamingServer`, điều khiển phần cứng) qua `buildCommand`.
+  - [ ] `utils/hand-canvas.ts` & `frame-capture.ts`: Vẽ 21 khớp xương bàn tay bằng CSS variables và chụp khung hình JPEG gửi Gemini Vision (kèm `crossOrigin="anonymous"` và bắt lỗi CORS nếu luồng HLS chặn pixel).
+  - [ ] `hooks/useRobotCameraStream.ts`, `useGestureRecognizer.ts` & `useGestureTrigger.ts`: Sử dụng 100% luồng HLS Camera TJBot (độ trễ đo thực tế ~3s) qua `CheckCamera()`, cấu hình **`Hold-to-Trigger` `3s` kèm đồng hồ đếm ngược trên web** (`~350ms` grace period chống rớt nhịp HLS) và **`Cooldown >= 4s`** chống khung hình trễ kích hoạt lặp, dọn dẹp triệt để tài nguyên khi unmount.
+  - [ ] `components/` (`GestureViewport.tsx`, `GestureCountdownOverlay.tsx`, `GestureRuleList.tsx`), `GesturePanel.tsx` & `gesture.scss`: Màn hình video Camera Robot + canvas overlay + đồng hồ đếm ngược `3 → 2 → 1` và bảng bật/tắt 5 quy tắc cử chỉ.
 - [ ] **T7.4: Lắp ráp Trang Hành động (`src/pages/actions/`) & Tích hợp App**
   - [ ] `ActionsPage.tsx` & `actions.scss`: Bố cục 2 cột (Thị giác Cử chỉ bên trái + AskMe/Quy tắc bên phải), dùng `useAiKey()` ở tầng trang để đồng bộ API Key `sessionStorage` cho cả AskMe và Gesture Vision.
   - [ ] Cập nhật `src/layout/AppViewport.tsx` thay thế thẻ giữ chỗ `actions` bằng `ActionsPage`, giữ nguyên `GymPlaceholderCard` ở tab `wifi` ("Cấu hình").

@@ -8,6 +8,28 @@ interface Props {
   readonly record: ReturnType<typeof useMicRecord>
 }
 
+const RecordControlBox: FC<Props> = ({ record }) => {
+  const { t } = useTranslation()
+
+  return (
+    <div className="d-flex flex-wrap gap-2 align-items-end bg-light p-2 rounded border">
+      <div className="mic__time-box">
+        <label className="text-muted small fw-bold d-block mb-1">{t('mic.timeSeconds')}</label>
+        <input
+          type="number"
+          className="form-control form-control-sm text-center"
+          value={record.timeout}
+          min="2"
+          max="20"
+          aria-label={t('mic.timeSeconds')}
+          onChange={(e) => record.setTimeoutVal(Number(e.target.value))}
+        />
+      </div>
+      <MicRecordButtons onStart={record.startRecord} onStop={record.stopRecord} />
+    </div>
+  )
+}
+
 // Khối điều khiển chức năng nghe và nói nhại lại qua loa robot (Record)
 export const MicRecordSection: FC<Props> = ({ record }) => {
   const { t } = useTranslation()
@@ -28,20 +50,7 @@ export const MicRecordSection: FC<Props> = ({ record }) => {
         <label className="form-label fw-semibold text-secondary small mb-1">
           {t('mic.sectionRecord')}
         </label>
-        <div className="d-flex flex-wrap gap-2 align-items-end bg-light p-2 rounded border">
-          <div className="mic__time-box">
-            <label className="text-muted small fw-bold d-block mb-1">{t('mic.timeSeconds')}</label>
-            <input
-              type="number"
-              className="form-control form-control-sm text-center"
-              value={record.timeout}
-              min="2"
-              max="20"
-              onChange={(e) => record.setTimeoutVal(Number(e.target.value))}
-            />
-          </div>
-          <MicRecordButtons onStart={record.startRecord} onStop={record.stopRecord} />
-        </div>
+        <RecordControlBox record={record} />
         <div className="text-danger small mt-2 feature-card__guide fw-semibold">
           {t('mic.recordNotice')}
         </div>

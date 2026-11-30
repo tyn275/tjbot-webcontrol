@@ -21,7 +21,7 @@ Dự án đã tích hợp workflow tự động tại `.github/workflows/deploy.
 1. Khi code được merge vào nhánh `main`, GitHub Actions sẽ tự động:
    - Cài đặt môi trường Node.js.
    - Nạp các biến môi trường từ GitHub Secrets / Variables (`MQTT_HOST`, `MQTT_PORT`, `MQTT_PATH`, `MQTT_PASSWORD`, `HLS_BASE_URL`, `RTSP_BASE_URL`, `DEFAULT_BOT_ID`).
-   - Lưu ý: Đối với `RTSP_BASE_URL` có thông tin xác thực publish MediaMTX, cấu hình qua **GitHub Secrets** (`secrets.RTSP_BASE_URL`) để ưu tiên trước `vars.RTSP_BASE_URL`.
+   - Lưu ý: Đối với `RTSP_BASE_URL` có thông tin xác thực publish MediaMTX, cấu hình qua **GitHub Secrets** (`secrets.RTSP_BASE_URL`) để ưu tiên trước `vars.RTSP_BASE_URL` và ẩn giá trị khỏi log CI. Lưu ý rằng tương tự `MQTT_PASSWORD`, giá trị này vẫn được Vite nhúng vào client bundle qua `__APP_ENV__` và gửi xuống robot khi bấm Bật Camera (log UI sẽ che phần `user:pass@` qua `maskSecrets`).
    - Chạy kiểm tra Quality Gate toàn diện: `npm run check`.
    - Đóng gói ứng dụng vào thư mục `./dist`.
    - Deploy trực tiếp lên GitHub Pages.

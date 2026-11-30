@@ -40,10 +40,8 @@ const useListenStop = (deps: ActionDeps) => {
     deps.cleanupRef.current = null
     const cmd = buildListenCommand(MIC_POWER_STATE.OFF)
     deps.state.setLastCommand(cmd)
-    const ok = dispatchRobotCommand(deps.botId, cmd, deps.isConnected)
-    if (ok) {
-      deps.state.setIsListening(false)
-    }
+    dispatchRobotCommand(deps.botId, cmd, deps.isConnected)
+    deps.state.setIsListening(false)
   }, [deps])
 }
 

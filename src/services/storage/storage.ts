@@ -2,6 +2,7 @@
 export const STORAGE_KEYS = {
   BOT_ID: 'tjbot_device_id',
   RECENT_BOT_IDS: 'tjbot_recent_ids',
+  LANGUAGE: 'tjbot_language',
 } as const
 
 const MAX_RECENT_BOT_IDS = 10

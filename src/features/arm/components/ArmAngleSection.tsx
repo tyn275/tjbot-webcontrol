@@ -6,7 +6,7 @@ interface Props {
   readonly angle: number
   readonly followMe: boolean
   readonly onChange: (next: number) => void
-  readonly onCommit: () => void
+  readonly onCommit: (angle: number) => void
   readonly onToggleFollowMe: (next: boolean) => void
   readonly onExecute: () => void
 }

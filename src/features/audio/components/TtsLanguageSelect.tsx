@@ -8,7 +8,7 @@ interface Props {
 }
 
 // Ô chọn ngôn ngữ quốc gia cho tác vụ chuyển đổi văn bản TTS
-export const TtsCountrySelect: FC<Props> = ({ lang, onLangChange }) => {
+export const TtsLanguageSelect: FC<Props> = ({ lang, onLangChange }) => {
   const { t } = useTranslation()
 
   return (

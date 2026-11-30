@@ -6,6 +6,7 @@ import { armTranslations } from '../features/arm/arm.i18n'
 import { audioTranslations } from '../features/audio/audio.i18n'
 import { micTranslations } from '../features/mic/mic.i18n'
 import { cameraTranslations } from '../features/camera/camera.i18n'
+import { getItem, setItem, STORAGE_KEYS } from '../services/storage/storage'
 
 export const defaultNS = 'common'
 
@@ -16,7 +17,7 @@ export const resources = {
       led: ledTranslations.vi,
       arm: armTranslations.vi,
       audio: audioTranslations.vi,
-      mic: micTranslations.vi.mic,
+      mic: micTranslations.vi,
       camera: cameraTranslations.vi,
     },
   },
@@ -26,20 +27,31 @@ export const resources = {
       led: ledTranslations.en,
       arm: armTranslations.en,
       audio: audioTranslations.en,
-      mic: micTranslations.en.mic,
+      mic: micTranslations.en,
       camera: cameraTranslations.en,
     },
   },
 } as const
 
+const resolveInitialLanguage = (): 'vi' | 'en' => {
+  return getItem(STORAGE_KEYS.LANGUAGE, 'vi') === 'en' ? 'en' : 'vi'
+}
+
 void i18n.use(initReactI18next).init({
   resources,
-  lng: 'vi',
+  lng: resolveInitialLanguage(),
   fallbackLng: 'en',
   defaultNS,
   interpolation: {
     escapeValue: false,
   },
+})
+
+document.documentElement.lang = i18n.language
+
+i18n.on('languageChanged', (lng) => {
+  document.documentElement.lang = lng
+  setItem(STORAGE_KEYS.LANGUAGE, lng)
 })
 
 export { i18n }

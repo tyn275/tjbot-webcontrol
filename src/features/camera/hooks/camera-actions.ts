@@ -142,7 +142,7 @@ export const runStopCamera = (ctx: ActionContext): void => {
   ctx.timers.clearAllTimers()
   const stopCmd = buildCameraCommand(CAMERA_STATUS.OFF)
   ctx.display.setCommandLog(stopCmd)
-  if (!dispatchRobotCommand(ctx.botId, stopCmd, ctx.isConnected)) return
+  dispatchRobotCommand(ctx.botId, stopCmd, ctx.isConnected)
   ctx.player.stopPlayer()
   ctx.display.setBadgeMode(CAMERA_BADGE_MODE.OFFLINE)
   ctx.display.setStatusState(CAMERA_STATUS.OFF)
