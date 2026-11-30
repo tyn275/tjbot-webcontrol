@@ -67,10 +67,11 @@ Hai lệnh đặc biệt không có dấu ngoặc:
 
 Khi nhận gói tin trạng thái từ robot, hệ thống áp dụng hàm chuẩn hóa âm thoại `normalizeStatusMessage` (chuyển đổi `ai pi` / `ai-pi` thành `IP`, chuyển đổi `chấm` / `dot` giữa các số thành dấu `.`) và hiển thị trực tiếp toàn bộ nội dung nguyên bản (raw text) lên khung nhật ký `LogMonitor` qua hàm `logStatusReceive()`:
 
-| Dữ liệu nhận được                                 | Ý nghĩa                                              | Web xử lý                                                                                                   |
-| ------------------------------------------------- | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| Phản hồi lệnh `info`                              | Báo cáo thông tin kết nối và địa chỉ IP mạng thực tế | Chuẩn hóa âm thoại và in toàn bộ chuỗi raw lên LogMonitor                                                   |
-| Báo cáo khởi động `[TJBOT STARTUP REPORT]`        | Thông tin card mạng lúc robot vừa khởi động          | Chuẩn hóa âm thoại và in toàn bộ chuỗi raw lên LogMonitor                                                   |
-| `s2t=<văn bản>` hoặc âm thoại                     | Kết quả nhận diện giọng nói Speech-to-Text           | Chuẩn hóa âm thoại và in toàn bộ chuỗi raw lên LogMonitor                                                   |
-| `cam=on` / `cam=off` (hoặc `unknown` nếu timeout) | Trạng thái camera                                    | Cập nhật trạng thái UI; tự mở HLS khi `cam=on`, dừng khi `cam=off`, giữ nguyên luồng hiện tại nếu `unknown` |
-| Khác / tin nhắn log từ Pi                         | Nhật ký hoạt động của robot                          | Chuẩn hóa âm thoại và render text thuần túy lên LogMonitor                                                  |
+| Dữ liệu nhận được                                 | Ý nghĩa                                               | Web xử lý                                                                                                   |
+| ------------------------------------------------- | ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Phản hồi lệnh `info`                              | Báo cáo thông tin kết nối và địa chỉ IP mạng thực tế  | Chuẩn hóa âm thoại và in toàn bộ chuỗi raw lên LogMonitor                                                   |
+| Báo cáo khởi động `[TJBOT STARTUP REPORT]`        | Thông tin card mạng lúc robot vừa khởi động           | Chuẩn hóa âm thoại và in toàn bộ chuỗi raw lên LogMonitor                                                   |
+| `s2t=<văn bản>` hoặc âm thoại                     | Kết quả nhận diện giọng nói Speech-to-Text            | Chuẩn hóa âm thoại và in toàn bộ chuỗi raw lên LogMonitor                                                   |
+| Phản hồi chứa `đã đọc xong` / `đã tắt âm thanh`   | Thông báo robot đã kết thúc phát TTS hoặc đã ngắt loa | Tự động ngắt hoạt ảnh đọc sách trên AudioPanel và giải phóng watcher theo dõi TTS                           |
+| `cam=on` / `cam=off` (hoặc `unknown` nếu timeout) | Trạng thái camera                                     | Cập nhật trạng thái UI; tự mở HLS khi `cam=on`, dừng khi `cam=off`, giữ nguyên luồng hiện tại nếu `unknown` |
+| Khác / tin nhắn log từ Pi                         | Nhật ký hoạt động của robot                           | Chuẩn hóa âm thoại và render text thuần túy lên LogMonitor                                                  |
