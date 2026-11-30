@@ -6,23 +6,27 @@ export interface LogMonitorProps {
   logs: readonly LogEntry[]
 }
 
+const NEAR_BOTTOM_PX = 50
+
 // Khung hiển thị nhật ký lệnh hệ thống ở chân trang
 export const LogMonitor: FC<LogMonitorProps> = ({ logs }) => {
   const { t } = useTranslation()
   const boxRef = useRef<HTMLDivElement>(null)
+  const stickRef = useRef(true)
+
+  const handleScroll = () => {
+    const box = boxRef.current
+    if (!box) return
+    stickRef.current = box.scrollHeight - box.scrollTop - box.clientHeight < NEAR_BOTTOM_PX
+  }
 
   useEffect(() => {
-    if (boxRef.current) {
-      const { scrollHeight, scrollTop, clientHeight } = boxRef.current
-      const isNearBottom = scrollHeight - scrollTop - clientHeight < 50
-      if (isNearBottom) {
-        boxRef.current.scrollTop = boxRef.current.scrollHeight
-      }
-    }
+    const box = boxRef.current
+    if (box && stickRef.current) box.scrollTop = box.scrollHeight
   }, [logs])
 
   return (
-    <div className="log-monitor" ref={boxRef}>
+    <div className="log-monitor" ref={boxRef} onScroll={handleScroll}>
       {logs.length === 0 ? (
         <div className="log-monitor__line">{t('readyLog')}</div>
       ) : (

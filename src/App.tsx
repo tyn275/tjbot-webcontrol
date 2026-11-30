@@ -27,8 +27,12 @@ const useRecentBotHistory = (botId: string, isConnected: boolean): string[] => {
   return recentBotIds
 }
 
+const NARROW_VIEWPORT_QUERY = '(max-width: 767.98px)'
+
+const isNarrowViewport = (): boolean => window.matchMedia(NARROW_VIEWPORT_QUERY).matches
+
 const useNavigation = () => {
-  const [isCollapsed, setIsCollapsed] = useState(false)
+  const [isCollapsed, setIsCollapsed] = useState(isNarrowViewport)
   const [activeTab, setActiveTab] = useState<TabId>('gym')
   const [hasVisitedIntro, setHasVisitedIntro] = useState(false)
 

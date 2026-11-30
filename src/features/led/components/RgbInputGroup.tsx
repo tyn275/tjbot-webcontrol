@@ -39,6 +39,7 @@ const RgbField: FC<FieldProps> = ({ channel, label, value, onChange }) => {
         value={value}
         min={0}
         max={255}
+        aria-label={label}
         onChange={handleChange}
       />
     </div>

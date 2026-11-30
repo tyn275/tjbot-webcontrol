@@ -19,6 +19,7 @@ export const clampTimes = (val: number, min = 1, max = 20): number => {
 
 // Giới hạn góc quay servo cánh tay luôn nằm trong ngưỡng an toàn
 export const clampArmAngle = (angle: number): number => {
+  if (!Number.isFinite(angle)) return 0
   return Math.min(Math.max(angle, HARDWARE_LIMITS.ARM_ANGLE_MIN), HARDWARE_LIMITS.ARM_ANGLE_MAX)
 }
 

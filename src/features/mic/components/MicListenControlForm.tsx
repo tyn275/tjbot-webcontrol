@@ -31,6 +31,7 @@ export const MicListenControlForm: FC<Props> = ({ listen }) => {
             value={listen.timeout}
             min="2"
             max="20"
+            aria-label={t('mic.timeSeconds')}
             onChange={(e) => listen.setTimeoutVal(Number(e.target.value))}
           />
         </div>

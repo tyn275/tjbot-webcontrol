@@ -9,7 +9,7 @@ import {
 } from 'react'
 import { useTranslation } from 'react-i18next'
 import { isValidBotId } from '../../core/bot-id'
-import { BotIdMenu } from './BotIdMenu'
+import { BotIdMenu, BotIdToggleButton } from './BotIdMenu'
 
 export interface ConnectionBarProps {
   readonly botId: string
@@ -24,6 +24,7 @@ interface BotIdSelectorProps {
   readonly botId: string
   readonly recentBotIds: readonly string[]
   readonly placeholder: string
+  readonly toggleLabel: string
   readonly disabled: boolean
   readonly onBotIdChange: (id: string) => void
 }
@@ -61,18 +62,12 @@ const useDropdownState = (disabled: boolean) => {
 }
 
 // Khối nhập mã robot kèm dropdown chọn nhanh từ lịch sử
-const BotIdSelector: FC<BotIdSelectorProps> = ({
-  botId,
-  placeholder,
-  disabled,
-  recentBotIds,
-  onBotIdChange,
-}) => {
-  const { isOpen, ref, close, toggle } = useDropdownState(disabled)
-  const hasRecent = recentBotIds.length > 0
+const BotIdSelector: FC<BotIdSelectorProps> = (p) => {
+  const { isOpen, ref, close, toggle } = useDropdownState(p.disabled)
+  const hasRecent = p.recentBotIds.length > 0
 
   const handleSelect = (id: string) => {
-    onBotIdChange(id)
+    p.onBotIdChange(id)
     close()
   }
 
@@ -81,23 +76,24 @@ const BotIdSelector: FC<BotIdSelectorProps> = ({
       <input
         type="text"
         className="form-control connection-bar__input"
-        value={botId}
-        onChange={(e: ChangeEvent<HTMLInputElement>) => onBotIdChange(e.target.value)}
-        placeholder={placeholder}
-        disabled={disabled}
+        value={p.botId}
+        onChange={(e: ChangeEvent<HTMLInputElement>) => p.onBotIdChange(e.target.value)}
+        placeholder={p.placeholder}
+        aria-label={p.placeholder}
+        disabled={p.disabled}
       />
       {hasRecent && (
-        <button
-          type="button"
-          className="btn btn-outline-warning dropdown-toggle"
-          disabled={disabled}
-          onClick={toggle}
+        <BotIdToggleButton
+          isOpen={isOpen}
+          disabled={p.disabled}
+          label={p.toggleLabel}
+          onToggle={toggle}
         />
       )}
       <BotIdMenu
         isOpen={isOpen}
-        disabled={disabled}
-        recentBotIds={recentBotIds}
+        disabled={p.disabled}
+        recentBotIds={p.recentBotIds}
         onSelect={handleSelect}
       />
     </div>
@@ -128,6 +124,7 @@ export const ConnectionBar: FC<ConnectionBarProps> = ({
         botId={botId}
         recentBotIds={recentBotIds}
         placeholder={t('botIdPlaceholder')}
+        toggleLabel={t('recentBotIds')}
         disabled={isBotIdDisabled(isConnected, isConnecting)}
         onBotIdChange={onBotIdChange}
       />

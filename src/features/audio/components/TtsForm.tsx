@@ -1,6 +1,6 @@
 import type { FC } from 'react'
 import { TtsTextInput } from './TtsTextInput'
-import { TtsCountrySelect } from './TtsLanguageSelect'
+import { TtsLanguageSelect } from './TtsLanguageSelect'
 import { TtsVoiceSelect } from './TtsVoiceSelect'
 import { TtsServiceSelect } from './TtsServiceSelect'
 import { TtsButtons } from './TtsButtons'
@@ -23,7 +23,7 @@ export const TtsForm: FC<Props> = ({ tts }) => {
       />
       <div className="row g-2">
         <div className="col-12 col-sm-4">
-          <TtsCountrySelect lang={tts.lang} onLangChange={tts.setLang} />
+          <TtsLanguageSelect lang={tts.lang} onLangChange={tts.setLang} />
         </div>
         <div className="col-12 col-sm-4">
           <TtsVoiceSelect lang={tts.lang} voice={tts.voice} onVoiceChange={tts.setVoice} />

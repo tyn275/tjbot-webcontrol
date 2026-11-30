@@ -8,6 +8,8 @@ import type { CleanupFn } from '../../../services/mqtt/status-watcher'
 const MAX_MANIFEST_RETRIES = 15
 const MAX_RELOAD_CYCLES = 2
 const RELOAD_DELAY_MS = 2000
+const MAX_MEDIA_RECOVERIES = 3
+const MEDIA_RECOVER_WINDOW_MS = 10000
 
 const MANIFEST_RETRY_POLICY: RetryConfig = {
   maxNumRetry: MAX_MANIFEST_RETRIES,
@@ -38,6 +40,7 @@ export interface HlsPlayerState {
   activeUrl: string | null
   manifestLoaded: boolean
   reloadCount: number
+  mediaRecoverTimes: number[]
 }
 
 export const createInitialPlayerState = (): HlsPlayerState => ({
@@ -47,6 +50,7 @@ export const createInitialPlayerState = (): HlsPlayerState => ({
   activeUrl: null,
   manifestLoaded: false,
   reloadCount: 0,
+  mediaRecoverTimes: [],
 })
 
 export interface FatalErrorContext {
@@ -86,6 +90,20 @@ const scheduleManifestReload = (ctx: FatalErrorContext): void => {
   }, RELOAD_DELAY_MS)
 }
 
+const recoverMedia = (ctx: FatalErrorContext): void => {
+  const state = ctx.stateRef.current
+  const now = Date.now()
+  state.mediaRecoverTimes = [...state.mediaRecoverTimes, now].filter(
+    (time) => now - time < MEDIA_RECOVER_WINDOW_MS
+  )
+  if (state.mediaRecoverTimes.length > MAX_MEDIA_RECOVERIES) {
+    ctx.onAbort()
+    return
+  }
+  logDirectMessage(ctx.t('camera.logHlsMediaRecover'))
+  ctx.hls.recoverMediaError()
+}
+
 // Xử lý lỗi nghiêm trọng của hls.js tùy theo giai đoạn nạp manifest hay phát luồng
 export const handleHlsFatalError = (ctx: FatalErrorContext, data: ErrorData): void => {
   if (!data.fatal) return
@@ -96,8 +114,7 @@ export const handleHlsFatalError = (ctx: FatalErrorContext, data: ErrorData): vo
     return
   }
   if (data.type === ctx.HlsLib.ErrorTypes.MEDIA_ERROR) {
-    logDirectMessage(ctx.t('camera.logHlsMediaRecover'))
-    ctx.hls.recoverMediaError()
+    recoverMedia(ctx)
     return
   }
   ctx.onAbort()

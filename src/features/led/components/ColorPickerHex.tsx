@@ -26,6 +26,7 @@ export const ColorPickerHex: FC<Props> = ({ hexColor, onHexChange, onTurnOn, onT
           className={`form-control text-uppercase ${!isValid ? 'led__hex-field--invalid' : ''}`}
           value={hexColor.replace('#', '')}
           maxLength={7}
+          aria-label={t('led.led1Label')}
           title={!isValid ? t('led.invalidHex') : ''}
           onChange={handleInput}
         />

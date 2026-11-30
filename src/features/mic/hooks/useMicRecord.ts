@@ -1,20 +1,14 @@
 import { useState, useCallback, useEffect, useRef, type MutableRefObject } from 'react'
 import { dispatchRobotCommand } from '../../../services/mqtt/mqtt-client'
+import type { CleanupFn } from '../../../services/mqtt/status-watcher'
 import { buildRecordCommand } from '../mic.commands'
 import { MIC_POWER_STATE } from '../mic.types'
 import { clampMicTimeout } from '../mic.utils'
-
-type CleanupFn = () => void
 
 // Khởi chạy bộ đếm thời gian dự phòng ngắt ghi âm
 const startRecordTimer = (durationMs: number, onTimeout: () => void): CleanupFn => {
   const timer = setTimeout(onTimeout, durationMs)
   return () => clearTimeout(timer)
-}
-
-// Gửi lệnh ghi âm với cơ chế kiểm tra kết nối và ghi nhật ký
-const dispatchRecord = (botId: string, cmd: string, isConnected: boolean): boolean => {
-  return dispatchRobotCommand(botId, cmd, isConnected)
 }
 
 interface RecordDeps {
@@ -28,10 +22,8 @@ const useRecordStop = (deps: RecordDeps) => {
   return useCallback(() => {
     deps.cleanupRef.current?.()
     deps.cleanupRef.current = null
-    const ok = dispatchRecord(deps.botId, buildRecordCommand(MIC_POWER_STATE.OFF), deps.isConnected)
-    if (ok) {
-      deps.setRecording(false)
-    }
+    dispatchRobotCommand(deps.botId, buildRecordCommand(MIC_POWER_STATE.OFF), deps.isConnected)
+    deps.setRecording(false)
   }, [deps])
 }
 
@@ -40,7 +32,7 @@ const useRecordStart = (deps: RecordDeps, timeout: number) => {
     deps.cleanupRef.current?.()
     const sec = clampMicTimeout(timeout)
     const cmd = buildRecordCommand(MIC_POWER_STATE.ON, sec)
-    if (!dispatchRecord(deps.botId, cmd, deps.isConnected)) return
+    if (!dispatchRobotCommand(deps.botId, cmd, deps.isConnected)) return
     deps.setRecording(true)
     deps.cleanupRef.current = startRecordTimer(sec * 1000 + 1000, () => deps.setRecording(false))
   }, [deps, timeout])

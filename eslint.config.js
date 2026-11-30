@@ -3,6 +3,39 @@ import tseslint from 'typescript-eslint'
 import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 
+const featureIsolationPatterns = [
+  {
+    group: [
+      '**/features/**',
+      '../arm/**',
+      '../led/**',
+      '../audio/**',
+      '../mic/**',
+      '../camera/**',
+      '../wifi/**',
+      '../askme/**',
+      '../gesture/**',
+      '../intro/**',
+      '../../arm/**',
+      '../../led/**',
+      '../../audio/**',
+      '../../mic/**',
+      '../../camera/**',
+      '../../wifi/**',
+      '../../askme/**',
+      '../../gesture/**',
+      '../../intro/**',
+    ],
+    message:
+      'Các module tính năng không được import chéo lẫn nhau. Hãy chuyển code dùng chung vào core/ hoặc services/.',
+  },
+]
+
+const mqttDirectImportPattern = {
+  group: ['**/services/mqtt/mqtt-client', '**/mqtt-client'],
+  message: 'Component không được gọi trực tiếp mqtt-client. Phải đi qua custom hook.',
+}
+
 export default tseslint.config(
   { ignores: ['dist', 'node_modules'] },
   {
@@ -50,9 +83,16 @@ export default tseslint.config(
     },
   },
   {
-    // Cấm export default và inline style trong mã nguồn ứng dụng
+    // Cấm export default, inline style và truy cập process trực tiếp trong mã nguồn ứng dụng
     files: ['**/src/**/*.{ts,tsx}'],
     rules: {
+      'no-restricted-globals': [
+        'error',
+        {
+          name: 'process',
+          message: 'Chỉ đọc biến môi trường qua src/core/env.ts.',
+        },
+      ],
       'no-restricted-syntax': [
         'error',
         {
@@ -67,39 +107,37 @@ export default tseslint.config(
     },
   },
   {
-    // Cô lập các module tính năng, không cho phép import chéo giữa các tính năng độc lập
-    files: ['**/src/features/{arm,led,audio,mic,camera,wifi,askme,gesture,intro}/**/*.{ts,tsx}'],
+    // Cô lập các file logic tính năng, không cho phép import chéo giữa các tính năng độc lập
+    files: ['**/src/features/{arm,led,audio,mic,camera,wifi,askme,gesture,intro}/**/*.ts'],
     rules: {
       'no-restricted-imports': [
         'error',
         {
-          patterns: [
-            {
-              group: [
-                '**/features/**',
-                '../arm/**',
-                '../led/**',
-                '../audio/**',
-                '../mic/**',
-                '../camera/**',
-                '../wifi/**',
-                '../askme/**',
-                '../gesture/**',
-                '../intro/**',
-                '../../arm/**',
-                '../../led/**',
-                '../../audio/**',
-                '../../mic/**',
-                '../../camera/**',
-                '../../wifi/**',
-                '../../askme/**',
-                '../../gesture/**',
-                '../../intro/**',
-              ],
-              message:
-                'Các module tính năng không được import chéo lẫn nhau. Hãy chuyển code dùng chung vào core/ hoặc services/.',
-            },
-          ],
+          patterns: featureIsolationPatterns,
+        },
+      ],
+    },
+  },
+  {
+    // Cô lập component tính năng và chặn gọi trực tiếp mqtt-client từ giao diện
+    files: ['**/src/features/{arm,led,audio,mic,camera,wifi,askme,gesture,intro}/**/*.tsx'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [...featureIsolationPatterns, mqttDirectImportPattern],
+        },
+      ],
+    },
+  },
+  {
+    // Chặn gọi trực tiếp mqtt-client tại các thành phần giao diện dùng chung và trang
+    files: ['**/src/{components,layout,pages}/**/*.{ts,tsx}', '**/src/App.tsx'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [mqttDirectImportPattern],
         },
       ],
     },

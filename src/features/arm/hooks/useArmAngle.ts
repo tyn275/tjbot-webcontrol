@@ -40,12 +40,21 @@ const useAngleDispatcher = (botId: string, isConnected: boolean, onEnsure: () =>
   )
 }
 
+const useCommitAngle = (followMe: boolean, dispatchAngle: (target: number) => void) =>
+  useCallback(
+    (finalAngle: number) => {
+      if (followMe) dispatchAngle(finalAngle)
+    },
+    [followMe, dispatchAngle]
+  )
+
 // Hook quản lý góc quay servo cánh tay và chế độ bám theo thời gian thực
 export const useArmAngle = ({ botId, isConnected, onEnsureMuscle }: AngleParams) => {
   const [angle, setAngle] = useState(0)
   const [followMe, setFollowMe] = useState(false)
   const dispatchAngle = useAngleDispatcher(botId, isConnected, onEnsureMuscle)
   const throttleSend = useThrottleDispatch(followMe, dispatchAngle)
+  const commitAngle = useCommitAngle(followMe, dispatchAngle)
 
   const updateAngle = useCallback(
     (next: number) => {
@@ -55,10 +64,6 @@ export const useArmAngle = ({ botId, isConnected, onEnsureMuscle }: AngleParams)
     },
     [throttleSend]
   )
-
-  const commitAngle = useCallback(() => {
-    if (followMe) dispatchAngle(angle)
-  }, [followMe, dispatchAngle, angle])
 
   return { angle, followMe, setFollowMe, updateAngle, commitAngle, dispatchAngle }
 }

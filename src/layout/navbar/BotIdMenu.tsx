@@ -1,5 +1,24 @@
 import type { FC } from 'react'
 
+export interface BotIdToggleProps {
+  readonly isOpen: boolean
+  readonly disabled: boolean
+  readonly label: string
+  readonly onToggle: () => void
+}
+
+// Nút mở rộng danh sách mã robot đã kết nối gần đây
+export const BotIdToggleButton: FC<BotIdToggleProps> = ({ isOpen, disabled, label, onToggle }) => (
+  <button
+    type="button"
+    className="btn btn-outline-warning dropdown-toggle"
+    disabled={disabled}
+    aria-label={label}
+    aria-expanded={isOpen}
+    onClick={onToggle}
+  />
+)
+
 export interface BotIdMenuProps {
   readonly isOpen: boolean
   readonly disabled: boolean

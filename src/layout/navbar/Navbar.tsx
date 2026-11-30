@@ -18,10 +18,11 @@ interface BrandProps {
   readonly onToggleSidebar: () => void
   readonly label: string
   readonly title: string
+  readonly logoAlt: string
 }
 
 // Khối nút điều khiển thanh bên và biểu trưng thương hiệu hệ thống
-const NavbarBrand: FC<BrandProps> = ({ onToggleSidebar, label, title }) => (
+const NavbarBrand: FC<BrandProps> = ({ onToggleSidebar, label, title, logoAlt }) => (
   <div className="d-flex align-items-center">
     <button
       type="button"
@@ -46,7 +47,7 @@ const NavbarBrand: FC<BrandProps> = ({ onToggleSidebar, label, title }) => (
       </svg>
     </button>
     <div className="navbar-custom__brand fw-bold text-warning d-flex align-items-center">
-      <img src={tjbotLogo} alt={title} width="24" height="24" className="me-2" />
+      <img src={tjbotLogo} alt={logoAlt} width="24" height="24" className="me-2" />
       <span>{title}</span>
     </div>
   </div>
@@ -64,6 +65,7 @@ export const Navbar: FC<NavbarProps> = (props) => {
           onToggleSidebar={onToggleSidebar}
           label={t('toggleSidebar')}
           title={t('title')}
+          logoAlt={t('brandLogoAlt')}
         />
         <div className="d-flex align-items-center flex-wrap gap-2">
           <ConnectionBar {...connProps} />

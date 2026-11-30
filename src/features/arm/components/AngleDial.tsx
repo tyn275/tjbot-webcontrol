@@ -6,7 +6,7 @@ import { useDialDrag } from '../hooks/useDialDrag'
 interface Props {
   readonly angle: number
   readonly onChange: (next: number) => void
-  readonly onCommit: () => void
+  readonly onCommit: (angle: number) => void
 }
 
 // Đĩa tròn trực quan hóa và tương tác kéo góc servo cánh tay
