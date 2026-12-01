@@ -13,7 +13,7 @@ export const IntroPage: FC = () => {
       <div className="card border-0 shadow-sm flex-grow-1 overflow-hidden intro-page__card">
         <iframe
           src={TOOLHUB_URL}
-          title={t('introFrameTitle')}
+          title={t('intro.frameTitle')}
           className="intro-page__frame"
           sandbox="allow-scripts allow-same-origin allow-popups"
         />

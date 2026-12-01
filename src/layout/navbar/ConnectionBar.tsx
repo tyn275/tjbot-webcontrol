@@ -15,6 +15,7 @@ export interface ConnectionBarProps {
   readonly botId: string
   readonly recentBotIds: readonly string[]
   readonly isConnected: boolean
+  readonly hasSession: boolean
   readonly isConnecting?: boolean
   readonly onBotIdChange: (id: string) => void
   readonly onToggleConnect: () => void
@@ -105,6 +106,7 @@ export const ConnectionBar: FC<ConnectionBarProps> = ({
   botId,
   recentBotIds,
   isConnected,
+  hasSession,
   isConnecting = false,
   onBotIdChange,
   onToggleConnect,
@@ -125,7 +127,7 @@ export const ConnectionBar: FC<ConnectionBarProps> = ({
         recentBotIds={recentBotIds}
         placeholder={t('botIdPlaceholder')}
         toggleLabel={t('recentBotIds')}
-        disabled={isBotIdDisabled(isConnected, isConnecting)}
+        disabled={isBotIdDisabled(hasSession, isConnecting)}
         onBotIdChange={onBotIdChange}
       />
       <button
@@ -136,7 +138,7 @@ export const ConnectionBar: FC<ConnectionBarProps> = ({
         } ${isConnecting ? 'connection-bar__btn--connecting' : ''}`}
         onClick={onToggleConnect}
       >
-        {isConnecting ? t('connecting') : isConnected ? t('disconnect') : t('connect')}
+        {isConnecting ? t('connecting') : hasSession ? t('disconnect') : t('connect')}
       </button>
     </div>
   )

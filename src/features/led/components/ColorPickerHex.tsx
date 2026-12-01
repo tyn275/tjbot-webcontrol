@@ -5,13 +5,15 @@ import { PaletteIcon } from './PaletteIcon'
 import { PowerButtons } from './PowerButtons'
 
 interface Props {
+  readonly defaultHex: string
   readonly hexColor: string
   readonly onHexChange: (val: string) => void
   readonly onTurnOn: () => void
   readonly onTurnOff: () => void
 }
 
-export const ColorPickerHex: FC<Props> = ({ hexColor, onHexChange, onTurnOn, onTurnOff }) => {
+export const ColorPickerHex: FC<Props> = (props) => {
+  const { defaultHex, hexColor, onHexChange, onTurnOn, onTurnOff } = props
   const { t } = useTranslation()
   const pickerRef = useRef<HTMLInputElement>(null)
   const isValid = isValidHex(hexColor)
@@ -42,7 +44,7 @@ export const ColorPickerHex: FC<Props> = ({ hexColor, onHexChange, onTurnOn, onT
           ref={pickerRef}
           type="color"
           className="led__color-native"
-          value={isValid ? hexColor : '#A020F0'}
+          value={isValid ? hexColor : defaultHex}
           onChange={handleInput}
         />
       </div>

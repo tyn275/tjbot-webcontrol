@@ -31,7 +31,14 @@ export const LogMonitor: FC<LogMonitorProps> = ({ logs }) => {
         <div className="log-monitor__line">{t('readyLog')}</div>
       ) : (
         logs.map((entry) => (
-          <div key={entry.id} className="log-monitor__line">
+          <div
+            key={entry.id}
+            className={
+              entry.level === 'error'
+                ? 'log-monitor__line log-monitor__line--error'
+                : 'log-monitor__line'
+            }
+          >
             {entry.message}
           </div>
         ))

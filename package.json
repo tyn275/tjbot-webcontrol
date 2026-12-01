@@ -19,6 +19,7 @@
     "check": "npm run format:check && npm run lint && npm run typecheck && npm run build"
   },
   "dependencies": {
+    "@mediapipe/tasks-vision": "^1.2.3",
     "bootstrap": "^5.3.3",
     "hls.js": "^1.5.17",
     "i18next": "^24.2.2",

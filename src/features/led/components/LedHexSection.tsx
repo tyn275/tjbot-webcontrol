@@ -20,6 +20,7 @@ export const LedHexSection: FC<Props> = ({ botId, isConnected }) => {
       className="mb-3"
     >
       <ColorPickerHex
+        defaultHex={led.defaultHex}
         hexColor={led.hexColor}
         onHexChange={led.handleHexChange}
         onTurnOn={led.turnOn}

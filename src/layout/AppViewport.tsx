@@ -3,6 +3,7 @@ import type { TabId } from './sidebar/Sidebar'
 import { IntroPage } from '../features/intro/IntroPage'
 import { GymPage } from '../pages/gym/GymPage'
 import { GymPlaceholderCard } from '../pages/gym/GymPlaceholderCard'
+import { ActionsPage } from '../pages/actions/ActionsPage'
 
 interface Props {
   readonly activeTab: TabId
@@ -22,7 +23,7 @@ export const AppViewport: FC<Props> = ({ activeTab, hasVisitedIntro, botId, isCo
     <div className={`h-100 ${activeTab !== 'gym' ? 'd-none' : ''}`}>
       <GymPage botId={botId} isConnected={isConnected} isActive={activeTab === 'gym'} />
     </div>
-    {activeTab === 'actions' && <GymPlaceholderCard titleKey="navActions" />}
+    {activeTab === 'actions' && <ActionsPage botId={botId} isConnected={isConnected} />}
     {activeTab === 'wifi' && <GymPlaceholderCard titleKey="navWifi" />}
   </div>
 )

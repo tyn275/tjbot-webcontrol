@@ -8,7 +8,7 @@ import {
 } from '../logger/log.service'
 import { normalizeStatusMessage } from './status-formatter'
 import { getStatusTopic, getCommandsTopic } from './mqtt-topics'
-import { buildInfoCommand } from './command'
+import { buildCommand } from './command'
 
 type StatusCallback = (connected: boolean) => void
 type MessageCallback = (topic: string, message: string) => void
@@ -17,6 +17,8 @@ let activeClient: MqttClient | null = null
 let activeBotId: string | null = null
 const statusListeners = new Set<StatusCallback>()
 const messageListeners = new Set<MessageCallback>()
+
+export const getSessionBotId = (): string | null => activeBotId
 
 export const isMqttConnected = (): boolean => activeClient?.connected ?? false
 
@@ -60,7 +62,7 @@ const bindClientEvents = (client: MqttClient, botId: string): void => {
     client.subscribe(statusTopic)
     logConnectSuccess(statusTopic)
     notifyStatus(true)
-    client.publish(getCommandsTopic(botId), buildInfoCommand())
+    client.publish(getCommandsTopic(botId), buildCommand('info'))
   })
   client.on('message', (topic, message, packet: IPublishPacket) => {
     if (packet.retain) return
@@ -117,8 +119,8 @@ export const disconnectMqtt = async (): Promise<void> => {
 }
 
 export const publishRobotCommand = (botId: string, command: string): boolean => {
-  if (!activeClient?.connected) return false
-  activeClient.publish(getCommandsTopic(botId), command)
+  if (!activeClient?.connected || botId !== activeBotId) return false
+  activeClient.publish(getCommandsTopic(activeBotId), command)
   return true
 }
 

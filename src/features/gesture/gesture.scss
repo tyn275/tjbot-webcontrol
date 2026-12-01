@@ -1,0 +1,131 @@
+@use '../../styles/abstracts/variables' as *;
+
+// Phong cách giao diện phân hệ Thị giác Cử chỉ Biên (Gesture)
+.gesture {
+  &__viewport {
+    background-color: $camera-screen-bg;
+    aspect-ratio: 4 / 3;
+    max-height: 260px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__video,
+  &__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  &__canvas {
+    pointer-events: none;
+  }
+
+  &__placeholder {
+    color: $camera-lens-icon;
+    z-index: 1;
+  }
+
+  &__badges {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 2;
+  }
+
+  &__badge {
+    font-size: 0.68rem;
+
+    &--live {
+      background-color: $danger-color;
+      color: $white;
+    }
+
+    &--offline {
+      background-color: $secondary-color;
+      color: $white;
+    }
+  }
+
+  &__countdown-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background-color: $gesture-overlay-bg;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: $white;
+    pointer-events: none;
+  }
+
+  &__countdown-number {
+    font-size: 2.75rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  &__countdown-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-top: 0.25rem;
+  }
+
+  &__progress {
+    width: 130px;
+    height: 8px;
+    accent-color: $gesture-accent;
+  }
+
+  &__cooldown-pill {
+    position: absolute;
+    bottom: 0.5rem;
+    right: 0.5rem;
+    z-index: 3;
+    background-color: $gesture-overlay-bg;
+    color: $warning-color;
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+
+  &__legend {
+    background-color: $gesture-rule-bg;
+    border: 1px solid $gesture-rule-border;
+  }
+
+  &__legend-row {
+    background-color: $white;
+    border: 1px solid $gesture-rule-border;
+    font-size: 0.78rem;
+    flex: 1 1 auto;
+
+    &--disabled .gesture__legend-description {
+      opacity: 0.55;
+    }
+  }
+
+  &__legend-icon {
+    width: 1.25rem;
+    text-align: center;
+    color: $gesture-accent;
+  }
+
+  &__legend-name {
+    min-width: 96px;
+  }
+
+  &__legend-effect {
+    font-size: 0.74rem;
+  }
+
+  &__blocked-badge {
+    background-color: $askme-error-bg;
+    color: $danger-color;
+    border: 1px solid $askme-error-border;
+  }
+}

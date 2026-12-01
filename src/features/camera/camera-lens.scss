@@ -11,7 +11,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 0 15px rgba($camera-screen-video, 0.5);
+    box-shadow: 0 0 15px $camera-lens-shadow;
     transition: all 0.4s ease;
 
     &--streaming {
@@ -40,9 +40,9 @@
 @keyframes cameraRadarScan {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba($camera-accent, 0.4);
+    box-shadow: 0 0 0 0 $camera-pulse-start;
   }
   50% {
-    box-shadow: 0 0 0 10px rgba($camera-accent, 0);
+    box-shadow: 0 0 0 10px $camera-pulse-end;
   }
 }

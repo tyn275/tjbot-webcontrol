@@ -98,13 +98,13 @@ Các tham số đối chiếu đúng chữ ký `src/features/*/*.commands.ts`:
 2. **Giơ 2 ngón chữ V (`Victory`) — Hỏi đáp Giọng nói**: `Head("on", "blue")` + `Listen("on", 6, "vi-VN")` -> đợi `s2t=...` qua `startMqttStatusWatcher` (dùng parser chung `parseSpeechResult`) -> hỏi Gemini Flash -> `TextToSpeak(...)`.
 3. **Giơ 1 ngón trỏ (`Pointing_Up`) — Nhận diện Đồ vật qua Ảnh**: Giữ tay + vật cố định trước camera theo đồng hồ `3s` -> `Head("on", "yellow")` -> chụp 1 khung hình JPEG qua `<canvas>` ngay khi đếm xong `0` -> gửi `inlineData` lên Gemini Flash Vision -> `TextToSpeak(...)`.
 4. **Ngón cái hướng lên (`Thumb_Up`) — Phản hồi Vui vẻ (0 API)**: `Rainbow("7Color")` + `Wavehand("fast", 3)` + `Play("hello.mp3")`.
-5. **Nắm bàn tay (`Closed_Fist`) — Ngừng hoạt động / Đưa robot về nghỉ**: `Silent()` + `Head("off", "black")` + `Wavehand("off")` _(lưu ý: do độ trễ HLS + đếm 3s tổng cộng ~6s, nút **Dừng / Suỵt** bấm trực tiếp trên web vẫn là đường ngắt khẩn cấp tức thì)_.
+5. **Nắm bàn tay (`Closed_Fist`) — Ngừng hoạt động / Đưa robot về nghỉ**: `Silent()` + `Head("off", "black")` + `Wavehand("off")`.
 
 ### 3.4. Ràng buộc Kiến trúc & Dọn dẹp Tài nguyên
 
 - **Cô lập feature**: Không import chéo giữa `features/*`; tách `useHlsPlayer`, `hls-config`, `buildDefaultHlsUrl` ra `src/hooks/` & `src/services/media/`, và `parseSpeechResult` ra `src/services/mqtt/`.
 - **Quy chuẩn code**: File `<= 150` dòng, hàm `.ts <= 20` dòng, component `.tsx <= 40` dòng, tối đa 3 tham số, `0` `any`, Named Export 100%, render JSX thuần chống XSS, SCSS BEM + `vi`/`en` i18n, cập nhật thêm scope `gesture` và `actions` vào `commitlint.config.js` & `docs/git-workflow.md`.
-- **Cleanup khi dừng hoặc unmount**: Hủy `requestAnimationFrame`, gọi `GestureRecognizer.close()`, `hls.destroy()`, `AbortController.abort()`, hủy MQTT `statusWatcher`, gửi `Listen("off")` nếu đang thu âm, `Silent()` nếu đang phát và chỉ gửi `Camera("off")` nếu chính trang Hành động đã bật camera. Mọi thao tác Dừng/teardown phải dọn state cục bộ trước bất kể MQTT có đang kết nối hay không.
+- **Cleanup khi tắt tính năng hoặc unmount**: Hủy `requestAnimationFrame`, gọi `GestureRecognizer.close()`, `hls.destroy()`, `AbortController.abort()`, hủy MQTT `statusWatcher`, gửi `Listen("off")` nếu đang thu âm, `Silent()` nếu đang phát và chỉ gửi `Camera("off")` nếu chính trang Hành động đã bật camera. Mọi thao tác thu hồi tài nguyên phải dọn state cục bộ trước bất kể MQTT có đang kết nối hay không.
 
 ---
 
@@ -118,7 +118,7 @@ Các tham số đối chiếu đúng chữ ký `src/features/*/*.commands.ts`:
   - Thanh trạng thái: Tên cử chỉ đang nhận, thanh đếm `3s` / `Cooldown >= 4s`, nhắc nhở độ trễ ~3s của Camera Robot và ảnh snapshot gần nhất khi dùng `Pointing_Up`.
 - **Cột phải — Key, AskMe Chatbot & Quy tắc Cử chỉ**:
   - `KeySettings`: Nhập Gemini API Key (`password`), Lưu vào `sessionStorage`, Xóa key nhanh.
-  - `AskMePanel`: Công tắc _Tự động đọc loa (TTS)_, bong bóng chat (hỏi tay / Mic S2T / cử chỉ + ảnh chụp), ô nhập + gửi + Mic S2T + nút Dừng khẩn cấp tức thì (`Silent` / Abort).
+  - `AskMePanel`: Công tắc _Tự động đọc loa (TTS)_, bong bóng chat (hỏi tay / Mic S2T / cử chỉ + ảnh chụp), ô nhập + gửi + Mic S2T + nút Dừng để hủy lượt Gemini đang chờ, dừng Mic, tắt nhận diện cử chỉ và gửi lệnh ngắt loa, dừng vẫy tay, tắt đèn. Các câu trả lời đã hiển thị được giữ trong lịch sử.
   - `GestureRuleList`: Danh sách 5 quy tắc cử chỉ kèm công tắc bật/tắt riêng từng cử chỉ.
 
 ---

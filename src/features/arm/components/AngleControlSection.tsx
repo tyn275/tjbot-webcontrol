@@ -1,3 +1,4 @@
+import { ToggleSwitch } from '../../../components/ToggleSwitch'
 import type { FC } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -19,19 +20,13 @@ export const AngleControlSection: FC<Props> = ({ followMe, onToggleFollowMe, onE
         </label>
       </div>
       <div className="d-flex flex-column gap-3 bg-light p-3 rounded border">
-        <div className="form-check form-switch p-0 d-flex align-items-center gap-2">
-          <input
-            className="form-check-input ms-0 arm-switch"
-            type="checkbox"
-            id="chkFollowMe"
-            checked={followMe}
-            onChange={(e) => onToggleFollowMe(e.target.checked)}
-          />
-          <label className="form-check-label small fw-bold text-dark" htmlFor="chkFollowMe">
-            <i className="fa-solid fa-bolt text-warning me-1" />
-            {t('arm.followMe')}
-          </label>
-        </div>
+        <ToggleSwitch
+          id="chkFollowMe"
+          checked={followMe}
+          onChange={onToggleFollowMe}
+          icon={<i className="fa-solid fa-bolt text-warning" />}
+          label={t('arm.followMe')}
+        />
         <button
           type="button"
           className="btn btn-primary fw-bold w-100 btn-sm"

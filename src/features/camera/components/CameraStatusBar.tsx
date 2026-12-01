@@ -13,7 +13,7 @@ const STATUS_META: Record<CameraStatusState, { readonly className: string; reado
     [CAMERA_STATUS.CHECKING]: { className: 'text-primary', key: 'camera.statusChecking' },
     [CAMERA_STATUS.ON]: { className: 'text-success', key: 'camera.statusOn' },
     [CAMERA_STATUS.OFF]: { className: 'text-secondary', key: 'camera.statusOff' },
-    [CAMERA_STATUS.UNKNOWN]: { className: 'text-muted', key: 'camera.statusUnknown' },
+    [CAMERA_STATUS.UNKNOWN]: { className: 'text-danger', key: 'camera.statusUnknown' },
   }
 
 // Thanh truy vấn và hiển thị trạng thái kết nối camera trên robot

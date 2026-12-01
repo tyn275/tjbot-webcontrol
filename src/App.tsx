@@ -58,7 +58,8 @@ export const App: FC = () => {
   const normalizedBotId = botId.trim()
   const nav = useNavigation()
   const logStream = useLogStream()
-  const { isConnected, isConnecting, toggleConnect } = useMqttConnection(normalizedBotId)
+  const { isConnected, isConnecting, sessionBotId, toggleConnect } =
+    useMqttConnection(normalizedBotId)
   const recentBotIds = useRecentBotHistory(normalizedBotId, isConnected)
 
   return (
@@ -69,6 +70,7 @@ export const App: FC = () => {
         recentBotIds={recentBotIds}
         isConnected={isConnected}
         isConnecting={isConnecting}
+        hasSession={sessionBotId !== null}
         onBotIdChange={setBotId}
         onToggleConnect={toggleConnect}
       />
@@ -82,7 +84,7 @@ export const App: FC = () => {
           <AppViewport
             activeTab={nav.activeTab}
             hasVisitedIntro={nav.hasVisitedIntro}
-            botId={normalizedBotId}
+            botId={sessionBotId ?? normalizedBotId}
             isConnected={isConnected}
           />
           <LogMonitor logs={logStream.logs} />

@@ -2,6 +2,7 @@ import { i18n } from '../../i18n/i18n'
 import { maskSecrets } from '../../core/secret-mask'
 
 export interface LogEntry {
+  readonly level: 'info' | 'error'
   readonly id: number
   readonly createdAt: number
   readonly message: string
@@ -27,8 +28,9 @@ export const subscribeLogs = (listener: LogListener): (() => void) => {
   }
 }
 
-export const appendLog = (message: string): void => {
+export const appendLog = (message: string, level: LogEntry['level'] = 'info'): void => {
   const entry: LogEntry = {
+    level,
     id: nextLogId++,
     createdAt: Date.now(),
     message: `[${formatCurrentTime()}] ${message}`,
@@ -53,15 +55,15 @@ export const logCommandSent = (botId: string, command: string): void => {
 }
 
 export const logCommandError = (command: string): void => {
-  appendLog(i18n.t('logCommandError', { command: maskSecrets(command) }))
+  appendLog(i18n.t('logCommandError', { command: maskSecrets(command) }), 'error')
 }
 
 export const logStatusReceive = (topic: string, message: string): void => {
   appendLog(i18n.t('logStatusReceive', { topic, message: maskSecrets(message) }))
 }
 
-export const logDirectMessage = (message: string): void => {
-  appendLog(message)
+export const logErrorMessage = (message: string): void => {
+  appendLog(message, 'error')
 }
 
 export const logNavigated = (route: string): void => {

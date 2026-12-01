@@ -57,7 +57,7 @@ git push -u origin feature/TJB-xxx-ten-tinh-nang
 | `perf`     | Tối ưu hóa hiệu năng, giảm bộ nhớ, tăng tốc độ                   |
 
 **Các scope hợp lệ:**
-`arm`, `led`, `audio`, `mic`, `camera`, `wifi`, `askme`, `gym`, `intro`, `mqtt`, `ai`, `storage`, `i18n`, `styles`, `core`, `app`, `layout`, `deps`, `ci`, `docs`
+`arm`, `led`, `audio`, `mic`, `camera`, `wifi`, `askme`, `gesture`, `actions`, `gym`, `intro`, `mqtt`, `ai`, `storage`, `i18n`, `styles`, `core`, `app`, `layout`, `deps`, `ci`, `docs`
 
 **Ví dụ thực tế:**
 

@@ -3,29 +3,10 @@ import tseslint from 'typescript-eslint'
 import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 
+const features = ['arm', 'led', 'audio', 'mic', 'camera', 'wifi', 'askme', 'gesture', 'intro']
 const featureIsolationPatterns = [
   {
-    group: [
-      '**/features/**',
-      '../arm/**',
-      '../led/**',
-      '../audio/**',
-      '../mic/**',
-      '../camera/**',
-      '../wifi/**',
-      '../askme/**',
-      '../gesture/**',
-      '../intro/**',
-      '../../arm/**',
-      '../../led/**',
-      '../../audio/**',
-      '../../mic/**',
-      '../../camera/**',
-      '../../wifi/**',
-      '../../askme/**',
-      '../../gesture/**',
-      '../../intro/**',
-    ],
+    group: ['**/features/**', ...features.flatMap((name) => [`../${name}/**`, `../../${name}/**`])],
     message:
       'Các module tính năng không được import chéo lẫn nhau. Hãy chuyển code dùng chung vào core/ hoặc services/.',
   },
@@ -37,7 +18,7 @@ const mqttDirectImportPattern = {
 }
 
 export default tseslint.config(
-  { ignores: ['dist', 'node_modules'] },
+  { ignores: ['dist', 'node_modules', 'public/mediapipe'] },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ['**/*.{ts,tsx}', '*.config.{js,ts}'],
@@ -50,7 +31,7 @@ export default tseslint.config(
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
 
       // Giới hạn kích thước và độ phức tạp của hàm và file
-      'max-lines': ['error', { max: 150, skipBlankLines: true, skipComments: true }],
+      'max-lines': ['error', { max: 150 }],
       'max-depth': ['error', 3],
       'max-params': ['error', 3],
       complexity: ['error', 8],
@@ -143,10 +124,9 @@ export default tseslint.config(
     },
   },
   {
-    // Miễn giảm giới hạn số dòng cho từ điển đa ngôn ngữ và các file cấu hình hệ thống
+    // Miễn giảm giới hạn hàm cho từ điển đa ngôn ngữ và các file cấu hình hệ thống
     files: ['**/src/**/*.i18n.ts', '*.config.{js,ts}'],
     rules: {
-      'max-lines': 'off',
       'max-lines-per-function': 'off',
       complexity: 'off',
     },

@@ -28,13 +28,12 @@ export const setItem = (key: string, value: string): boolean => {
 }
 
 // Đọc và giải mã dữ liệu đối tượng JSON từ bộ nhớ trình duyệt
-export const getJson = <T>(key: string, defaultValue: T): T => {
+export const getJson = (key: string): unknown => {
   try {
     const raw = localStorage.getItem(key)
-    if (!raw) return defaultValue
-    return JSON.parse(raw) as T
+    return raw ? JSON.parse(raw) : undefined
   } catch {
-    return defaultValue
+    return undefined
   }
 }
 
@@ -68,7 +67,7 @@ export const saveBotId = (botId: string): void => {
 }
 
 export const getRecentBotIds = (): string[] => {
-  const stored = getJson<unknown>(STORAGE_KEYS.RECENT_BOT_IDS, [])
+  const stored = getJson(STORAGE_KEYS.RECENT_BOT_IDS)
   if (!Array.isArray(stored)) return []
   return stored
     .filter((value): value is string => typeof value === 'string' && value.trim() !== '')
