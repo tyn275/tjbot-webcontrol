@@ -1,14 +1,17 @@
 import type { MutableRefObject } from 'react'
 import { maskSecrets } from '../../../core/secret-mask'
 import { dispatchRobotCommand, isMqttConnected } from '../../../services/mqtt/mqtt-client'
-import { startMqttStatusWatcher, type CleanupFn } from '../../../services/mqtt/status-watcher'
+import {
+  watchCameraCheck,
+  type CameraTimers,
+  CAMERA_STREAM_TIMING,
+} from '../../../services/media/camera-session'
 import {
   buildCameraCommand,
   buildCheckCameraCommand,
   buildSetStreamingServerCommand,
   buildSetVideoStreamCommand,
 } from '../camera.commands'
-import { parseCameraStatusPayload } from '../camera.utils'
 import {
   CAMERA_BADGE_MODE,
   CAMERA_STATUS,
@@ -19,10 +22,6 @@ import {
 } from '../camera.types'
 import type { CameraConfigState } from './useCameraConfig'
 
-const START_DELAY_MS = 150
-const PLAYER_WARMUP_MS = 2000
-const STATUS_TIMEOUT_MS = 6000
-
 export interface CameraDisplayApi {
   readonly resolution: CameraResolution
   readonly setBadgeMode: (mode: CameraBadgeMode) => void
@@ -30,14 +29,8 @@ export interface CameraDisplayApi {
   readonly setCommandLog: (cmd: string) => void
 }
 
-export interface CameraTimerBag {
-  startTimer: ReturnType<typeof setTimeout> | null
-  playerTimer: ReturnType<typeof setTimeout> | null
-  watcher: CleanupFn | null
-}
-
 export interface CameraTimersApi {
-  readonly bagRef: MutableRefObject<CameraTimerBag>
+  readonly bagRef: MutableRefObject<CameraTimers>
   readonly clearAllTimers: () => void
   readonly clearCheckWatchers: () => void
   readonly clearPlayerTimer: () => void
@@ -79,14 +72,11 @@ export const runCheckStatus = (ctx: ActionContext): void => {
   ctx.timers.clearCheckWatchers()
   if (!dispatchRobotCommand(ctx.botId, cmd, ctx.isConnected)) return
   ctx.display.setStatusState(CAMERA_STATUS.CHECKING)
-  ctx.timers.bagRef.current.watcher = startMqttStatusWatcher({
-    botId: ctx.botId,
-    timeoutMs: STATUS_TIMEOUT_MS,
-    matcher: (payload) => parseCameraStatusPayload(payload) !== null,
-    onMatch: (payload) =>
-      applyPiStatus(ctx, parseCameraStatusPayload(payload) ?? CAMERA_STATUS.UNKNOWN),
-    onTimeout: () => ctx.display.setStatusState(CAMERA_STATUS.UNKNOWN),
-  })
+  ctx.timers.bagRef.current.watcher = watchCameraCheck(
+    ctx.botId,
+    (status) => applyPiStatus(ctx, status),
+    () => ctx.display.setStatusState(CAMERA_STATUS.UNKNOWN)
+  )
 }
 
 export const runPreviewHls = (ctx: ActionContext): void => {
@@ -115,11 +105,11 @@ const scheduleCameraSequence = (ctx: ActionContext, hlsUrl: string): void => {
   bag.startTimer = setTimeout(() => {
     bag.startTimer = null
     dispatchDelayedStart(ctx)
-  }, START_DELAY_MS)
+  }, CAMERA_STREAM_TIMING.START_DELAY_MS)
   bag.playerTimer = setTimeout(() => {
     bag.playerTimer = null
     ctx.player.startPlayer(hlsUrl)
-  }, PLAYER_WARMUP_MS)
+  }, CAMERA_STREAM_TIMING.PLAYER_WARMUP_MS)
 }
 
 export const runStartCamera = (ctx: ActionContext): void => {

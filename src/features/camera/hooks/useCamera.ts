@@ -1,3 +1,4 @@
+import { type CameraTimers, clearCameraTimers } from '../../../services/media/camera-session'
 import { useState, useCallback, useEffect, useRef, type MutableRefObject } from 'react'
 import { env } from '../../../core/env'
 import {
@@ -9,7 +10,7 @@ import {
   type CameraStatusState,
 } from '../camera.types'
 import { useCameraConfig, type CameraConfigState } from './useCameraConfig'
-import { useHlsPlayer } from './useHlsPlayer'
+import { useHlsPlayer } from '../../../hooks/useHlsPlayer'
 import { useTabStreamVisibility } from './useTabStreamVisibility'
 import {
   runCheckStatus,
@@ -18,44 +19,33 @@ import {
   runStopCamera,
   type ActionContext,
   type CameraPlayerApi,
-  type CameraTimerBag,
   type CameraTimersApi,
 } from './camera-actions'
 
-const createTimerBag = (): CameraTimerBag => ({
+const createTimerBag = (): CameraTimers => ({
   startTimer: null,
   playerTimer: null,
   watcher: null,
 })
 
-const clearWatchersOnly = (bagRef: MutableRefObject<CameraTimerBag>): void => {
+const clearWatchersOnly = (bagRef: MutableRefObject<CameraTimers>): void => {
   const bag = bagRef.current
   bag.watcher?.()
   bag.watcher = null
 }
 
-const clearPlayerTimerOnly = (bagRef: MutableRefObject<CameraTimerBag>): void => {
+const clearPlayerTimerOnly = (bagRef: MutableRefObject<CameraTimers>): void => {
   const bag = bagRef.current
   if (!bag.playerTimer) return
   clearTimeout(bag.playerTimer)
   bag.playerTimer = null
 }
 
-const clearAllBagTimers = (bagRef: MutableRefObject<CameraTimerBag>): void => {
-  const bag = bagRef.current
-  if (bag.startTimer) {
-    clearTimeout(bag.startTimer)
-    bag.startTimer = null
-  }
-  clearPlayerTimerOnly(bagRef)
-  clearWatchersOnly(bagRef)
-}
-
 const useCameraTimers = (botId: string, stopPlayer: () => void): CameraTimersApi => {
-  const bagRef = useRef<CameraTimerBag>(createTimerBag())
+  const bagRef = useRef<CameraTimers>(createTimerBag())
   const clearCheckWatchers = useCallback(() => clearWatchersOnly(bagRef), [])
   const clearPlayerTimer = useCallback(() => clearPlayerTimerOnly(bagRef), [])
-  const clearAllTimers = useCallback(() => clearAllBagTimers(bagRef), [])
+  const clearAllTimers = useCallback(() => clearCameraTimers(bagRef), [])
 
   useEffect(() => {
     return () => {

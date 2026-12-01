@@ -16,7 +16,7 @@ export const LanguageSwitcher = () => {
       onClick={handleToggle}
       aria-label={t('toggleLanguage')}
     >
-      {currentLang === 'vi' ? 'EN' : 'VI'}
+      {t('targetLanguage')}
     </button>
   )
 }

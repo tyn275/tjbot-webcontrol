@@ -10,13 +10,14 @@ import { useMicListen } from './hooks/useMicListen'
 interface Props {
   readonly botId?: string
   readonly isConnected?: boolean
+  readonly isActive?: boolean
 }
 
 // Bảng điều khiển trung tâm hệ thống Microphone robot (Mic Controller)
-export const MicPanel: FC<Props> = ({ botId = 'tjbot1', isConnected = false }) => {
+export const MicPanel: FC<Props> = ({ botId = 'tjbot1', isConnected = false, isActive = true }) => {
   const { t } = useTranslation()
-  const record = useMicRecord(botId, isConnected)
-  const listen = useMicListen(botId, isConnected)
+  const record = useMicRecord(botId, isConnected, isActive)
+  const listen = useMicListen(botId, isConnected, isActive)
 
   return (
     <FeatureCard>

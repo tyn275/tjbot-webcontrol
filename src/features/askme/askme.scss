@@ -1,0 +1,144 @@
+@use '../../styles/abstracts/variables' as *;
+
+// Phong cách giao diện phân hệ Trợ lý AI Chatbot (AskMe)
+.askme {
+  &__key-input-group {
+    max-width: 360px;
+  }
+
+  &__key-addon {
+    &--saved {
+      background-color: $askme-key-saved-bg;
+      color: $askme-key-saved-text;
+    }
+
+    &--missing {
+      background-color: $askme-error-bg;
+      color: $danger-color;
+    }
+  }
+
+  &__key-eye-btn {
+    width: 36px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__key-action-btn {
+    min-width: 92px;
+    flex-shrink: 0;
+  }
+
+  &__btn-accent {
+    background-color: $askme-accent;
+    border-color: $askme-accent;
+    color: $white;
+
+    &:hover,
+    &:focus {
+      background-color: $askme-accent-dark;
+      border-color: $askme-accent-dark;
+      color: $white;
+    }
+
+    &:disabled {
+      background-color: $askme-accent;
+      border-color: $askme-accent;
+      opacity: 0.65;
+      color: $white;
+    }
+  }
+
+  &__chat-list {
+    height: 300px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    background-color: $askme-chat-bg;
+    border: 1px solid $askme-border;
+  }
+
+  &__empty {
+    opacity: 0.75;
+  }
+
+  &__notice {
+    font-size: 0.75rem;
+    text-align: center;
+
+    &--system {
+      background-color: $askme-bot-bg;
+      color: $secondary-color;
+      border: 1px solid $askme-border;
+    }
+
+    &--error {
+      background-color: $askme-error-bg;
+      color: $danger-color;
+      border: 1px solid $askme-error-border;
+    }
+  }
+
+  &__bubble-row {
+    display: flex;
+
+    &--user {
+      justify-content: flex-end;
+    }
+
+    &--bot {
+      justify-content: flex-start;
+    }
+  }
+
+  &__bubble {
+    max-width: 82%;
+    padding: 0.5rem 0.75rem;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    line-height: 1.35;
+    word-break: break-word;
+
+    &--user {
+      background-color: $askme-accent;
+      color: $white;
+    }
+
+    &--bot {
+      background-color: $askme-bot-bg;
+      color: $dark-bg;
+      border: 1px solid $askme-border;
+    }
+
+    &--pending {
+      opacity: 0.8;
+      font-style: italic;
+    }
+  }
+
+  &__bubble-sender {
+    font-size: 0.68rem;
+    font-weight: 700;
+    opacity: 0.85;
+    margin-bottom: 0.15rem;
+  }
+
+  &__bubble-text {
+    white-space: pre-wrap;
+  }
+
+  &__bubble-img {
+    max-width: 180px;
+    max-height: 135px;
+    object-fit: cover;
+    border: 1px solid $askme-border;
+  }
+
+  &__bubble-archived {
+    font-size: 0.72rem;
+    opacity: 0.85;
+  }
+}

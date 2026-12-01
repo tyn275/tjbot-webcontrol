@@ -3,3 +3,4 @@
 **/dist-ssr
 **/*.tsbuildinfo
 .husky
+public/mediapipe

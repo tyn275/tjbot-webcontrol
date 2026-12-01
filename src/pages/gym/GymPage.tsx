@@ -26,7 +26,7 @@ export const GymPage: FC<Props> = ({ botId, isConnected, isActive = true }) => {
           <AudioPanel botId={botId} isConnected={isConnected} />
         </div>
         <div className="col-12 col-md-6">
-          <MicPanel botId={botId} isConnected={isConnected} />
+          <MicPanel botId={botId} isConnected={isConnected} isActive={isActive} />
         </div>
         <div className="col-12 col-md-6">
           <CameraPanel botId={botId} isConnected={isConnected} isActive={isActive} />

@@ -17,6 +17,8 @@ export default {
         'camera',
         'wifi',
         'askme',
+        'gesture',
+        'actions',
         'gym',
         'intro',
         'mqtt',

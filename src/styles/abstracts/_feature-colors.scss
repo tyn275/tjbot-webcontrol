@@ -1,4 +1,5 @@
 // Bảng màu phân hệ đèn LED
+$led-default: #a020f0;
 $led-accent: #5f27cd;
 $led-icon-bg: #f0f3ff;
 $led-badge-r: #dc3545;
@@ -52,7 +53,6 @@ $mic-accent: #fd7e14;
 $mic-accent-dark: #e8590c;
 $mic-icon-bg: #fff4e6;
 $mic-pulse-blue: #0dcaf0;
-$mic-card-bg: #fafafa;
 $mic-focus-border: #a5d8ff;
 $mic-btn-action: #17a2b8;
 
@@ -68,7 +68,45 @@ $camera-lens-border: #487eb0;
 $camera-lens-core: #111111;
 $camera-lens-icon: #718093;
 
+// Bảng màu phân hệ trợ lý AI hợp nhất (Assistant)
+$assistant-accent: #0066cc;
+$assistant-icon-bg: #e7f1ff;
+
+// Bảng màu phân hệ trợ lý AI (AskMe)
+$askme-accent: #0066cc;
+$askme-accent-dark: #0052a3;
+$askme-chat-bg: #f8f9fa;
+$askme-bot-bg: #eef2f6;
+$askme-border: #dee2e6;
+$askme-key-saved-bg: #e7f1ff;
+$askme-key-saved-text: #0052a3;
+$askme-error-bg: #fff5f5;
+$askme-error-border: #ffc9c9;
+
+// Bảng màu phân hệ thị giác cử chỉ biên (Gesture)
+$gesture-accent: #0066cc;
+$gesture-landmark: #ff6b6b;
+$gesture-connector: #20c997;
+$gesture-overlay-bg: rgba(15, 20, 24, 0.68);
+$gesture-rule-bg: #f8f9fa;
+$gesture-rule-border: #dee2e6;
+
+$camera-lens-shadow: rgba($camera-screen-video, 0.5);
+
+$camera-pulse-start: rgba($camera-accent, 0.4);
+
+$camera-pulse-end: rgba($camera-accent, 0);
+
+$mic-record-glow: rgba($mic-accent, 0.4);
+
+$mic-record-glow-peak: rgba($mic-accent, 0.9);
+
+$mic-listen-glow: rgba($mic-pulse-blue, 0.4);
+
+$mic-listen-glow-peak: rgba($mic-pulse-blue, 0.9);
+
 :root {
+  --led-default: #{$led-default};
   --led-accent: #{$led-accent};
   --led-icon-bg: #{$led-icon-bg};
   --arm-accent: #{$arm-accent};
@@ -90,4 +128,8 @@ $camera-lens-icon: #718093;
   --camera-accent: #{$camera-accent};
   --camera-icon-bg: #{$camera-icon-bg};
   --camera-btn-start: #{$camera-btn-start};
+  --assistant-accent: #{$assistant-accent};
+  --assistant-icon-bg: #{$assistant-icon-bg};
+  --gesture-landmark: #{$gesture-landmark};
+  --gesture-connector: #{$gesture-connector};
 }

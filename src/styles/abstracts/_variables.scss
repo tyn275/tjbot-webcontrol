@@ -25,6 +25,7 @@ $btn-connecting-color: #9e9e9e;
 
 // Bảng màu nhật ký hệ thống (Terminal Log)
 $log-bg: #1e272e;
+$log-error-text: #ff9a9a;
 $log-text: #2ecc71;
 $log-border: #2c3e50;
 $log-scroll-thumb: #576574;
@@ -35,6 +36,28 @@ $font-family-base:
   -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 $font-size-base: 1rem;
 $spacing-unit: 8px;
+
+$card-inset-shadow: rgba($black, 0.02);
+
+$sidebar-gradient-middle: rgba($sidebar-bg, 0.9);
+
+$sidebar-gradient-end: rgba($sidebar-bg, 0.3);
+
+$sidebar-link-hover: rgba($sidebar-hover-bg, 0.85);
+
+$navbar-toggle-hover: rgba($white, 0.15);
+
+$navbar-status-shadow: rgba($black, 0.2);
+
+$invalid-focus-shadow: rgba($danger-color, 0.25);
+
+$led-effect-shadow: rgba($black, 0.1);
+
+$led-bulb-stroke: rgba($white, 0.55);
+
+$led-bulb-highlight: rgba($white, 0.65);
+
+$led-bulb-fill: rgba($white, 0.6);
 
 :root {
   --font-family-base: #{$font-family-base};

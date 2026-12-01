@@ -41,5 +41,9 @@
   &__line {
     line-height: 1.45;
     word-break: break-all;
+
+    &--error {
+      color: $log-error-text;
+    }
   }
 }

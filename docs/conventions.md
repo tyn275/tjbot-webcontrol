@@ -11,20 +11,20 @@ tjbot-webcontrol/
 ├── AGENTS.md                # Bản hợp đồng phát triển tối cao
 ├── .github/workflows/       # Luồng CI (ci.yml) và Deploy GitHub Pages (deploy.yml)
 ├── docs/                    # Tài liệu kỹ thuật chuyên sâu (mqtt, conventions, deployment...)
-├── public/                  # Tài nguyên tĩnh công khai (favicon, svg...)
+├── public/                  # Tài nguyên tĩnh công khai (favicon, svg, mediapipe...)
 ├── src/                     # Toàn bộ mã nguồn ứng dụng Frontend (React 19 + TypeScript + Vite + Sass)
 │   ├── main.tsx             # Điểm khởi đầu ứng dụng React
 │   ├── App.tsx              # Component gốc của ứng dụng (Root Shell)
 │   ├── app.scss             # Style bố cục tổng thể (.app-root)
 │   ├── vite-env.d.ts        # Khai báo kiểu môi trường __APP_ENV__
 │   ├── assets/              # Tài nguyên SVG/ảnh nội bộ đóng gói qua Vite
-│   ├── components/          # Shared UI dùng chung (FeatureCard, CommandLogBar, FeatureDiskSim...)
+│   ├── components/          # Shared UI dùng chung (FeatureCard, ToggleSwitch, CommandLogBar...)
 │   ├── layout/              # Khung giao diện: navbar/, sidebar/, log-monitor/, Icons.tsx
-│   ├── pages/               # Các trang ứng dụng (gym/GymPage.tsx...)
-│   ├── hooks/               # Custom hooks toàn cục (useMqttConnection, useLogStream, useAiKey)
+│   ├── pages/               # Các trang ứng dụng (gym/GymPage.tsx, actions/ActionsPage.tsx...)
+│   ├── hooks/               # Custom hooks toàn cục (useMqttConnection, useLogStream, useAiKey, useHlsPlayer)
 │   ├── core/                # hardware-limits.ts, env.ts
-│   ├── services/            # logger, mqtt (command, client, status-watcher), storage
-│   ├── features/            # gym/intro/led/arm/audio/mic/camera... (*.types.ts, *.commands.ts, *.i18n.ts)
+│   ├── services/            # ai, audio, logger, media, mqtt (command, client, status-watcher), storage
+│   ├── features/            # gym/intro/led/arm/audio/mic/camera/askme/gesture (*.types.ts, *.commands.ts, *.i18n.ts)
 │   ├── i18n/                # Cấu hình và từ điển song ngữ
 │   └── styles/              # Sass BEM: biến toàn cục (abstracts), reset và main.scss
 ├── .env.example             # Mẫu biến môi trường công khai của trình duyệt

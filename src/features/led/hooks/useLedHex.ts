@@ -8,8 +8,12 @@ const formatHexInput = (raw: string): string => {
   return (clean.startsWith('#') ? clean : `#${clean}`).slice(0, 7)
 }
 
+const readDefaultHex = (): string =>
+  getComputedStyle(document.documentElement).getPropertyValue('--led-default').trim().toUpperCase()
+
 const useLedState = () => {
-  const [hexColor, setHexColor] = useState<string>('#A020F0')
+  const [defaultHex] = useState(readDefaultHex)
+  const [hexColor, setHexColor] = useState(defaultHex)
   const [blinkTimes, setBlinkTimes] = useState<number>(5)
   const [blinkSpeed, setBlinkSpeed] = useState<LedBlinkSpeed>(LED_BLINK_SPEED.FAST)
 
@@ -17,7 +21,15 @@ const useLedState = () => {
     setHexColor(formatHexInput(raw))
   }, [])
 
-  return { hexColor, blinkTimes, blinkSpeed, setBlinkTimes, setBlinkSpeed, handleHexChange }
+  return {
+    defaultHex,
+    hexColor,
+    blinkTimes,
+    blinkSpeed,
+    setBlinkTimes,
+    setBlinkSpeed,
+    handleHexChange,
+  }
 }
 
 export const useLedHex = (botId: string, isConnected = false) => {

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import {
+  getSessionBotId,
   connectMqtt,
   disconnectMqtt,
   subscribeMqttStatus,
@@ -34,40 +35,24 @@ const useUnloadDisconnect = (isConnected: boolean): void => {
   }, [isConnected])
 }
 
-const executeToggle = async (
-  botId: string,
-  isConnected: boolean,
-  setConnected: (val: boolean) => void
-) => {
-  let timer: ReturnType<typeof setTimeout> | undefined
-  const timeoutPromise = new Promise<boolean>((res) => {
-    timer = setTimeout(() => res(false), 8000)
-  })
-  const actionPromise = isConnected ? handleDisconnect() : handleConnect(botId)
-  try {
-    const next = await Promise.race([actionPromise, timeoutPromise])
-    setConnected(next)
-  } finally {
-    if (timer) clearTimeout(timer)
-  }
-}
-
 export const useMqttConnection = (botId: string) => {
   const [isConnected, setIsConnected] = useState(() => isMqttConnected())
   const [isConnecting, setIsConnecting] = useState(false)
   useEffect(() => subscribeMqttStatus(setIsConnected), [])
-  useUnloadDisconnect(isConnected)
+  const sessionBotId = getSessionBotId()
+  useUnloadDisconnect(sessionBotId !== null)
 
   const toggleConnect = async () => {
     const trimmed = botId.trim()
     if (isConnecting || (!isConnected && !isValidBotId(trimmed))) return
     setIsConnecting(true)
     try {
-      await executeToggle(trimmed, isConnected, setIsConnected)
+      if (getSessionBotId() !== null) await handleDisconnect()
+      else await handleConnect(trimmed)
     } finally {
       setIsConnecting(false)
     }
   }
 
-  return { isConnected, isConnecting, toggleConnect }
+  return { isConnected, isConnecting, sessionBotId, toggleConnect }
 }

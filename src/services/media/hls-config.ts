@@ -2,8 +2,8 @@ import type { MutableRefObject } from 'react'
 import type Hls from 'hls.js'
 import type { ErrorData, HlsConfig, RetryConfig } from 'hls.js'
 import type { TFunction } from 'i18next'
-import { logDirectMessage } from '../../../services/logger/log.service'
-import type { CleanupFn } from '../../../services/mqtt/status-watcher'
+import { logErrorMessage } from '../logger/log.service'
+import type { CleanupFn } from '../mqtt/status-watcher'
 
 const MAX_MANIFEST_RETRIES = 15
 const MAX_RELOAD_CYCLES = 2
@@ -36,6 +36,7 @@ export const HLS_OPTIONS: Partial<HlsConfig> = {
 export interface HlsPlayerState {
   hls: Hls | null
   safariCleanup: CleanupFn | null
+  videoCleanup: CleanupFn | null
   retryTimer: ReturnType<typeof setTimeout> | null
   activeUrl: string | null
   manifestLoaded: boolean
@@ -46,6 +47,7 @@ export interface HlsPlayerState {
 export const createInitialPlayerState = (): HlsPlayerState => ({
   hls: null,
   safariCleanup: null,
+  videoCleanup: null,
   retryTimer: null,
   activeUrl: null,
   manifestLoaded: false,
@@ -76,6 +78,22 @@ export const resetVideoElement = (video: HTMLVideoElement | null): void => {
   video.load()
 }
 
+// Theo dõi thời điểm thẻ video thực sự giải mã và phát khung hình đầu tiên
+export const attachVideoReadyWatcher = (
+  video: HTMLVideoElement,
+  onReady: () => void
+): CleanupFn => {
+  let notified = false
+  const check = () => {
+    if (notified || video.paused || video.readyState < 2 || video.videoWidth <= 0) return
+    notified = true
+    onReady()
+  }
+  const events = ['playing', 'loadeddata', 'canplay', 'resize'] as const
+  events.forEach((name) => video.addEventListener(name, check))
+  return () => events.forEach((name) => video.removeEventListener(name, check))
+}
+
 const scheduleManifestReload = (ctx: FatalErrorContext): void => {
   const state = ctx.stateRef.current
   if (state.reloadCount >= MAX_RELOAD_CYCLES) {
@@ -100,7 +118,7 @@ const recoverMedia = (ctx: FatalErrorContext): void => {
     ctx.onAbort()
     return
   }
-  logDirectMessage(ctx.t('camera.logHlsMediaRecover'))
+  logErrorMessage(ctx.t('logHlsMediaRecover'))
   ctx.hls.recoverMediaError()
 }
 
@@ -108,7 +126,7 @@ const recoverMedia = (ctx: FatalErrorContext): void => {
 export const handleHlsFatalError = (ctx: FatalErrorContext, data: ErrorData): void => {
   if (!data.fatal) return
   if (data.type === ctx.HlsLib.ErrorTypes.NETWORK_ERROR) {
-    logDirectMessage(ctx.t('camera.logHlsNetworkError'))
+    logErrorMessage(ctx.t('logHlsNetworkError'))
     if (ctx.stateRef.current.manifestLoaded) ctx.hls.startLoad()
     else scheduleManifestReload(ctx)
     return

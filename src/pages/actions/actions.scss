@@ -1,0 +1,28 @@
+@use '../../styles/abstracts/variables' as *;
+
+// Phong cách bố cục trang Hành động hợp nhất
+.actions-page {
+  &__toolbar {
+    min-height: 2.25rem;
+    background-color: $askme-chat-bg;
+    border: 1px solid $askme-border;
+  }
+
+  &__status-pill {
+    display: inline-block;
+    text-align: center;
+    font-size: 0.75rem;
+    border: 1px solid $askme-border;
+
+    &--activity {
+      background-color: $assistant-icon-bg;
+      color: $assistant-accent;
+    }
+
+    &--error {
+      background-color: $askme-error-bg;
+      color: $danger-color;
+      border-color: $askme-error-border;
+    }
+  }
+}

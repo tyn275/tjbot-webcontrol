@@ -26,7 +26,7 @@
 
     &:focus {
       border-color: $danger-color;
-      box-shadow: 0 0 0 0.25rem rgba($danger-color, 0.25);
+      box-shadow: 0 0 0 0.25rem $invalid-focus-shadow;
     }
   }
 
@@ -85,15 +85,15 @@
   }
 
   &__bulb-shine {
-    stroke: rgba($white, 0.55);
+    stroke: $led-bulb-stroke;
   }
 
   &__icon-shine {
-    stroke: rgba($white, 0.65);
+    stroke: $led-bulb-highlight;
   }
 
   &__wand-shine {
-    fill: rgba($white, 0.6);
+    fill: $led-bulb-fill;
   }
 }
 

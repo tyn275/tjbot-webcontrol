@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react'
-import { buildDefaultHlsUrl, buildDefaultRtspUrl } from '../camera.utils'
+import { buildDefaultHlsUrl, buildDefaultRtspUrl } from '../../../services/media/stream-urls'
 
 interface UrlFieldState {
   readonly custom: string | null

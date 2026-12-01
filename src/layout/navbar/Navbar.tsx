@@ -9,6 +9,7 @@ export interface NavbarProps {
   readonly botId: string
   readonly recentBotIds: readonly string[]
   readonly isConnected: boolean
+  readonly hasSession: boolean
   readonly isConnecting?: boolean
   readonly onBotIdChange: (id: string) => void
   readonly onToggleConnect: () => void

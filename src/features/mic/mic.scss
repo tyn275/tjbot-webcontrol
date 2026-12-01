@@ -103,21 +103,21 @@
 @keyframes micPulseOrange {
   0% {
     transform: scale(0.95);
-    filter: drop-shadow(0 0 2px rgba($mic-accent, 0.4));
+    filter: drop-shadow(0 0 2px $mic-record-glow);
   }
   100% {
     transform: scale(1.08);
-    filter: drop-shadow(0 0 10px rgba($mic-accent, 0.9));
+    filter: drop-shadow(0 0 10px $mic-record-glow-peak);
   }
 }
 
 @keyframes micPulseBlue {
   0% {
     transform: scale(0.95);
-    filter: drop-shadow(0 0 2px rgba($mic-pulse-blue, 0.4));
+    filter: drop-shadow(0 0 2px $mic-listen-glow);
   }
   100% {
     transform: scale(1.08);
-    filter: drop-shadow(0 0 10px rgba($mic-pulse-blue, 0.9));
+    filter: drop-shadow(0 0 10px $mic-listen-glow-peak);
   }
 }

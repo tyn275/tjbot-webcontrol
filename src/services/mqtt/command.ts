@@ -10,8 +10,9 @@ const formatArg = (arg: CommandArg): string => {
 
 // Cổng duy nhất tạo chuỗi lệnh điều khiển robot
 export const buildCommand = (name: string, ...args: readonly CommandArg[]): string => {
+  if (name === 'info') {
+    if (args.length) throw new RangeError('Lệnh info không nhận tham số')
+    return name
+  }
   return `${name}(${args.map(formatArg).join(', ')})`
 }
-
-// Tạo lệnh yêu cầu thông tin cấu hình từ robot qua cổng phát lệnh tập trung
-export const buildInfoCommand = (): string => 'info'
