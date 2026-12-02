@@ -73,7 +73,10 @@ const KeyInputGroup: FC<KeyInputProps> = (p) => {
 }
 
 // Khối nhập và quản lý Gemini API Key dạng thanh đơn đặt gọn bên phải tiêu đề
-export const KeySettings: FC<{ readonly keyState: AskMeKeyState }> = ({ keyState }) => {
+export const KeySettings: FC<{
+  readonly keyState: AskMeKeyState
+  readonly onSaveError: () => void
+}> = ({ keyState, onSaveError }) => {
   const [draft, setDraft] = useState(keyState.apiKey)
   const [showKey, setShowKey] = useState(false)
 
@@ -81,7 +84,7 @@ export const KeySettings: FC<{ readonly keyState: AskMeKeyState }> = ({ keyState
     e.preventDefault()
     if (keyState.hasKey || !draft.trim()) return
     setShowKey(false)
-    keyState.saveKey(draft)
+    if (!keyState.saveKey(draft)) onSaveError()
   }
 
   const handleClear = () => {

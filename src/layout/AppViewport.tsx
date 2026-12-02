@@ -1,3 +1,4 @@
+import { useAiKey } from '../hooks/useAiKey'
 import type { FC } from 'react'
 import type { TabId } from './sidebar/Sidebar'
 import { IntroPage } from '../features/intro/IntroPage'
@@ -13,17 +14,22 @@ interface Props {
 }
 
 // Khung điều hướng hiển thị nội dung giao diện theo tab đang chọn
-export const AppViewport: FC<Props> = ({ activeTab, hasVisitedIntro, botId, isConnected }) => (
-  <div className="app-root__viewport">
-    {hasVisitedIntro && (
-      <div className={`h-100 ${activeTab !== 'intro' ? 'd-none' : ''}`}>
-        <IntroPage />
+export const AppViewport: FC<Props> = ({ activeTab, hasVisitedIntro, botId, isConnected }) => {
+  const aiKey = useAiKey()
+  return (
+    <div className="app-root__viewport">
+      {hasVisitedIntro && (
+        <div className={`h-100 ${activeTab !== 'intro' ? 'd-none' : ''}`}>
+          <IntroPage />
+        </div>
+      )}
+      <div className={`h-100 ${activeTab !== 'gym' ? 'd-none' : ''}`}>
+        <GymPage botId={botId} isConnected={isConnected} isActive={activeTab === 'gym'} />
       </div>
-    )}
-    <div className={`h-100 ${activeTab !== 'gym' ? 'd-none' : ''}`}>
-      <GymPage botId={botId} isConnected={isConnected} isActive={activeTab === 'gym'} />
+      {activeTab === 'actions' && (
+        <ActionsPage aiKey={aiKey} botId={botId} isConnected={isConnected} />
+      )}
+      {activeTab === 'wifi' && <GymPlaceholderCard titleKey="navWifi" />}
     </div>
-    {activeTab === 'actions' && <ActionsPage botId={botId} isConnected={isConnected} />}
-    {activeTab === 'wifi' && <GymPlaceholderCard titleKey="navWifi" />}
-  </div>
-)
+  )
+}

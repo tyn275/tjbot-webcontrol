@@ -7,6 +7,7 @@ import { ChatList } from '../../features/askme/components/ChatList'
 import { KeySettings } from '../../features/askme/components/KeySettings'
 import { GestureLegend } from '../../features/gesture/components/GestureLegend'
 import { GestureViewport } from '../../features/gesture/components/GestureViewport'
+import { useKeyCountdown } from './useKeyCountdown'
 import { AssistantToolbar } from './AssistantToolbar'
 import type { useAssistantOrchestrator } from './useAssistantOrchestrator'
 
@@ -47,13 +48,22 @@ const resolveWarning = (state: OrchestratorState, t: TranslateFn): string => {
   return msg?.i18nKey ? t(msg.i18nKey, msg.i18nParams) : ''
 }
 
+const resolveGuidance = (retry: boolean, time: string, t: TranslateFn) => {
+  if (retry) return { text: t('gesture.retryVideo'), icon: 'fa-triangle-exclamation' }
+  if (time) return { text: t('askme.keyCountdown', { time }), icon: 'fa-clock' }
+  return null
+}
+
 const ToolbarStatusPill: FC<{ readonly state: OrchestratorState }> = ({ state }) => {
   const { t } = useTranslation()
+  const time = useKeyCountdown(state.aiKey.expiresAt)
   const warning = resolveWarning(state, t)
-  const active = resolveActiveStatus(state, t)
+  const retry = state.gesture.videoProgress === 'retry'
+  const guidance = resolveGuidance(retry, time, t)
+  const active = guidance ?? resolveActiveStatus(state, t)
   const status = warning ? { text: warning, icon: 'fa-triangle-exclamation' } : active
   if (!status) return null
-  const variant = warning ? 'error' : 'activity'
+  const variant = warning ? 'error' : guidance ? 'warning' : 'activity'
   return (
     <span
       className={`actions-page__status-pill actions-page__status-pill--${variant} rounded-pill px-3 py-1 small`}
@@ -77,6 +87,7 @@ const AssistantCameraSection: FC<{
           videoRef={state.gesture.videoRef}
           canvasRef={state.gesture.canvasRef}
           isStreaming={state.gesture.isStreaming}
+          interrupted={state.gesture.videoProgress !== 'playing'}
           streamStatus={state.gesture.streamStatus}
           modelState={state.gesture.modelState}
           countdown={state.gesture.countdown}
@@ -103,7 +114,13 @@ export const AssistantCard: FC<{
         icon={<i className="fa-solid fa-robot fs-4" />}
         title={t('askme.title')}
         subtitle={t('askme.subtitle')}
-        rightSlot={<KeySettings keyState={state.aiKey} />}
+        rightSlot={
+          <KeySettings
+            key={String(state.aiKey.hasKey)}
+            keyState={state.aiKey}
+            onSaveError={() => state.reportError({ i18nKey: 'askme.keySaveFailed' })}
+          />
+        }
       />
       <AssistantToolbar
         ttsEnabled={state.ttsEnabled}

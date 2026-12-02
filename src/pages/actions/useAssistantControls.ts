@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, type MutableRefObject } from 'react'
 import type { useAskMeChat } from '../../features/askme/hooks/useAskMeChat'
 import { useAskMeVoice } from '../../features/askme/hooks/useAskMeVoice'
 
+import type { AssistantNotice } from '../../features/askme/askme.types'
+
 type ChatApi = ReturnType<typeof useAskMeChat>
 
 const useVoiceStartCb = (chat: ChatApi, pendingIdRef: MutableRefObject<number | null>) =>
@@ -21,15 +23,19 @@ const useVoiceResultCb = (chat: ChatApi, pendingIdRef: MutableRefObject<number |
     [chat, pendingIdRef]
   )
 
-const useVoiceFailCb = (chat: ChatApi, pendingIdRef: MutableRefObject<number | null>) =>
+const useVoiceFailCb = (
+  chat: ChatApi,
+  pendingIdRef: MutableRefObject<number | null>,
+  show: (notice: AssistantNotice) => void
+) =>
   useCallback(
     (i18nKey: string) => {
       const pendingId = pendingIdRef.current
       pendingIdRef.current = null
-      if (pendingId !== null) chat.failPending(pendingId, { i18nKey }, 'error')
-      else chat.appendError(i18nKey)
+      if (pendingId !== null) chat.dropPending(pendingId)
+      show({ i18nKey })
     },
-    [chat, pendingIdRef]
+    [chat, pendingIdRef, show]
   )
 
 const useVoiceToggleAction = (
@@ -66,18 +72,18 @@ const usePendingVoice = (botId: string, dropPending: ChatApi['dropPending']) => 
 export const useAssistantControls = (
   opts: { botId: string; isConnected: boolean },
   chat: ChatApi,
-  clear: () => void
+  notice: { clear: () => void; show: (notice: AssistantNotice) => void }
 ) => {
   const pendingIdRef = usePendingVoice(opts.botId, chat.dropPending)
   const onStart = useVoiceStartCb(chat, pendingIdRef)
   const voice = useAskMeVoice({
     ...opts,
     onStart: () => {
-      clear()
+      notice.clear()
       onStart()
     },
     onResult: useVoiceResultCb(chat, pendingIdRef),
-    onFail: useVoiceFailCb(chat, pendingIdRef),
+    onFail: useVoiceFailCb(chat, pendingIdRef, notice.show),
   })
   const handleVoiceToggle = useVoiceToggleAction(chat, voice, pendingIdRef)
   return { voice, handleVoiceToggle }

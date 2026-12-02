@@ -1,6 +1,9 @@
 // Từ điển đa ngôn ngữ song ngữ Việt - Anh cho phân hệ Trợ lý AI hợp nhất (AskMe)
 export const askmeTranslations = {
   vi: {
+    keyCountdown: 'Khóa Gemini sẽ tự xóa sau {{time}}.',
+    keyExpired: 'Khóa Gemini đã hết hạn. Hãy nhập lại khóa để tiếp tục.',
+    keySaveFailed: 'Không thể lưu khóa Gemini vào bộ nhớ phiên.',
     title: 'TRỢ LÝ AI GOOGLE GEMINI',
     subtitle: 'Trò chuyện bằng chữ, giọng nói hoặc cử chỉ',
     keyLabel: 'Gemini Key',
@@ -40,6 +43,9 @@ export const askmeTranslations = {
     statusSpeaking: 'Robot đang đọc kết quả...',
   },
   en: {
+    keyCountdown: 'Gemini key expires in {{time}}.',
+    keyExpired: 'Your Gemini key has expired. Enter it again to continue.',
+    keySaveFailed: 'Unable to save the Gemini key in session storage.',
     title: 'AI ASSISTANT GOOGLE GEMINI',
     subtitle: 'Chat by typing, voice, or hand gestures',
     keyLabel: 'Gemini Key',

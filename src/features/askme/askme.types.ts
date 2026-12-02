@@ -1,7 +1,12 @@
 // Định nghĩa kiểu dữ liệu tin nhắn, cấu hình và trạng thái cho phân hệ AskMe
 export type ChatSource = 'text' | 'mic' | 'gesture'
 
-export type ChatRole = 'user' | 'ai' | 'system' | 'error'
+export type ChatRole = 'user' | 'ai' | 'system'
+
+export interface AssistantNotice {
+  readonly i18nKey: string
+  readonly i18nParams?: Readonly<Record<string, string | number>>
+}
 
 export interface ChatMessage {
   readonly id: number
@@ -33,7 +38,7 @@ export interface AskMeListenParams {
 export interface AskMeKeyState {
   readonly apiKey: string
   readonly hasKey: boolean
-  readonly saveKey: (newKey: string) => void
+  readonly saveKey: (newKey: string) => boolean
   readonly clearKey: () => void
 }
 

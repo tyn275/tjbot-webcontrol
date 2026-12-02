@@ -19,6 +19,11 @@
       color: $assistant-accent;
     }
 
+    &--warning {
+      background-color: $warning-color;
+      color: $dark-bg;
+    }
+
     &--error {
       background-color: $askme-error-bg;
       color: $danger-color;

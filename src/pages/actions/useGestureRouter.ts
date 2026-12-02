@@ -5,12 +5,15 @@ import type { useAskMeChat } from '../../features/askme/hooks/useAskMeChat'
 import type { useAskMeVoice } from '../../features/askme/hooks/useAskMeVoice'
 import type { GestureFiredEvent, GestureNotice } from '../../features/gesture/gesture.types'
 
+import type { AssistantNotice } from '../../features/askme/askme.types'
+
 type ChatApi = ReturnType<typeof useAskMeChat>
 type VoiceApi = ReturnType<typeof useAskMeVoice>
 
 interface GestureRouterOptions {
   readonly chat: ChatApi
   readonly voice: VoiceApi
+  readonly onError: (notice: AssistantNotice) => void
   readonly onRest: () => void
 }
 
@@ -33,7 +36,7 @@ const dispatchGreetingEvent = (chat: ChatApi): void => {
 
 const handleGestureFired = (
   ev: GestureFiredEvent,
-  deps: GestureRouterOptions & { readonly visionSummary: string }
+  deps: Omit<GestureRouterOptions, 'onError'> & { readonly visionSummary: string }
 ): void => {
   if (ev.gesture === 'Open_Palm') return dispatchGreetingEvent(deps.chat)
   if (ev.gesture === 'Victory') {
@@ -48,7 +51,7 @@ const handleGestureFired = (
 }
 
 // Hook ánh xạ các sự kiện cử chỉ sang dòng lịch sử chat và lời gọi AI hoặc Mic
-export const useGestureRouter = ({ chat, voice, onRest }: GestureRouterOptions) => {
+export const useGestureRouter = ({ chat, voice, onRest, onError }: GestureRouterOptions) => {
   const { t } = useTranslation()
   const onFire = useCallback(
     (ev: GestureFiredEvent) =>
@@ -61,8 +64,9 @@ export const useGestureRouter = ({ chat, voice, onRest }: GestureRouterOptions) 
     [chat, voice, onRest, t]
   )
   const onNotice = useCallback(
-    (notice: GestureNotice) => chat.appendError(`gesture.notice.${notice.key}`, notice.params),
-    [chat]
+    (notice: GestureNotice) =>
+      onError({ i18nKey: `gesture.notice.${notice.key}`, i18nParams: notice.params }),
+    [onError]
   )
   return { onFire, onNotice }
 }

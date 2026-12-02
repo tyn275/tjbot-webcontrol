@@ -59,7 +59,7 @@ _Mục tiêu giai đoạn: Xây dựng bộ não truyền nhận dữ liệu ng�
 - [x] **T2.1: Giới hạn phần cứng & Bộ nhớ cục bộ**
   - [x] `src/core/hardware-limits.ts`: Các hằng số vật lý (góc -90..90 độ, throttle 60ms, TTS tối đa 200 từ).
   - [x] `src/services/storage/storage.ts`: Wrapper `localStorage` an toàn có `try/catch` và giá trị mặc định.
-  - [x] `src/services/storage/ai-key.storage.ts`: Quản lý lưu khóa AI an toàn trong `sessionStorage`.
+  - [x] `src/services/storage/ai-key.storage.ts`: Lưu khóa AI cùng hạn dùng trong `sessionStorage`. TTL dùng thử là 3 phút (dự kiến 60 phút sau nghiệm thu). Thanh công cụ Hành động đếm ngược 2 phút cuối và báo khi khóa hết hạn.
 - [x] **T2.2: Định nghĩa Cổng phát lệnh duy nhất & Kết nối WSS trực tiếp**
   - [x] `src/services/mqtt/command.ts`: Hàm duy nhất `buildCommand(name, ...args)` bọc nháy kép chuỗi qua `JSON.stringify`, giữ nguyên số.
   - [x] `src/services/mqtt/mqtt-client.ts`: Quản lý kết nối WSS trực tiếp tới Mosquitto Broker và phát lệnh qua `publishRobotCommand`.
@@ -176,7 +176,7 @@ _Mục tiêu giai đoạn: Hoàn thiện Tab Hành động thành MỘT card Tr�
   - [x] `gesture.types/rules/trigger/commands/i18n`, `hand-canvas`, `frame-capture`.
   - [x] `useGestureCamera/Recognizer/Trigger/Vision` (phát `GestureFiredEvent` và `GestureNotice`), `GestureViewport/CountdownOverlay/Legend` (chú giải mặc định mở, làm mờ theo `getBlockedReason`), `gesture.scss`.
 - [ ] **T7.4: Hợp nhất giao diện & Nghiệm thu**
-  - [x] `useAssistantOrchestrator` (ghi mọi sự kiện cử chỉ, Mic và lỗi vào chat), `AssistantToolbar`, cắm viewport/legend vào card, biến thể `assistant` cho `FeatureCardHeader`.
+  - [x] `useAssistantOrchestrator` (ghi sự kiện cử chỉ và lời nói vào chat, chuyển lỗi trực tiếp đến thanh công cụ), `AssistantToolbar`, cắm viewport/legend vào card, biến thể `assistant` cho `FeatureCardHeader`.
   - [x] Hỗ trợ năm cử chỉ: Open_Palm, Victory, Pointing_Up, Thumb_Up và Closed_Fist. Nắm tay dùng chung lệnh về nghỉ trong `robot-rest.ts`.
   - [x] `AssistantToolbar` hiển thị trạng thái và cảnh báo tạm 5 giây. `stopAssistant.ts` điều phối dừng, `useRobotDisconnect.ts` dọn tác vụ khi mất kết nối.
   - [x] `ai-errors.ts` và `gemini-guards.ts` xử lý lỗi và xác thực phản hồi AI; `mediapipe-loader.ts` nạp bộ nhận diện.

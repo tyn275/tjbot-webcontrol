@@ -1,5 +1,5 @@
-import { useState, useCallback, useRef, useEffect } from 'react'
-import { useAiKey } from '../../hooks/useAiKey'
+import { useState, useCallback, useEffect } from 'react'
+import type { useAiKey } from '../../hooks/useAiKey'
 import { useAskMeChat } from '../../features/askme/hooks/useAskMeChat'
 import { useAskMeSpeech } from '../../features/askme/hooks/useAskMeSpeech'
 import { useAssistantControls } from './useAssistantControls'
@@ -8,23 +8,26 @@ import { useGestureRouter } from './useGestureRouter'
 import { stopAssistant } from './stopAssistant'
 import { useRobotDisconnect } from './useRobotDisconnect'
 import { useAutoClearNotice } from './useAutoClearNotice'
-import type { ChatMessage } from '../../features/askme/askme.types'
+import type { AssistantNotice } from '../../features/askme/askme.types'
 
 interface OrchestratorOptions {
   readonly botId: string
   readonly isConnected: boolean
 }
 
-const useCoreFeatures = (opts: OrchestratorOptions) => {
-  const aiKey = useAiKey()
+const useCoreFeatures = (
+  opts: OrchestratorOptions,
+  onError: (notice: AssistantNotice) => void,
+  aiKey: ReturnType<typeof useAiKey>
+) => {
   const [ttsEnabled, setTtsEnabled] = useState(true)
   const [cameraEnabled, setCameraEnabled] = useState(false)
   const speech = useAskMeSpeech(opts)
   const chat = useAskMeChat({
-    apiKey: aiKey.apiKey,
-    hasKey: aiKey.hasKey,
+    getValidKey: aiKey.getValidKey,
     ttsEnabled,
     onSpeak: speech.speak,
+    onError,
   })
   return { aiKey, ttsEnabled, setTtsEnabled, cameraEnabled, setCameraEnabled, speech, chat }
 }
@@ -57,9 +60,12 @@ const useStopWebTasks = (
   }, [stop, handleVoiceToggle, stopTracking])
 }
 
-const useVisionBridge = ({ opts, core, controls, isBusy }: VisionBridgeArgs) => {
+const useVisionBridge = (
+  { opts, core, controls, isBusy }: VisionBridgeArgs,
+  onError: (notice: AssistantNotice) => void
+) => {
   const onRest = useStopWebTasks(core, controls, opts.isConnected)
-  const { onFire, onNotice } = useGestureRouter({ chat: core.chat, voice: controls.voice, onRest })
+  const router = useGestureRouter({ chat: core.chat, voice: controls.voice, onRest, onError })
   const onDisableRequest = useCallback(() => core.setCameraEnabled(false), [core])
   return useGestureVision({
     ...opts,
@@ -67,22 +73,8 @@ const useVisionBridge = ({ opts, core, controls, isBusy }: VisionBridgeArgs) => 
     enabled: core.cameraEnabled,
     isBusy,
     onDisableRequest,
-    onFire,
-    onNotice,
+    ...router,
   })
-}
-
-const useToolbarNotice = (messages: readonly ChatMessage[]) => {
-  const notice = useAutoClearNotice<ChatMessage>(5000)
-  const previous = useRef(messages)
-  const { show } = notice
-  useEffect(() => {
-    const errors = messages.filter((msg) => msg.role === 'error' && !previous.current.includes(msg))
-    previous.current = messages
-    const latest = errors[errors.length - 1]
-    if (latest) show(latest)
-  }, [messages, show])
-  return notice
 }
 
 const createSendText = (core: VisionBridgeArgs['core'], clear: () => void) => (text: string) => {
@@ -109,13 +101,36 @@ const assistantActions = (
   return { sendText: createSendText(core, clear), stop }
 }
 
+const useKeyNotice = (aiKey: ReturnType<typeof useAiKey>) => {
+  const notice = useAutoClearNotice<AssistantNotice>(5000)
+  const { expired, acknowledgeExpiry } = aiKey
+  const { show } = notice
+  useEffect(() => {
+    if (!expired) return
+    show({ i18nKey: 'askme.keyExpired' })
+    acknowledgeExpiry()
+  }, [expired, acknowledgeExpiry, show])
+  return notice
+}
+
 // Điều phối tác vụ theo phiên robot và giữ lịch sử khi cảnh báo tạm biến mất.
-export const useAssistantOrchestrator = (opts: OrchestratorOptions) => {
-  const core = useCoreFeatures(opts)
-  const notice = useToolbarNotice(core.chat.messages)
-  const controls = useAssistantControls(opts, core.chat, notice.clear)
+export const useAssistantOrchestrator = (
+  opts: OrchestratorOptions,
+  aiKey: ReturnType<typeof useAiKey>
+) => {
+  const notice = useKeyNotice(aiKey)
+  const core = useCoreFeatures(opts, notice.show, aiKey)
+  const controls = useAssistantControls(opts, core.chat, notice)
   const isBusy = core.chat.isThinking || controls.voice.isListening || core.speech.isSpeaking
-  const gesture = useVisionBridge({ opts, core, controls, isBusy })
+  const gesture = useVisionBridge({ opts, core, controls, isBusy }, notice.show)
   const actions = assistantActions({ opts, core, controls, isBusy }, notice.clear)
-  return { ...core, ...controls, gesture, ...actions, isBusy, warning: notice.value }
+  return {
+    ...core,
+    ...controls,
+    gesture,
+    ...actions,
+    isBusy,
+    warning: notice.value,
+    reportError: notice.show,
+  }
 }

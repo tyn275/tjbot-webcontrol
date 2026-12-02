@@ -8,6 +8,7 @@ interface ViewportProps {
   readonly videoRef: RefObject<HTMLVideoElement | null>
   readonly canvasRef: RefObject<HTMLCanvasElement | null>
   readonly isStreaming: boolean
+  readonly interrupted: boolean
   readonly streamStatus: GestureStreamStatus
   readonly modelState: RecognizerModelState
   readonly countdown: CountdownState
@@ -16,7 +17,8 @@ interface ViewportProps {
 const StreamBadge: FC<{
   readonly isStreaming: boolean
   readonly modelState: RecognizerModelState
-}> = ({ isStreaming, modelState }) => {
+  readonly interrupted: boolean
+}> = ({ isStreaming, modelState, interrupted }) => {
   const { t } = useTranslation()
   const badgeMod = isStreaming ? 'gesture__badge--live' : 'gesture__badge--offline'
 
@@ -25,10 +27,15 @@ const StreamBadge: FC<{
       <span className={`badge gesture__badge ${badgeMod}`}>
         {isStreaming ? t('gesture.badgeLive') : t('gesture.badgeOffline')}
       </span>
-      {modelState === 'loading' && (
+      {interrupted && (
+        <span className="badge gesture__badge gesture__badge--warning">
+          {t('gesture.videoInterrupted')}
+        </span>
+      )}
+      {!interrupted && modelState === 'loading' && (
         <span className="badge bg-info text-dark">{t('gesture.loadingModel')}</span>
       )}
-      {modelState === 'ready' && (
+      {!interrupted && modelState === 'ready' && (
         <span className="badge bg-success">{t('gesture.modelReady')}</span>
       )}
     </div>
@@ -58,7 +65,11 @@ export const GestureViewport: FC<ViewportProps> = (p) => {
         autoPlay
       />
       <canvas ref={p.canvasRef} className="gesture__canvas" />
-      <StreamBadge isStreaming={p.isStreaming} modelState={p.modelState} />
+      <StreamBadge
+        isStreaming={p.isStreaming}
+        modelState={p.modelState}
+        interrupted={p.interrupted}
+      />
       {!p.isStreaming && (
         <div className="gesture__placeholder text-center">
           <i className={`fa-solid ${placeholderIcon} fa-2x mb-2 d-block`} />

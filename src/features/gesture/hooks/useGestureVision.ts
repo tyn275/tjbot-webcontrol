@@ -1,6 +1,7 @@
 import { useRef, type RefObject } from 'react'
 import { type GestureFiredEvent, type GestureNotice } from '../gesture.types'
 import { useGestureCamera } from './useGestureCamera'
+import { useGestureVideoProgress } from './useGestureVideoProgress'
 import { useGestureRecognizer } from './useGestureRecognizer'
 import { useGestureTrigger } from './useGestureTrigger'
 
@@ -49,6 +50,11 @@ export const useGestureVision = (opts: UseGestureVisionOptions) => {
   return {
     videoRef: camera.videoRef,
     canvasRef,
+    videoProgress: useGestureVideoProgress(
+      camera.videoRef,
+      opts.enabled && opts.isConnected && camera.isStreaming,
+      opts.botId
+    ),
     streamStatus: camera.streamStatus,
     isStreaming: camera.isStreaming,
     modelState: recognizer.modelState,

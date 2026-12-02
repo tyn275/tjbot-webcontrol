@@ -8,17 +8,11 @@ const SOURCE_ICON_MAP: Record<ChatSource, string> = {
   gesture: 'fa-hand',
 }
 
-export const NoticeRow: FC<{ readonly text: string; readonly isError: boolean }> = ({
-  text,
-  isError,
-}) => {
-  const modClass = isError ? 'askme__notice--error' : 'askme__notice--system'
-  const icon = isError ? 'fa-triangle-exclamation' : 'fa-circle-info'
-
+const NoticeRow: FC<{ readonly text: string }> = ({ text }) => {
   return (
     <div className="d-flex justify-content-center">
-      <div className={`askme__notice ${modClass} px-3 py-1 rounded-pill small`}>
-        <i className={`fa-solid ${icon} me-1`} />
+      <div className={'askme__notice askme__notice--system px-3 py-1 rounded-pill small'}>
+        <i className="fa-solid fa-circle-info me-1" />
         <span>{text}</span>
       </div>
     </div>
@@ -59,9 +53,9 @@ const resolveBubbleVisual = (message: ChatMessage) => {
 // Thành phần hiển thị một dòng tin nhắn, bong bóng tạm hoặc thông báo hệ thống
 export const ChatBubble: FC<{ readonly message: ChatMessage }> = ({ message }) => {
   const { t } = useTranslation()
-  if (message.role === 'system' || message.role === 'error') {
+  if (message.role === 'system') {
     const text = message.i18nKey ? t(message.i18nKey, message.i18nParams) : message.text
-    return <NoticeRow isError={message.role === 'error'} text={text ?? ''} />
+    return <NoticeRow text={text ?? ''} />
   }
   const v = resolveBubbleVisual(message)
   const content = message.i18nKey ? t(message.i18nKey, message.i18nParams) : message.text
