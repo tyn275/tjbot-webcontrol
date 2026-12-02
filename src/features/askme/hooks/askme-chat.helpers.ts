@@ -82,14 +82,13 @@ export const buildPendingMsg = (i18nKey: string, source: ChatSource): ChatMessag
   isPending: true,
 })
 
-// Tạo tin nhắn hệ thống hoặc thông báo lỗi theo khóa đa ngôn ngữ
+// Tạo tin nhắn hệ thống theo khóa đa ngôn ngữ
 export const buildNoticeMessage = (
-  role: 'system' | 'error',
   i18nKey: string,
   i18nParams?: Readonly<Record<string, string | number>>
 ): ChatMessage => ({
   id: createMessageId(),
-  role,
+  role: 'system',
   source: 'text',
   i18nKey,
   i18nParams,

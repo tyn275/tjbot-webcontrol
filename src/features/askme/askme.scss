@@ -74,12 +74,6 @@
       color: $secondary-color;
       border: 1px solid $askme-border;
     }
-
-    &--error {
-      background-color: $askme-error-bg;
-      color: $danger-color;
-      border: 1px solid $askme-error-border;
-    }
   }
 
   &__bubble-row {

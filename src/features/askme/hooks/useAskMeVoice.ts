@@ -73,12 +73,11 @@ const useStartListen = (refs: VoiceRefs, setIsListening: (v: boolean) => void) =
   return useCallback((): boolean => {
     clearVoiceWatcher(refs, setIsListening)
     const { botId, isConnected, onStart, onFail } = refs.optsRef.current
-    if (!isConnected) {
+    const cmd = buildAskMeListenCommand({ state: 'on' })
+    if (!isConnected || !dispatchRobotCommand(botId, cmd, isConnected)) {
       onFail('askme.errorMqttDisconnected')
       return false
     }
-    const cmd = buildAskMeListenCommand({ state: 'on' })
-    if (!dispatchRobotCommand(botId, cmd, isConnected)) return false
     refs.listeningRef.current = true
     setIsListening(true)
     onStart()

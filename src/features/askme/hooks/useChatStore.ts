@@ -11,11 +11,6 @@ import {
 } from './askme-chat.helpers'
 import type { ChatMessage, ChatSource } from '../askme.types'
 
-export interface NoticeOpts {
-  readonly i18nKey: string
-  readonly i18nParams?: Readonly<Record<string, string | number>>
-}
-
 type CommitFn = (updater: (prev: readonly ChatMessage[]) => ChatMessage[]) => void
 
 const useCommitStore = () => {
@@ -50,12 +45,10 @@ const useAppendGesture = (commit: CommitFn) =>
     [commit]
   )
 
-const useAppendNotice = (commit: CommitFn) =>
+const useAppendSystem = (commit: CommitFn) =>
   useCallback(
-    (role: 'system' | 'error', opts: NoticeOpts) =>
-      commit((prev) =>
-        pruneChatMessages([...prev, buildNoticeMessage(role, opts.i18nKey, opts.i18nParams)])
-      ),
+    (key: string, params?: Readonly<Record<string, string | number>>) =>
+      commit((prev) => pruneChatMessages([...prev, buildNoticeMessage(key, params)])),
     [commit]
   )
 
@@ -76,18 +69,6 @@ const useResolvePending = (commit: CommitFn) =>
     [commit]
   )
 
-const useFailPending = (commit: CommitFn) =>
-  useCallback(
-    (id: number, opts: NoticeOpts, role: 'system' | 'error' = 'system') =>
-      commit((prev) =>
-        replaceChatById(prev, id, {
-          ...buildNoticeMessage(role, opts.i18nKey, opts.i18nParams),
-          id,
-        })
-      ),
-    [commit]
-  )
-
 export interface ChatStoreApi {
   readonly messages: readonly ChatMessage[]
   readonly messagesRef: MutableRefObject<readonly ChatMessage[]>
@@ -95,43 +76,23 @@ export interface ChatStoreApi {
   readonly appendAiReply: (pendingId: number, text: string, source: ChatSource) => void
   readonly appendGesture: (i18nKey: string, opts?: GestureMsgOpts) => void
   readonly appendSystem: (k: string, p?: Readonly<Record<string, string | number>>) => void
-  readonly appendError: (k: string, p?: Readonly<Record<string, string | number>>) => void
   readonly addPending: (i18nKey: string, source?: ChatSource) => number
   readonly resolvePendingUser: (id: number, text: string, source: ChatSource) => void
-  readonly failPending: (id: number, opts: NoticeOpts, role?: 'system' | 'error') => void
   readonly dropPending: (id: number) => void
-}
-
-const useNoticeHelpers = (commit: CommitFn) => {
-  const appendNotice = useAppendNotice(commit)
-  const appendSystem = useCallback(
-    (k: string, p?: Readonly<Record<string, string | number>>) =>
-      appendNotice('system', { i18nKey: k, i18nParams: p }),
-    [appendNotice]
-  )
-  const appendError = useCallback(
-    (k: string, p?: Readonly<Record<string, string | number>>) =>
-      appendNotice('error', { i18nKey: k, i18nParams: p }),
-    [appendNotice]
-  )
-  return { appendSystem, appendError }
 }
 
 // Hook quản lý danh sách tin nhắn và đồng bộ ref cho các thao tác liên tiếp
 export const useChatStore = (): ChatStoreApi => {
   const { messages, ref, commit } = useCommitStore()
-  const { appendSystem, appendError } = useNoticeHelpers(commit)
   return {
     messages,
     messagesRef: ref,
     appendUserText: useAppendUser(commit),
     appendAiReply: useAppendAi(commit),
     appendGesture: useAppendGesture(commit),
-    appendSystem,
-    appendError,
+    appendSystem: useAppendSystem(commit),
     addPending: useAddPending(commit),
     resolvePendingUser: useResolvePending(commit),
-    failPending: useFailPending(commit),
     dropPending: useCallback(
       (id) => commit((prev) => prev.filter((msg) => msg.id !== id || !msg.isPending)),
       [commit]

@@ -31,6 +31,8 @@ export interface GestureNotice {
 
 export type GestureBlockedReason = 'notConnected' | 'noKey' | null
 
+export type GestureVideoProgress = 'playing' | 'interrupted' | 'retry'
+
 export type GestureStreamStatus =
   'idle' | 'checking' | 'starting' | 'live' | 'offline' | 'unknown' | 'error'
 
